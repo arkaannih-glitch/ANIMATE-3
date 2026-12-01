@@ -32,11 +32,11 @@
             <radialGradient id="curv" cx="50%" cy="50%" r="72%"><stop offset=".62" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.75)"/></radialGradient>
           </defs>
           <rect width="${SCR.w}" height="${SCR.h}" fill="url(#phos)"/>
-          <g fill="none" stroke="#5BFF8A" stroke-width="4" opacity=".14"><circle cx="210" cy="165" r="68"/><circle cx="210" cy="165" r="45"/><circle cx="210" cy="165" r="22"/></g>   <!-- phosphor bloom: wide faint stroke (no SVG filter: stale when toggled) -->
-          <g fill="none" stroke="#5BFF8A" stroke-width="1.1">
-            <circle cx="210" cy="165" r="68" opacity=".55"/><circle cx="210" cy="165" r="45" opacity=".35"/><circle cx="210" cy="165" r="22" opacity=".3"/>
-            <path d="M142 165 H278 M210 97 V233" opacity=".3"/>
-            <path class="sweep" fill="rgba(91,255,138,.22)" stroke="none"/>
+          <g fill="none" stroke="#5BFF8A" stroke-width="5" opacity=".2"><circle cx="210" cy="165" r="68"/><circle cx="210" cy="165" r="45"/><circle cx="210" cy="165" r="22"/></g>   <!-- phosphor bloom: wide faint stroke (no SVG filter: stale when toggled) -->
+          <g fill="none" stroke="#5BFF8A" stroke-width="1.7">
+            <circle cx="210" cy="165" r="68" opacity=".85"/><circle cx="210" cy="165" r="45" opacity=".6"/><circle cx="210" cy="165" r="22" opacity=".5"/>
+            <path d="M142 165 H278 M210 97 V233" opacity=".45"/>
+            <path class="sweep" fill="rgba(91,255,138,.34)" stroke="none"/>
             <path class="sline" stroke="#B6FFC9" stroke-width="1.4"/>
             ${BL.map(() => '<circle class="blip" r="2.6" fill="#B6FFC9" stroke="none"/>').join('')}
             <circle class="sel" r="9" stroke="#FFCF4A" stroke-width="1.4"/>

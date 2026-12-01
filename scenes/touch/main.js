@@ -43,7 +43,8 @@
   })();
 
   window.renderAt = function (t) {
-    const ft = M.frameT(t);
+    t = Math.max(0, t);                               // frame 0's blur sub-samples start before 0: hold the first moment
+    const ft = Math.max(0, M.frameT(t));
     K.T_NOW = t;
     K.hideAll();
     const own = owner(t), ownF = owner(ft);
