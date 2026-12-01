@@ -1,0 +1,19 @@
+{
+  "name": "tiktok-motion-edu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic HTML motion-graphics renderer for 9:16 English educational TikTok videos",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "node render.mjs --preview",
+    "still": "node render.mjs --still --sheet",
+    "check": "node check-smooth.mjs",
+    "strip": "node qa-strip.mjs",
+    "sfx": "python3 sfx/synth.py"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.1.0",
+    "playwright": "1.63.0"
+  }
+}

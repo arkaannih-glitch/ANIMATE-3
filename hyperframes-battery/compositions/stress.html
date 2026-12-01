@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cut-bg { position: absolute; inset: 0; }
+    .pouch { position: absolute; left: 320px; top: 270px; width: 440px; height: 680px; }
+    .pouch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .front { position: absolute; inset: 0; }
+    .front-l { clip-path: inset(0 50% 0 0); }
+    .front-r { clip-path: inset(0 0 0 50%); }
+    .part-label {
+      position: absolute; top: 112px; width: 180px; text-align: center;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 42px; letter-spacing: 0.04em;
+      color: var(--ink); text-transform: uppercase; line-height: 1;
+    }
+
+    #stress-anode { position: absolute; inset: 0; }
+    .stress-push { position: absolute; width: 90px; height: 70px; }
+    #stress-full {
+      position: absolute; left: 0; width: 1080px; top: 985px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 120px; line-height: 1; color: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="stress" data-width="1080" data-height="1920">
+    <div id="stress-bg" class="cut-bg"></div>
+    <div id="stress-pouch" class="pouch">
+      <div class="back">
+        <svg viewBox="0 0 440 680">
+        <rect x="18" y="56" width="428" height="630" rx="22" fill="var(--ink)" />
+        <rect x="120" y="0" width="50" height="60" fill="#B8BEC5" stroke="var(--ink)" stroke-width="6" />
+        <rect x="270" y="0" width="50" height="60" fill="#B8BEC5" stroke="var(--ink)" stroke-width="6" />
+        <rect x="6" y="44" width="428" height="630" rx="22" fill="#D9DCE0" stroke="var(--ink)" stroke-width="8" />
+        <rect x="10" y="48" width="420" height="44" rx="18" fill="#AEB4BB" />
+        <rect x="30" y="104" width="180" height="548" rx="10" fill="#E6EBF0" stroke="var(--ink)" stroke-width="4" />
+        <rect x="230" y="104" width="180" height="548" rx="10" fill="#F1F1EE" stroke="var(--ink)" stroke-width="4" />
+        <line x1="220" y1="110" x2="220" y2="646" stroke="var(--ink)" stroke-width="5" stroke-dasharray="14 10" />
+        <circle cx="48" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="591" r="7" fill="#7D8A99" />
+        </svg>
+      </div>
+      <div id="stress-anode">
+        <svg viewBox="0 0 440 680">
+        <rect x="242" y="140" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="200" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="260" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="320" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="380" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="440" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="500" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="560" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect x="242" y="620" width="156" height="12" rx="6" fill="#2B2B2B" />
+        </svg>
+      </div>
+      <div class="part-label" style="left: 30px">Cathode +</div>
+      <div class="part-label" style="left: 230px">Anode &minus;</div>
+      <div class="ions">
+        <svg viewBox="0 0 440 680" style="overflow: visible">
+        <circle id="stress-ion0" class="stress-ion" cx="268" cy="170" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion1" class="stress-ion" cx="322" cy="170" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion2" class="stress-ion" cx="376" cy="170" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion3" class="stress-ion" cx="268" cy="230" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion4" class="stress-ion" cx="322" cy="230" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion5" class="stress-ion" cx="376" cy="230" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion6" class="stress-ion" cx="268" cy="290" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion7" class="stress-ion" cx="322" cy="290" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion8" class="stress-ion" cx="376" cy="290" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion9" class="stress-ion" cx="268" cy="350" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion10" class="stress-ion" cx="322" cy="350" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion11" class="stress-ion" cx="376" cy="350" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion12" class="stress-ion" cx="268" cy="410" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion13" class="stress-ion" cx="322" cy="410" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion14" class="stress-ion stress-extra" cx="-40" cy="230" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion15" class="stress-ion stress-extra" cx="-40" cy="330" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion16" class="stress-ion stress-extra" cx="-40" cy="430" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion17" class="stress-ion stress-extra" cx="-40" cy="530" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion18" class="stress-ion stress-extra" cx="-40" cy="280" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion19" class="stress-ion stress-extra" cx="-40" cy="380" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion20" class="stress-ion stress-extra" cx="-40" cy="480" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="stress-ion21" class="stress-ion stress-extra" cx="-40" cy="580" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        </svg>
+      </div>
+    </div>
+    <svg class="stress-push" style="left:196px; top:450px" viewBox="0 0 90 70"><path d="M0 10 L60 35 L0 60 Z" fill="var(--ink)" /></svg><svg class="stress-push" style="left:196px; top:650px" viewBox="0 0 90 70"><path d="M0 10 L60 35 L0 60 Z" fill="var(--ink)" /></svg><svg class="stress-push" style="left:794px; top:450px" viewBox="0 0 90 70"><path d="M90 10 L30 35 L90 60 Z" fill="var(--ink)" /></svg><svg class="stress-push" style="left:794px; top:650px" viewBox="0 0 90 70"><path d="M90 10 L30 35 L90 60 Z" fill="var(--ink)" /></svg>
+    <div id="stress-full">100%</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#stress-bg", { backgroundColor: "#C9CED4" }, { backgroundColor: "#E5302A", duration: 0.4, ease: "power2.inOut" }, 0.46);
+      tl.fromTo("#stress-full", { scale: 1.5, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.46);
+      tl.set(".stress-extra", { opacity: 0 }, 0);
+      tl.fromTo("#stress-ion14", { attr: { cx: -40, cy: 230 }, opacity: 1 }, { attr: { cx: 376, cy: 410 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 1.80);
+      tl.fromTo("#stress-ion15", { attr: { cx: -40, cy: 330 }, opacity: 1 }, { attr: { cx: 268, cy: 470 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 1.88);
+      tl.fromTo("#stress-ion16", { attr: { cx: -40, cy: 430 }, opacity: 1 }, { attr: { cx: 322, cy: 470 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 1.96);
+      tl.fromTo("#stress-ion17", { attr: { cx: -40, cy: 530 }, opacity: 1 }, { attr: { cx: 376, cy: 470 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.04);
+      tl.fromTo("#stress-ion18", { attr: { cx: -40, cy: 280 }, opacity: 1 }, { attr: { cx: 268, cy: 530 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.12);
+      tl.fromTo("#stress-ion19", { attr: { cx: -40, cy: 380 }, opacity: 1 }, { attr: { cx: 322, cy: 530 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.20);
+      tl.fromTo("#stress-ion20", { attr: { cx: -40, cy: 480 }, opacity: 1 }, { attr: { cx: 376, cy: 530 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.28);
+      tl.fromTo("#stress-ion21", { attr: { cx: -40, cy: 580 }, opacity: 1 }, { attr: { cx: 268, cy: 590 }, opacity: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.36);
+      tl.to("#stress-anode", { scaleX: 1.07, transformOrigin: "50% 50%", duration: 0.5, ease: "power2.out" }, 2.65);
+      tl.fromTo(".stress-push", { x: (i) => (i < 2 ? -50 : 50), opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out", stagger: 0.07 }, 2.65);
+      tl.to(".stress-ion", { x: (i) => (i % 2 ? 2.5 : -2.5), y: (i) => (i % 3 ? -2 : 2), duration: 0.06, ease: "sine.inOut", repeat: 34, yoyo: true }, 2.9499999999999997);
+      tl.fromTo("#stress-pouch", { scaleX: 1 }, { scaleX: 1.045, duration: 0.12, ease: "power2.out" }, 4.79);
+      tl.to("#stress-pouch", { scaleX: 1.02, duration: 0.5, ease: "back.out(1.4)" }, 4.91);
+      tl.to("#stress-full", { y: -160, opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 5.42);
+      tl.to(".stress-push", { opacity: 0, duration: 0.15, ease: "power2.in" }, 5.42);
+      tl.to("#stress-pouch", { scale: 0.42, y: -30, duration: 0.45, ease: "power3.in" }, 5.42);
+      tl.to("#stress-bg", { backgroundColor: "#1B1F2A", duration: 0.4, ease: "power2.inOut" }, 5.47);
+      window.__timelines["stress"] = tl;
+    })();
+  </script>
+</template>

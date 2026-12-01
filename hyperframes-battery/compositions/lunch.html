@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #lunch-bg { position: absolute; inset: 0; background: var(--paper); }
+    #lunch-world { position: absolute; inset: 0; }
+    #lunch-title {
+      position: absolute; left: 0; width: 1080px; top: 250px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 84px; line-height: 1; letter-spacing: -0.01em;
+      color: var(--ink); text-transform: uppercase;
+    }
+    #lunch-title span { display: inline-block; }
+    #lunch-phone { position: absolute; left: 370px; top: 380px; width: 340px; height: 580px; }
+    #lunch-pct {
+      position: absolute; left: 370px; top: 700px; width: 340px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 72px; line-height: 1; color: var(--ink);
+    }
+    #lunch-clock {
+      position: absolute; left: 0; width: 1080px; top: 985px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 128px; line-height: 1; color: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="lunch" data-width="1080" data-height="1920">
+    <div id="lunch-bg"></div>
+    <div id="lunch-world">
+      <div id="lunch-title"><span id="lunch-w1">2</span> <span id="lunch-w2">years</span> <span id="lunch-w3">later</span></div>
+      <svg id="lunch-phone" viewBox="0 0 340 580">
+        <rect x="12" y="14" width="328" height="566" rx="50" fill="var(--ink)" />
+        <rect x="0" y="0" width="328" height="566" rx="50" fill="var(--ink)" />
+        <rect id="lunch-screen" x="16" y="16" width="296" height="534" rx="36" fill="#E9ECEF" />
+        <g transform="translate(64 200)">
+          <rect x="0" y="0" width="190" height="88" rx="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="10" />
+          <rect x="196" y="28" width="14" height="32" rx="5" fill="var(--ink)" />
+          <rect id="lunch-fill" x="14" y="14" width="84" height="60" rx="12" fill="var(--label-yellow)" />
+        </g>
+      </svg>
+      <div id="lunch-pct">52%</div>
+      <div id="lunch-clock">12:30</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = { two: 0.84, dead: 2.01, lunch: 2.38, out: 2.78 };
+      // arrives with the whip: lands blurred, sharpens
+      tl.fromTo("#lunch-world", { x: 1250, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 0);
+      // "two-year-old": the line turns from light grey to ink, word by word
+      tl.fromTo(["#lunch-w1", "#lunch-w2", "#lunch-w3"], { opacity: 0, color: "#BFC3C9" }, { opacity: 1, color: "#111111", duration: 0.14, ease: "power2.out", stagger: 0.09 }, T.two);
+      // "dead": the battery drains to 1% and turns red, the screen dims
+      tl.to("#lunch-fill", { attr: { width: 4 }, fill: "#E5302A", duration: 0.22, ease: "power3.in" }, T.dead - 0.2);
+      tl.set("#lunch-pct", { textContent: "1%", color: "#E5302A" }, T.dead);
+      tl.fromTo("#lunch-pct", { scale: 1.35 }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, T.dead);
+      tl.to("#lunch-screen", { attr: { fill: "#C3C8CF" }, duration: 0.3, ease: "power2.out" }, T.dead);
+      // "lunch": 12:30 lands under the phone
+      tl.fromTo("#lunch-clock", { scale: 1.5, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, T.lunch);
+      // hand-off: the phone drops away; the battery icon carries on in the next scene
+      tl.to(["#lunch-title", "#lunch-clock"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, T.out);
+      tl.to(["#lunch-phone", "#lunch-pct"], { y: 900, duration: 0.28, ease: "power3.in" }, T.out);
+      window.__timelines["lunch"] = tl;
+    })();
+  </script>
+</template>

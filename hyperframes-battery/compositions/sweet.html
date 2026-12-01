@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #sweet-bg { position: absolute; inset: 0; background: var(--paper); }
+    #sweet-icon { position: absolute; left: 160px; top: 420px; width: 760px; height: 347px; overflow: visible; }
+    .sweet-marker { position: absolute; top: 412px; width: 10px; height: 388px; background: var(--ink); transform-origin: 50% 0; }
+    .sweet-num {
+      position: absolute; top: 812px; width: 120px; text-align: center;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 60px; line-height: 1; color: var(--ink);
+    }
+    #sweet-q {
+      position: absolute; left: 169px; width: 673px; top: 455px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 220px; line-height: 1.1; color: var(--ink);
+    }
+    #sweet-pay {
+      position: absolute; left: 0; width: 1080px; top: 250px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 140px; line-height: 1; letter-spacing: -0.01em;
+      color: var(--safe-green); text-shadow: 8px 8px 0 var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="sweet" data-width="1080" data-height="1920">
+    <div id="sweet-bg"></div>
+    <div id="sweet-pay">20&ndash;80%</div>
+    <svg id="sweet-icon" viewBox="0 0 700 320">
+      <rect x="20" y="20" width="620" height="300" rx="56" fill="var(--ink)" />
+      <rect x="8" y="8" width="620" height="300" rx="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="16" />
+      <rect id="sweet-band" x="148.8" y="36" width="338.4" height="244" fill="var(--safe-green)" />
+      <rect x="640" y="104" width="52" height="112" rx="18" fill="var(--ink)" />
+      <g stroke="var(--ink)" stroke-width="6" stroke-linecap="round">
+        <line x1="36" y1="332" x2="36" y2="350" /><line x1="92.4" y1="332" x2="92.4" y2="344" /><line x1="148.8" y1="332" x2="148.8" y2="344" />
+        <line x1="205.2" y1="332" x2="205.2" y2="344" /><line x1="261.6" y1="332" x2="261.6" y2="344" /><line x1="318" y1="332" x2="318" y2="350" />
+        <line x1="374.4" y1="332" x2="374.4" y2="344" /><line x1="430.8" y1="332" x2="430.8" y2="344" /><line x1="487.2" y1="332" x2="487.2" y2="344" />
+        <line x1="543.6" y1="332" x2="543.6" y2="344" /><line x1="600" y1="332" x2="600" y2="350" />
+      </g>
+    </svg>
+    <div id="sweet-q">?</div>
+    <div id="sweet-m20" class="sweet-marker" style="left: 316px"></div>
+    <div id="sweet-m80" class="sweet-marker" style="left: 684px"></div>
+    <div id="sweet-n20" class="sweet-num" style="left: 261px">20</div>
+    <div id="sweet-n80" class="sweet-num" style="left: 629px">80</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = { twenty: 2.49, eighty: 3.05, pct: 3.28 };
+      // the battery icon carries on from the phone and becomes the gauge
+      tl.fromTo("#sweet-icon", { y: 260, scale: 0.45 }, { y: 0, scale: 1, duration: 0.7, ease: "expo.out", transformOrigin: "50% 50%" }, 0);
+      // "sweet spot?": a question mark lands in the battery; it leaves when the first marker drops
+      tl.fromTo("#sweet-q", { scale: 1.5, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, 0.58);
+      tl.to("#sweet-q", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, T.twenty - 0.15);
+      // "20" and "80": markers drop on the words, numbers land under them
+      tl.fromTo("#sweet-m20", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "expo.out" }, T.twenty);
+      tl.fromTo("#sweet-n20", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, T.twenty + 0.05);
+      tl.fromTo("#sweet-band", { attr: { width: 0 } }, { attr: { width: 56.4 }, duration: 0.3, ease: "power2.out" }, T.twenty);
+      tl.fromTo("#sweet-m80", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "expo.out" }, T.eighty);
+      tl.fromTo("#sweet-n80", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, T.eighty + 0.05);
+      tl.to("#sweet-band", { attr: { width: 338.4 }, duration: 0.32, ease: "power3.out" }, T.eighty);
+      // the payoff line lands on "percent" and holds dead still
+      tl.fromTo("#sweet-pay", { scale: 1.4, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, T.pct - 0.05);
+      window.__timelines["sweet"] = tl;
+    })();
+  </script>
+</template>

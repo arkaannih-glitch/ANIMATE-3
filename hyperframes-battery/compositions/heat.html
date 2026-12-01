@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #heat-bg { position: absolute; inset: 0; background: var(--night); }
+    #heat-world { position: absolute; inset: 0; }
+    #heat-bed { position: absolute; left: 120px; top: 330px; width: 840px; height: 800px; }
+    #heat-phone { position: absolute; left: 400px; top: 360px; width: 280px; height: 500px; }
+    #heat-time {
+      position: absolute; left: 400px; top: 450px; width: 280px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1; color: var(--paper);
+    }
+    #heat-thermo { position: absolute; left: 790px; top: 330px; width: 110px; height: 480px; }
+    #heat-moon { position: absolute; left: 170px; top: 300px; width: 150px; height: 150px; }
+    #heat-pillow { position: absolute; left: 250px; top: 372px; width: 580px; height: 320px; transform-origin: 50% 100%; }
+    #heat-cap { position: absolute; left: 320px; top: 895px; width: 440px; height: 240px; }
+    #heat-cap-label {
+      position: absolute; left: 0; top: 0; width: 440px; text-align: center;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 48px; letter-spacing: 0.04em;
+      color: var(--paper); text-transform: uppercase; line-height: 1;
+    }
+    #heat-cap-track { position: absolute; left: 0; top: 60px; width: 440px; height: 40px; border: 6px solid var(--paper); border-radius: 20px; }
+    #heat-cap-fill { position: absolute; left: 6px; top: 6px; width: 416px; height: 16px; border-radius: 8px; background: var(--paper); transform-origin: 0 50%; }
+    #heat-cap-num {
+      position: absolute; left: 0; top: 114px; width: 440px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 64px; line-height: 1; color: var(--paper);
+    }
+    #heat-cap-note {
+      position: absolute; left: 0; top: 188px; width: 440px; text-align: center;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 44px; letter-spacing: 0.04em;
+      color: #9AA3B2; text-transform: uppercase; line-height: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="heat" data-width="1080" data-height="1920">
+    <div id="heat-bg"></div>
+    <div id="heat-world">
+      <svg id="heat-bed" viewBox="0 0 840 800">
+        <rect x="0" y="0" width="840" height="60" rx="20" fill="#2C3242" />
+        <rect x="20" y="40" width="800" height="752" rx="40" fill="#3A4257" stroke="#11141B" stroke-width="8" />
+        <path d="M60 200 C260 230 560 170 780 210 M80 520 C300 560 520 500 760 540" fill="none" stroke="#2C3242" stroke-width="8" stroke-linecap="round" />
+      </svg>
+      <svg id="heat-phone" viewBox="0 0 280 500" style="overflow: visible" data-layout-allow-overflow>
+        <path d="M140 500 C140 540 150 600 120 700" fill="none" stroke="#11141B" stroke-width="14" />
+        <rect x="10" y="12" width="270" height="488" rx="44" fill="#11141B" />
+        <rect x="0" y="0" width="270" height="488" rx="44" fill="var(--ink)" stroke="#5A6378" stroke-width="4" />
+        <rect x="14" y="14" width="242" height="460" rx="32" fill="#262B38" />
+        <g transform="translate(82 250)">
+          <rect x="0" y="0" width="100" height="46" rx="12" fill="none" stroke="var(--paper)" stroke-width="6" />
+          <rect x="104" y="14" width="8" height="18" rx="3" fill="var(--paper)" />
+          <rect x="7" y="7" width="86" height="32" rx="7" fill="var(--safe-green)" />
+          <path d="M54 8 L38 26 H50 L44 40 L62 20 H50 Z" fill="var(--paper)" />
+        </g>
+      </svg>
+      <div id="heat-time">23:12</div>
+      <svg id="heat-moon" viewBox="0 0 150 150">
+        <path d="M98 14 A62 62 0 1 0 136 110 A50 50 0 1 1 98 14 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" />
+      </svg>
+      <svg id="heat-thermo" viewBox="0 0 110 480">
+        <rect x="30" y="8" width="50" height="380" rx="25" fill="var(--paper)" stroke="var(--ink)" stroke-width="8" />
+        <rect id="heat-merc" x="43" y="300" width="24" height="100" rx="12" fill="var(--alarm-red)" />
+        <circle cx="55" cy="420" r="50" fill="var(--alarm-red)" stroke="var(--ink)" stroke-width="8" />
+        <path d="M84 80 H100 M84 150 H100 M84 220 H100 M84 290 H100" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" />
+      </svg>
+      <svg id="heat-pillow" viewBox="0 0 580 320">
+        <path d="M46 34 C160 2 420 2 534 34 C572 110 572 210 534 286 C420 318 160 318 46 286 C8 210 8 110 46 34 Z" fill="var(--ink)" transform="translate(12 14)" />
+        <path d="M46 34 C160 2 420 2 534 34 C572 110 572 210 534 286 C420 318 160 318 46 286 C8 210 8 110 46 34 Z" fill="#E6ECF5" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" />
+        <path d="M84 266 C180 292 400 292 496 266 C520 220 524 190 522 170 C440 248 140 248 58 170 C56 190 60 220 84 266 Z" fill="#B9C6DA" />
+        <path d="M72 58 C170 30 410 30 508 58 C536 120 536 200 508 262 C410 290 170 290 72 262 C44 200 44 120 72 58 Z" fill="none" stroke="#7F90AE" stroke-width="5" stroke-dasharray="14 12" />
+        <path d="M62 52 C100 80 120 96 152 106 M518 52 C480 80 460 96 428 106 M62 268 C100 240 120 228 152 218 M518 268 C480 240 460 228 428 218" fill="none" stroke="#8C9CB8" stroke-width="7" stroke-linecap="round" />
+      </svg>
+      <div id="heat-cap">
+        <div id="heat-cap-label">Max capacity</div>
+        <div id="heat-cap-track"><div id="heat-cap-fill"></div></div>
+        <div id="heat-cap-num">100%</div>
+        <div id="heat-cap-note">Illustrative</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = { heat: 0.15, night: 1.31, pillow: 2.34, wears: 3.14, faster: 4.02, out: 4.55 };
+      // the shrinking cell (previous scene) becomes the phone on the bed
+      tl.fromTo("#heat-bed", { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0);
+      tl.fromTo(["#heat-phone", "#heat-time"], { scale: 0.62, y: -20 }, { scale: 1, y: 0, duration: 0.55, ease: "expo.out", transformOrigin: "50% 50%" }, 0);
+      // "heat": the thermometer slides in and starts to climb
+      tl.fromTo("#heat-thermo", { x: 260 }, { x: 0, duration: 0.5, ease: "expo.out" }, T.heat);
+      tl.fromTo("#heat-merc", { attr: { y: 330, height: 70 } }, { attr: { y: 210, height: 190 }, duration: 0.8, ease: "power2.out" }, T.heat + 0.2);
+      // "overnight": the moon rises and the lock screen runs through the night (steps)
+      tl.fromTo("#heat-moon", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, T.night);
+      [[T.night, "00:07"], [T.night + 0.2, "00:58"], [T.night + 0.4, "01:39"], [T.night + 0.6, "02:14"]].forEach(([t, v]) => tl.set("#heat-time", { textContent: v }, t));
+      // "pillow": it drops on the phone, stretched while falling, squashed on landing
+      tl.fromTo("#heat-pillow", { y: -1000, scaleY: 1.18, scaleX: 0.88 }, { y: 0, duration: 0.36, ease: "power3.in" }, T.pillow - 0.36);
+      tl.to("#heat-pillow", { scaleY: 0.82, scaleX: 1.1, duration: 0.08, ease: "power2.out" }, T.pillow);
+      tl.to("#heat-pillow", { scaleY: 1, scaleX: 1, duration: 0.55, ease: "elastic.out(1, 0.5)" }, T.pillow + 0.08);
+      tl.to("#heat-merc", { attr: { y: 40, height: 360 }, duration: 0.5, ease: "power2.out" }, T.pillow + 0.1);
+      // "wears out even faster": capacity drops 100 -> 85 (illustrative), number in steps
+      tl.fromTo("#heat-cap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, T.wears - 0.15);
+      tl.to("#heat-cap-fill", { scaleX: 0.85, backgroundColor: "#E5302A", duration: 0.9, ease: "power2.inOut" }, T.wears + 0.1);
+      [[0.25, "97%"], [0.45, "94%"], [0.65, "90%"], [0.85, "87%"], [1.0, "85%"]].forEach(([d, v]) => tl.set("#heat-cap-num", { textContent: v }, T.wears + d));
+      // whip to the next day
+      tl.to("#heat-world", { x: -1250, filter: "blur(14px)", duration: 0.32, ease: "power3.in" }, T.out);
+      window.__timelines["heat"] = tl;
+    })();
+  </script>
+</template>

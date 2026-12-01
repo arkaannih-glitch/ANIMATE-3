@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cut-bg { position: absolute; inset: 0; }
+    .pouch { position: absolute; left: 320px; top: 270px; width: 440px; height: 680px; }
+    .pouch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .front { position: absolute; inset: 0; }
+    .front-l { clip-path: inset(0 50% 0 0); }
+    .front-r { clip-path: inset(0 0 0 50%); }
+    .part-label {
+      position: absolute; top: 112px; width: 180px; text-align: center;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 42px; letter-spacing: 0.04em;
+      color: var(--ink); text-transform: uppercase; line-height: 1;
+    }
+
+    #cell-arrow { position: absolute; left: 470px; top: 1000px; width: 140px; height: 60px; }
+  </style>
+  <div id="root" data-composition-id="cell" data-width="1080" data-height="1920">
+    <div id="cell-bg" class="cut-bg"></div>
+    <div id="cell-pouch" class="pouch">
+      <div class="back">
+        <svg viewBox="0 0 440 680">
+        <rect x="18" y="56" width="428" height="630" rx="22" fill="var(--ink)" />
+        <rect x="120" y="0" width="50" height="60" fill="#B8BEC5" stroke="var(--ink)" stroke-width="6" />
+        <rect x="270" y="0" width="50" height="60" fill="#B8BEC5" stroke="var(--ink)" stroke-width="6" />
+        <rect x="6" y="44" width="428" height="630" rx="22" fill="#D9DCE0" stroke="var(--ink)" stroke-width="8" />
+        <rect x="10" y="48" width="420" height="44" rx="18" fill="#AEB4BB" />
+        <rect x="30" y="104" width="180" height="548" rx="10" fill="#E6EBF0" stroke="var(--ink)" stroke-width="4" />
+        <rect x="230" y="104" width="180" height="548" rx="10" fill="#F1F1EE" stroke="var(--ink)" stroke-width="4" />
+        <line x1="220" y1="110" x2="220" y2="646" stroke="var(--ink)" stroke-width="5" stroke-dasharray="14 10" />
+        <circle cx="48" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="175" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="227" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="279" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="331" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="383" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="435" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="487" r="7" fill="#7D8A99" />
+        <circle cx="65" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="99" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="133" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="167" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="201" cy="539" r="7" fill="#7D8A99" />
+        <circle cx="48" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="82" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="116" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="150" cy="591" r="7" fill="#7D8A99" />
+        <circle cx="184" cy="591" r="7" fill="#7D8A99" />
+        <rect class="sheet" x="242" y="140" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="200" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="260" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="320" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="380" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="440" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="500" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="560" width="156" height="12" rx="6" fill="#2B2B2B" />
+        <rect class="sheet" x="242" y="620" width="156" height="12" rx="6" fill="#2B2B2B" />
+        </svg>
+      </div>
+      <div id="cell-lab-cat" class="part-label cell-plabel" style="left: 30px">Cathode +</div>
+      <div id="cell-lab-ano" class="part-label cell-plabel" style="left: 230px">Anode &minus;</div>
+      <div class="ions">
+        <svg viewBox="0 0 440 680" style="overflow: visible">
+        <circle id="cell-ion0" class="cell-ion" cx="82" cy="175" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion1" class="cell-ion" cx="150" cy="175" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion2" class="cell-ion" cx="65" cy="227" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion3" class="cell-ion" cx="167" cy="227" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion4" class="cell-ion" cx="82" cy="279" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion5" class="cell-ion" cx="150" cy="279" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion6" class="cell-ion" cx="99" cy="331" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion7" class="cell-ion" cx="167" cy="331" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion8" class="cell-ion" cx="116" cy="383" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion9" class="cell-ion" cx="65" cy="435" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion10" class="cell-ion" cx="133" cy="435" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion11" class="cell-ion" cx="82" cy="487" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion12" class="cell-ion" cx="184" cy="487" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <circle id="cell-ion13" class="cell-ion" cx="167" cy="539" r="15" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        </svg>
+      </div>
+      <div id="cell-front-l" class="front front-l">
+        <svg viewBox="0 0 440 680">
+        <rect x="6" y="44" width="428" height="630" rx="22" fill="#D9DCE0" stroke="var(--ink)" stroke-width="8" />
+        <rect x="10" y="48" width="420" height="44" rx="18" fill="#AEB4BB" />
+        <rect x="44" y="100" width="22" height="560" fill="#E9ECEF" />
+        <rect x="76" y="130" width="300" height="470" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="5" />
+        <rect x="76" y="130" width="300" height="70" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <text x="226" y="290" text-anchor="middle" font-family="Archivo Black" font-size="74" fill="var(--ink)">LI-ION</text>
+        <text x="226" y="350" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="40" letter-spacing="2" fill="var(--ink)">POLYMER CELL</text>
+        <g fill="none" stroke="var(--ink)" stroke-width="7">
+        <circle cx="166" cy="480" r="46" /><path d="M166 508 C140 494 148 468 166 446 C170 466 186 470 178 492 C174 504 168 508 166 508 Z" fill="var(--ink)" stroke="none" /><line x1="134" y1="448" x2="198" y2="512" stroke="var(--alarm-red)" />
+        <circle cx="286" cy="480" r="46" /><rect x="266" y="458" width="40" height="50" rx="4" /><line x1="260" y1="454" x2="312" y2="454" /><line x1="254" y1="448" x2="318" y2="512" stroke="var(--alarm-red)" />
+        </g>
+        <text x="226" y="575" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="30" letter-spacing="2" fill="var(--ink)">RECHARGEABLE</text>
+        </svg>
+      </div>
+      <div id="cell-front-r" class="front front-r">
+        <svg viewBox="0 0 440 680">
+        <rect x="6" y="44" width="428" height="630" rx="22" fill="#D9DCE0" stroke="var(--ink)" stroke-width="8" />
+        <rect x="10" y="48" width="420" height="44" rx="18" fill="#AEB4BB" />
+        <rect x="44" y="100" width="22" height="560" fill="#E9ECEF" />
+        <rect x="76" y="130" width="300" height="470" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="5" />
+        <rect x="76" y="130" width="300" height="70" fill="var(--label-yellow)" stroke="var(--ink)" stroke-width="5" />
+        <text x="226" y="290" text-anchor="middle" font-family="Archivo Black" font-size="74" fill="var(--ink)">LI-ION</text>
+        <text x="226" y="350" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="40" letter-spacing="2" fill="var(--ink)">POLYMER CELL</text>
+        <g fill="none" stroke="var(--ink)" stroke-width="7">
+        <circle cx="166" cy="480" r="46" /><path d="M166 508 C140 494 148 468 166 446 C170 466 186 470 178 492 C174 504 168 508 166 508 Z" fill="var(--ink)" stroke="none" /><line x1="134" y1="448" x2="198" y2="512" stroke="var(--alarm-red)" />
+        <circle cx="286" cy="480" r="46" /><rect x="266" y="458" width="40" height="50" rx="4" /><line x1="260" y1="454" x2="312" y2="454" /><line x1="254" y1="448" x2="318" y2="512" stroke="var(--alarm-red)" />
+        </g>
+        <text x="226" y="575" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="30" letter-spacing="2" fill="var(--ink)">RECHARGEABLE</text>
+        </svg>
+      </div>
+    </div>
+    <svg id="cell-arrow" viewBox="0 0 140 60"><path d="M6 30 H118 M92 8 L124 30 L92 52" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cell-bg", { backgroundColor: "#E5302A" }, { backgroundColor: "#C9CED4", duration: 0.45, ease: "power2.inOut" }, 0);
+      tl.fromTo("#cell-pouch", { scale: 1.35, y: 40 }, { scale: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+      tl.to("#cell-front-l", { x: -560, duration: 0.5, ease: "power3.in" }, 2.03);
+      tl.to("#cell-front-r", { x: 560, duration: 0.5, ease: "power3.in" }, 2.09);
+      tl.set(["#cell-front-l", "#cell-front-r"], { opacity: 0 }, 2.5999999999999996);
+      tl.fromTo(".cell-plabel", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.08 }, 2.4299999999999997);
+      tl.fromTo(".cell-ion", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.32, ease: "back.out(2)", stagger: 0.045 }, 2.43);
+      tl.fromTo("#cell-arrow", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 3.77);
+      tl.to("#cell-ion0", { attr: { cx: 268, cy: 170 }, duration: 0.75, ease: "power2.inOut" }, 3.92);
+      tl.to("#cell-ion1", { attr: { cx: 322, cy: 170 }, duration: 0.75, ease: "power2.inOut" }, 4.02);
+      tl.to("#cell-ion2", { attr: { cx: 376, cy: 170 }, duration: 0.75, ease: "power2.inOut" }, 4.12);
+      tl.to("#cell-ion3", { attr: { cx: 268, cy: 230 }, duration: 0.75, ease: "power2.inOut" }, 4.22);
+      tl.to("#cell-ion4", { attr: { cx: 322, cy: 230 }, duration: 0.75, ease: "power2.inOut" }, 4.32);
+      tl.to("#cell-ion5", { attr: { cx: 376, cy: 230 }, duration: 0.75, ease: "power2.inOut" }, 4.42);
+      tl.to("#cell-ion6", { attr: { cx: 268, cy: 290 }, duration: 0.75, ease: "power2.inOut" }, 4.52);
+      tl.to("#cell-ion7", { attr: { cx: 322, cy: 290 }, duration: 0.75, ease: "power2.inOut" }, 4.62);
+      tl.to("#cell-ion8", { attr: { cx: 376, cy: 290 }, duration: 0.75, ease: "power2.inOut" }, 4.72);
+      tl.to("#cell-ion9", { attr: { cx: 268, cy: 350 }, duration: 0.75, ease: "power2.inOut" }, 4.82);
+      tl.to("#cell-ion10", { attr: { cx: 322, cy: 350 }, duration: 0.75, ease: "power2.inOut" }, 4.92);
+      tl.to("#cell-ion11", { attr: { cx: 376, cy: 350 }, duration: 0.75, ease: "power2.inOut" }, 5.02);
+      tl.to("#cell-ion12", { attr: { cx: 268, cy: 410 }, duration: 0.75, ease: "power2.inOut" }, 5.12);
+      tl.to("#cell-ion13", { attr: { cx: 322, cy: 410 }, duration: 0.75, ease: "power2.inOut" }, 5.22);
+      window.__timelines["cell"] = tl;
+    })();
+  </script>
+</template>

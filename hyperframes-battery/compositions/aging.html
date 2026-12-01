@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #aging-bg { position: absolute; inset: 0; background: var(--paper); }
+    #aging-line {
+      position: absolute; left: 0; width: 1080px; top: 300px; display: flex; justify-content: center; gap: 22px;
+      font-family: "Oswald", sans-serif; font-weight: 600; font-size: 72px;
+      letter-spacing: 0.04em; line-height: 1; color: var(--ink); text-transform: uppercase; white-space: nowrap;
+    }
+    #aging-slot { position: relative; display: inline-block; width: 150px; height: 72px; }
+    #aging-slot span { position: absolute; left: 0; top: 0; }
+    #aging-kill-wrap { position: absolute; left: 0; width: 1080px; top: 420px; height: 200px; }
+    #aging-kill {
+      position: absolute; left: 0; width: 1080px; top: 0; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 180px; line-height: 1; color: var(--ink); text-transform: uppercase;
+    }
+    #aging-strike { position: absolute; left: 150px; top: 78px; width: 780px; height: 30px; background: var(--alarm-red); transform-origin: 0 50%; }
+    #aging-mark { position: absolute; left: 230px; top: 460px; width: 620px; height: 120px; background: var(--label-yellow); transform-origin: 0 50%; }
+    #aging-word {
+      position: absolute; left: 0; width: 1080px; top: 420px; text-align: center;
+      font-family: "Archivo Black", sans-serif; font-size: 180px; line-height: 1; color: var(--ink); text-transform: uppercase;
+    }
+    #aging-word span { display: inline-block; }
+    #aging-icon { position: absolute; left: 320px; top: 700px; width: 440px; height: 201px; overflow: visible; }
+    #aging-body { transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="aging" data-width="1080" data-height="1920">
+    <div id="aging-bg"></div>
+    <div id="aging-line"><span id="aging-youre">You're</span><span id="aging-slot"><span id="aging-not">not</span><span id="aging-just">just</span></span></div>
+    <div id="aging-mark"></div>
+    <div id="aging-word"><span>A</span><span>g</span><span>i</span><span>n</span><span>g</span></div>
+    <div id="aging-kill-wrap">
+      <div id="aging-kill">Killing</div>
+      <div id="aging-strike"></div>
+    </div>
+    <svg id="aging-icon" viewBox="0 0 700 320">
+      <g id="aging-body">
+        <rect x="20" y="20" width="620" height="300" rx="56" fill="var(--ink)" />
+        <rect x="8" y="8" width="620" height="300" rx="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="16" />
+        <rect id="aging-fill" x="36" y="36" width="338" height="244" rx="32" fill="var(--label-yellow)" />
+      </g>
+      <rect id="aging-nub" x="640" y="104" width="52" height="112" rx="18" fill="var(--ink)" />
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = { youre: 0.2, not: 0.3, kill: 0.65, just: 1.88, aging: 2.36, faster: 2.77, out: 3.9 };
+      tl.fromTo("#aging-icon", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+      // per word: blur in, no translate
+      tl.fromTo("#aging-youre", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, T.youre);
+      tl.fromTo("#aging-not", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, T.not);
+      tl.fromTo("#aging-kill", { opacity: 0, filter: "blur(10px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.2, ease: "expo.out" }, T.kill);
+      // "just": NOT becomes JUST, a red strike goes through KILLING, KILLING falls away
+      tl.to("#aging-not", { opacity: 0, filter: "blur(6px)", duration: 0.12, ease: "power2.in" }, T.just - 0.06);
+      tl.fromTo("#aging-just", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, T.just + 0.06);
+      tl.fromTo("#aging-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, T.just);
+      tl.to("#aging-kill-wrap", { y: 1300, rotation: 9, duration: 0.5, ease: "power3.in" }, T.just + 0.2);
+      // "aging": a marker band, then the word prints letter by letter in its place
+      tl.fromTo("#aging-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, T.aging - 0.2);
+      tl.fromTo("#aging-word span", { opacity: 0.0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out", stagger: 0.05 }, T.aging);
+      // "faster": the battery's capacity steps down (shorter body)
+      [[T.faster, 0.9, 304], [T.faster + 0.28, 0.8, 270], [T.faster + 0.56, 0.7, 236]].forEach(([t, sx, w]) => {
+        tl.to("#aging-body", { scaleX: sx, duration: 0.14, ease: "power3.out" }, t);
+        tl.to("#aging-nub", { x: -640 * (1 - sx), duration: 0.14, ease: "power3.out" }, t);
+      });
+      // hand-off: words leave, the ground floods yellow, the battery moves up for the end card
+      tl.to(["#aging-youre", "#aging-just", "#aging-word", "#aging-mark"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, T.out);
+      tl.to("#aging-body", { scaleX: 1, duration: 0.33, ease: "power2.inOut" }, T.out);
+      tl.to("#aging-nub", { x: 0, duration: 0.33, ease: "power2.inOut" }, T.out);
+      tl.to("#aging-icon", { x: -90, y: -180, scale: 620 / 440, duration: 0.33, ease: "power2.inOut", transformOrigin: "0% 0%" }, T.out);
+      tl.to("#aging-fill", { attr: { width: 112.8 }, fill: "#1E9E5A", duration: 0.33, ease: "power2.inOut" }, T.out);
+      tl.to("#aging-bg", { backgroundColor: "#FFD60A", duration: 0.33, ease: "power2.inOut" }, T.out);
+      window.__timelines["aging"] = tl;
+    })();
+  </script>
+</template>

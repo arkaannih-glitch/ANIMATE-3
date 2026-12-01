@@ -1,0 +1,14 @@
+node_modules/
+out/*
+!out/test.mp4
+!out/preview.mp4
+!out/battery_final.mp4
+!out/battery_final_sheet.png
+!out/stills/
+out/stills/*
+!out/stills/battery_sheet.png
+__pycache__/
+
+# other agents' copies of the HyperFrames skills (Claude Code uses .claude/skills)
+.agents/
+agent/

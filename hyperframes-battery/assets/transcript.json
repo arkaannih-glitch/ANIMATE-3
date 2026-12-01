@@ -1,0 +1,821 @@
+[
+ {
+  "id": "w0",
+  "text": "Stop",
+  "start": 0.0,
+  "end": 0.51,
+  "segment": "S1"
+ },
+ {
+  "id": "w1",
+  "text": "charging",
+  "start": 0.51,
+  "end": 0.93,
+  "segment": "S1"
+ },
+ {
+  "id": "w2",
+  "text": "your",
+  "start": 0.93,
+  "end": 1.02,
+  "segment": "S1"
+ },
+ {
+  "id": "w3",
+  "text": "phone",
+  "start": 1.02,
+  "end": 1.4,
+  "segment": "S1"
+ },
+ {
+  "id": "w4",
+  "text": "to",
+  "start": 1.4,
+  "end": 1.52,
+  "segment": "S1"
+ },
+ {
+  "id": "w5",
+  "text": "100%",
+  "start": 1.52,
+  "end": 3.0,
+  "segment": "S1"
+ },
+ {
+  "id": "w6",
+  "text": "Your",
+  "start": 3.368,
+  "end": 3.508,
+  "segment": "S2"
+ },
+ {
+  "id": "w7",
+  "text": "battery",
+  "start": 3.508,
+  "end": 3.978,
+  "segment": "S2"
+ },
+ {
+  "id": "w8",
+  "text": "is",
+  "start": 3.978,
+  "end": 4.118,
+  "segment": "S2"
+ },
+ {
+  "id": "w9",
+  "text": "basically",
+  "start": 4.118,
+  "end": 4.698,
+  "segment": "S2"
+ },
+ {
+  "id": "w10",
+  "text": "a",
+  "start": 4.698,
+  "end": 4.748,
+  "segment": "S2"
+ },
+ {
+  "id": "w11",
+  "text": "box",
+  "start": 4.748,
+  "end": 5.158,
+  "segment": "S2"
+ },
+ {
+  "id": "w12",
+  "text": "full",
+  "start": 5.158,
+  "end": 5.338,
+  "segment": "S2"
+ },
+ {
+  "id": "w13",
+  "text": "of",
+  "start": 5.338,
+  "end": 5.458,
+  "segment": "S2"
+ },
+ {
+  "id": "w14",
+  "text": "lithium",
+  "start": 5.458,
+  "end": 5.858,
+  "segment": "S2"
+ },
+ {
+  "id": "w15",
+  "text": "ions",
+  "start": 5.858,
+  "end": 6.498,
+  "segment": "S2"
+ },
+ {
+  "id": "w16",
+  "text": "Charging",
+  "start": 6.858,
+  "end": 7.378,
+  "segment": "S2"
+ },
+ {
+  "id": "w17",
+  "text": "pushes",
+  "start": 7.378,
+  "end": 7.738,
+  "segment": "S2"
+ },
+ {
+  "id": "w18",
+  "text": "them",
+  "start": 7.738,
+  "end": 7.918,
+  "segment": "S2"
+ },
+ {
+  "id": "w19",
+  "text": "from",
+  "start": 7.918,
+  "end": 8.178,
+  "segment": "S2"
+ },
+ {
+  "id": "w20",
+  "text": "one",
+  "start": 8.178,
+  "end": 8.398,
+  "segment": "S2"
+ },
+ {
+  "id": "w21",
+  "text": "side",
+  "start": 8.398,
+  "end": 8.738,
+  "segment": "S2"
+ },
+ {
+  "id": "w22",
+  "text": "to",
+  "start": 8.738,
+  "end": 8.848,
+  "segment": "S2"
+ },
+ {
+  "id": "w23",
+  "text": "the",
+  "start": 8.848,
+  "end": 9.028,
+  "segment": "S2"
+ },
+ {
+  "id": "w24",
+  "text": "other",
+  "start": 9.028,
+  "end": 9.418,
+  "segment": "S2"
+ },
+ {
+  "id": "w25",
+  "text": "But",
+  "start": 9.662,
+  "end": 9.882,
+  "segment": "S3"
+ },
+ {
+  "id": "w26",
+  "text": "at",
+  "start": 9.882,
+  "end": 10.002,
+  "segment": "S3"
+ },
+ {
+  "id": "w27",
+  "text": "100%",
+  "start": 10.002,
+  "end": 11.212,
+  "segment": "S3"
+ },
+ {
+  "id": "w28",
+  "text": "they're",
+  "start": 11.212,
+  "end": 11.342,
+  "segment": "S3"
+ },
+ {
+  "id": "w29",
+  "text": "packed",
+  "start": 11.342,
+  "end": 11.682,
+  "segment": "S3"
+ },
+ {
+  "id": "w30",
+  "text": "in",
+  "start": 11.682,
+  "end": 11.802,
+  "segment": "S3"
+ },
+ {
+  "id": "w31",
+  "text": "so",
+  "start": 11.802,
+  "end": 12.192,
+  "segment": "S3"
+ },
+ {
+  "id": "w32",
+  "text": "tight",
+  "start": 12.192,
+  "end": 12.572,
+  "segment": "S3"
+ },
+ {
+  "id": "w33",
+  "text": "that",
+  "start": 12.572,
+  "end": 12.732,
+  "segment": "S3"
+ },
+ {
+  "id": "w34",
+  "text": "the",
+  "start": 12.732,
+  "end": 12.832,
+  "segment": "S3"
+ },
+ {
+  "id": "w35",
+  "text": "battery",
+  "start": 12.832,
+  "end": 13.302,
+  "segment": "S3"
+ },
+ {
+  "id": "w36",
+  "text": "is",
+  "start": 13.302,
+  "end": 13.392,
+  "segment": "S3"
+ },
+ {
+  "id": "w37",
+  "text": "under",
+  "start": 13.392,
+  "end": 13.652,
+  "segment": "S3"
+ },
+ {
+  "id": "w38",
+  "text": "constant",
+  "start": 13.652,
+  "end": 14.332,
+  "segment": "S3"
+ },
+ {
+  "id": "w39",
+  "text": "stress",
+  "start": 14.332,
+  "end": 14.922,
+  "segment": "S3"
+ },
+ {
+  "id": "w40",
+  "text": "Add",
+  "start": 15.412,
+  "end": 15.562,
+  "segment": "S3"
+ },
+ {
+  "id": "w41",
+  "text": "heat",
+  "start": 15.562,
+  "end": 16.142,
+  "segment": "S3"
+ },
+ {
+  "id": "w42",
+  "text": "like",
+  "start": 16.142,
+  "end": 16.332,
+  "segment": "S3"
+ },
+ {
+  "id": "w43",
+  "text": "charging",
+  "start": 16.332,
+  "end": 16.722,
+  "segment": "S3"
+ },
+ {
+  "id": "w44",
+  "text": "overnight",
+  "start": 16.722,
+  "end": 17.182,
+  "segment": "S3"
+ },
+ {
+  "id": "w45",
+  "text": "under",
+  "start": 17.182,
+  "end": 17.392,
+  "segment": "S3"
+ },
+ {
+  "id": "w46",
+  "text": "your",
+  "start": 17.392,
+  "end": 17.532,
+  "segment": "S3"
+ },
+ {
+  "id": "w47",
+  "text": "pillow",
+  "start": 17.532,
+  "end": 18.042,
+  "segment": "S3"
+ },
+ {
+  "id": "w48",
+  "text": "and",
+  "start": 18.392,
+  "end": 18.492,
+  "segment": "S3"
+ },
+ {
+  "id": "w49",
+  "text": "it",
+  "start": 18.492,
+  "end": 18.552,
+  "segment": "S3"
+ },
+ {
+  "id": "w50",
+  "text": "wears",
+  "start": 18.552,
+  "end": 18.902,
+  "segment": "S3"
+ },
+ {
+  "id": "w51",
+  "text": "out",
+  "start": 18.902,
+  "end": 19.112,
+  "segment": "S3"
+ },
+ {
+  "id": "w52",
+  "text": "even",
+  "start": 19.112,
+  "end": 19.432,
+  "segment": "S3"
+ },
+ {
+  "id": "w53",
+  "text": "faster",
+  "start": 19.432,
+  "end": 20.232,
+  "segment": "S3"
+ },
+ {
+  "id": "w54",
+  "text": "That's",
+  "start": 20.329,
+  "end": 20.819,
+  "segment": "S4"
+ },
+ {
+  "id": "w55",
+  "text": "why",
+  "start": 20.819,
+  "end": 20.989,
+  "segment": "S4"
+ },
+ {
+  "id": "w56",
+  "text": "your",
+  "start": 20.989,
+  "end": 21.119,
+  "segment": "S4"
+ },
+ {
+  "id": "w57",
+  "text": "two-year-old",
+  "start": 21.119,
+  "end": 21.669,
+  "segment": "S4"
+ },
+ {
+  "id": "w58",
+  "text": "phone",
+  "start": 21.669,
+  "end": 22.039,
+  "segment": "S4"
+ },
+ {
+  "id": "w59",
+  "text": "is",
+  "start": 22.039,
+  "end": 22.209,
+  "segment": "S4"
+ },
+ {
+  "id": "w60",
+  "text": "dead",
+  "start": 22.209,
+  "end": 22.439,
+  "segment": "S4"
+ },
+ {
+  "id": "w61",
+  "text": "by",
+  "start": 22.439,
+  "end": 22.609,
+  "segment": "S4"
+ },
+ {
+  "id": "w62",
+  "text": "lunch",
+  "start": 22.609,
+  "end": 23.109,
+  "segment": "S4"
+ },
+ {
+  "id": "w63",
+  "text": "The",
+  "start": 23.516,
+  "end": 23.616,
+  "segment": "S5"
+ },
+ {
+  "id": "w64",
+  "text": "sweet",
+  "start": 23.616,
+  "end": 23.916,
+  "segment": "S5"
+ },
+ {
+  "id": "w65",
+  "text": "spot",
+  "start": 23.916,
+  "end": 24.246,
+  "segment": "S5"
+ },
+ {
+  "id": "w66",
+  "text": "Keep",
+  "start": 24.586,
+  "end": 24.806,
+  "segment": "S5"
+ },
+ {
+  "id": "w67",
+  "text": "it",
+  "start": 24.806,
+  "end": 24.916,
+  "segment": "S5"
+ },
+ {
+  "id": "w68",
+  "text": "somewhere",
+  "start": 24.916,
+  "end": 25.296,
+  "segment": "S5"
+ },
+ {
+  "id": "w69",
+  "text": "between",
+  "start": 25.296,
+  "end": 25.666,
+  "segment": "S5"
+ },
+ {
+  "id": "w70",
+  "text": "20",
+  "start": 25.666,
+  "end": 25.996,
+  "segment": "S5"
+ },
+ {
+  "id": "w71",
+  "text": "and",
+  "start": 25.996,
+  "end": 26.386,
+  "segment": "S5"
+ },
+ {
+  "id": "w72",
+  "text": "80",
+  "start": 26.386,
+  "end": 26.616,
+  "segment": "S5"
+ },
+ {
+  "id": "w73",
+  "text": "percent",
+  "start": 26.616,
+  "end": 27.286,
+  "segment": "S5"
+ },
+ {
+  "id": "w74",
+  "text": "And",
+  "start": 27.504,
+  "end": 27.604,
+  "segment": "S6"
+ },
+ {
+  "id": "w75",
+  "text": "you",
+  "start": 27.604,
+  "end": 27.684,
+  "segment": "S6"
+ },
+ {
+  "id": "w76",
+  "text": "don't",
+  "start": 27.684,
+  "end": 27.924,
+  "segment": "S6"
+ },
+ {
+  "id": "w77",
+  "text": "have",
+  "start": 27.924,
+  "end": 28.114,
+  "segment": "S6"
+ },
+ {
+  "id": "w78",
+  "text": "to",
+  "start": 28.114,
+  "end": 28.224,
+  "segment": "S6"
+ },
+ {
+  "id": "w79",
+  "text": "babysit",
+  "start": 28.224,
+  "end": 28.734,
+  "segment": "S6"
+ },
+ {
+  "id": "w80",
+  "text": "it",
+  "start": 28.734,
+  "end": 28.894,
+  "segment": "S6"
+ },
+ {
+  "id": "w81",
+  "text": "Most",
+  "start": 29.244,
+  "end": 29.554,
+  "segment": "S6"
+ },
+ {
+  "id": "w82",
+  "text": "phones",
+  "start": 29.554,
+  "end": 29.854,
+  "segment": "S6"
+ },
+ {
+  "id": "w83",
+  "text": "now",
+  "start": 29.854,
+  "end": 30.064,
+  "segment": "S6"
+ },
+ {
+  "id": "w84",
+  "text": "have",
+  "start": 30.064,
+  "end": 30.254,
+  "segment": "S6"
+ },
+ {
+  "id": "w85",
+  "text": "a",
+  "start": 30.254,
+  "end": 30.314,
+  "segment": "S6"
+ },
+ {
+  "id": "w86",
+  "text": "charge",
+  "start": 30.314,
+  "end": 30.764,
+  "segment": "S6"
+ },
+ {
+  "id": "w87",
+  "text": "limit",
+  "start": 30.764,
+  "end": 31.094,
+  "segment": "S6"
+ },
+ {
+  "id": "w88",
+  "text": "or",
+  "start": 31.094,
+  "end": 31.334,
+  "segment": "S6"
+ },
+ {
+  "id": "w89",
+  "text": "optimized",
+  "start": 31.414,
+  "end": 31.954,
+  "segment": "S6"
+ },
+ {
+  "id": "w90",
+  "text": "charging",
+  "start": 31.954,
+  "end": 32.414,
+  "segment": "S6"
+ },
+ {
+  "id": "w91",
+  "text": "Check",
+  "start": 32.784,
+  "end": 33.004,
+  "segment": "S6"
+ },
+ {
+  "id": "w92",
+  "text": "your",
+  "start": 33.004,
+  "end": 33.104,
+  "segment": "S6"
+ },
+ {
+  "id": "w93",
+  "text": "battery",
+  "start": 33.104,
+  "end": 33.474,
+  "segment": "S6"
+ },
+ {
+  "id": "w94",
+  "text": "settings",
+  "start": 33.474,
+  "end": 34.004,
+  "segment": "S6"
+ },
+ {
+  "id": "w95",
+  "text": "You're",
+  "start": 34.363,
+  "end": 34.463,
+  "segment": "S7"
+ },
+ {
+  "id": "w96",
+  "text": "not",
+  "start": 34.463,
+  "end": 34.813,
+  "segment": "S7"
+ },
+ {
+  "id": "w97",
+  "text": "killing",
+  "start": 34.813,
+  "end": 35.153,
+  "segment": "S7"
+ },
+ {
+  "id": "w98",
+  "text": "your",
+  "start": 35.153,
+  "end": 35.263,
+  "segment": "S7"
+ },
+ {
+  "id": "w99",
+  "text": "phone",
+  "start": 35.263,
+  "end": 35.823,
+  "segment": "S7"
+ },
+ {
+  "id": "w100",
+  "text": "You're",
+  "start": 36.043,
+  "end": 36.133,
+  "segment": "S7"
+ },
+ {
+  "id": "w101",
+  "text": "just",
+  "start": 36.133,
+  "end": 36.523,
+  "segment": "S7"
+ },
+ {
+  "id": "w102",
+  "text": "aging",
+  "start": 36.523,
+  "end": 36.853,
+  "segment": "S7"
+ },
+ {
+  "id": "w103",
+  "text": "it",
+  "start": 36.853,
+  "end": 36.933,
+  "segment": "S7"
+ },
+ {
+  "id": "w104",
+  "text": "faster",
+  "start": 36.933,
+  "end": 37.413,
+  "segment": "S7"
+ },
+ {
+  "id": "w105",
+  "text": "than",
+  "start": 37.413,
+  "end": 37.563,
+  "segment": "S7"
+ },
+ {
+  "id": "w106",
+  "text": "you",
+  "start": 37.563,
+  "end": 37.663,
+  "segment": "S7"
+ },
+ {
+  "id": "w107",
+  "text": "need",
+  "start": 37.663,
+  "end": 37.883,
+  "segment": "S7"
+ },
+ {
+  "id": "w108",
+  "text": "to",
+  "start": 37.883,
+  "end": 38.293,
+  "segment": "S7"
+ },
+ {
+  "id": "w109",
+  "text": "Follow",
+  "start": 38.593,
+  "end": 38.983,
+  "segment": "S8"
+ },
+ {
+  "id": "w110",
+  "text": "for",
+  "start": 38.983,
+  "end": 39.153,
+  "segment": "S8"
+ },
+ {
+  "id": "w111",
+  "text": "more",
+  "start": 39.153,
+  "end": 39.403,
+  "segment": "S8"
+ },
+ {
+  "id": "w112",
+  "text": "stuff",
+  "start": 39.403,
+  "end": 39.813,
+  "segment": "S8"
+ },
+ {
+  "id": "w113",
+  "text": "nobody",
+  "start": 39.813,
+  "end": 40.363,
+  "segment": "S8"
+ },
+ {
+  "id": "w114",
+  "text": "explained",
+  "start": 40.363,
+  "end": 40.833,
+  "segment": "S8"
+ },
+ {
+  "id": "w115",
+  "text": "to",
+  "start": 40.833,
+  "end": 40.933,
+  "segment": "S8"
+ },
+ {
+  "id": "w116",
+  "text": "you",
+  "start": 40.933,
+  "end": 41.323,
+  "segment": "S8"
+ }
+]
