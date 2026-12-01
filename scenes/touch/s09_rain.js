@@ -75,7 +75,7 @@
       S10.xp = K.makePen(K.$('wtop'), 'cross', '#D9442E', { width: 10, seed: 41 });
       S10.T = { glove: K.w('S10a', 'gloves'), block: K.snap(K.w('S10a', 'block')), plastic: K.w('S10b', 'plastic'), pen: K.snap(K.w('S10b', 'pen')), nothing: K.snap(K.w('S10b', 'nothing')) };
       K.headline('Gloves <span class="y" data-at="30.7667">block it.</span>', S10.T.glove, 31.4, { plate: true });
-      K.headline('A plastic pen does<br><span class="y" data-at="32.7">nothing.</span>', S10.T.plastic, 33.15, { plate: true });
+      K.headline('A plastic pen<br>does <span class="y" data-at="32.7">nothing.</span>', S10.T.plastic, 33.15, { plate: true });
       [
         { name: 'cloth', end: 30.45, gain: -11 },
         { name: 'hum', at: 29.95, gain: -16, pitch: -5, dur: 1.3, fade: 0.4 },
@@ -96,13 +96,14 @@
       const T = S10.T;
       const vw = K.view(t);
       const top = ST.glassTop(vw);
-      const loopIn = K.EASE_OUT(clamp((t - 29.98) / 0.45)) * (1 - K.EASE_IN(clamp((t - 33.05) / 0.3)));
+      const loopIn = K.EASE_OUT(clamp((t - 29.98) / 0.45)) * (1 - K.EASE_IN(clamp((t - 32.75) / 0.35)));
       // both come in from the bottom-right (never over the headline). glove: a fabric-thickness above the glass
       const gz = top + 70;
       const gAway = 1400 * (1 - K.EASE_OUT(clamp((t - 29.98) / 0.46))) + 1600 * K.EASE_IN(clamp((t - 31.22) / 0.36));
-      // pen: comes down to almost touching (anticipation), stays, leaves before the pan
-      const pz = top + 8 + 0.9 * K.tapDist(t, T.pen, { hover: 60, back: 10, release: 9 });
-      const pAway = 1400 * (1 - K.EASE_OUT(clamp((t - 31.5) / 0.46))) + 1600 * K.EASE_IN(clamp((t - 32.95) / 0.38));
+      // pen: stands almost upright on the screen (-12°), slides in from the right, lowers its tip to ~3 mm above
+      // the glass (anticipation first), stays, then lifts + slides out while the camera returns to top-down
+      const pz = top + 5 + 0.9 * K.tapDist(t, T.pen, { hover: 60, back: 10, release: 9 }) + 260 * (1 - K.EASE_OUT(clamp((t - 31.45) / 0.45))) + 700 * K.EASE_IN(clamp((t - 32.72) / 0.42));
+      const pSide = 700 * (1 - K.EASE_OUT(clamp((t - 31.45) / 0.45))) + 760 * K.EASE_IN(clamp((t - 32.72) / 0.42));
       const near = (L) => (L.i === GI && L.j === GJ ? 1 : Math.abs(L.i - GI) + Math.abs(L.j - GJ) === 1 ? 0.5 : 0);
       const glovePull = gz < top + 400 ? 0.18 * K.EASE_OUT(clamp((t - 30.42) / 0.4)) : 0;   // only a slight bend: too far
       if (env.own === 'S10' || (env.own === 'S11' && ST.is3D(vw))) {
@@ -115,11 +116,12 @@
       const gIdle = t > 30.5 && t < 31.2 ? 2.2 : 0;
       if (t > 29.9 && t < 31.7) P.drawHand(S10.glove, { x: gp[0] + 0.45 * gAway, y: gp[1] + 0.9 * gAway, r: -24, s: 0.5 * gp[3], h: (gz - top) * 0.5, t, idle: gIdle });
       const pp = ST.proj(vw, ST.COLS[GI], ST.ROWS[GJ], pz);
-      // held from the bottom-right: tip up-left, body down-right; its shadow lands on the glass
-      if (t > 31.45 && t < 33.5) P.drawPen(S10.pen, { x: pp[0] + 0.45 * pAway, y: pp[1] + 0.9 * pAway, r: 156, s: 0.8 * pp[3], h: (pz - top) * 0.6 });
-      const xs = ST.proj(vw, ST.COLS[GI] - 150, ST.ROWS[GJ], top + 60);
-      K.drawPen(S10.xg, t, T.block, { x: xs[0], y: xs[1] - 140, s: 1.1, out: 31.3 });
-      K.drawPen(S10.xp, t, T.nothing, { x: xs[0], y: xs[1] - 140, s: 1.1, out: 33.25 });
+      // upright, tip down, a small shadow on the glass; the clear barrel lets the field lines show through
+      if (t > 31.45 && t < 33.2) P.drawPen(S10.pen, { x: pp[0] + pSide, y: pp[1], r: -12, s: 0.8 * pp[3], h: Math.max(2, pz - top) * 0.5 });
+      // red crosses drawn on the glass right beside each tip
+      const xg = ST.proj(vw, ST.COLS[GI] + 92, ST.ROWS[GJ], top), xp = ST.proj(vw, ST.COLS[GI] + 70, ST.ROWS[GJ], top);
+      K.drawPen(S10.xg, t, T.block, { x: xg[0], y: xg[1] - 24, s: 0.85, out: 31.3 });
+      K.drawPen(S10.xp, t, T.nothing, { x: xp[0] + 0.5 * pSide, y: xp[1] - 24, s: 0.85, out: 32.72 });
     },
   });
 })();

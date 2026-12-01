@@ -29,7 +29,7 @@
   K.TY = 242;                    // headline box top (Inter's ascender overflows the 1.02 line box by ~10 px -> ink starts >= 230)
   K.SAFE = { x0: 76, x1: 940, y0: 230, y1: 1450 };
   K.PHONE = { x: 540, y: 1080, w: 400, h: 800, r: 66 };   // narrower than the ref so the 2x meter fits at its left
-  K.METER = { x: 76, y: 1296 };  // TOUCH SIGNAL meter (same position everywhere)
+  K.METER = { x: 70, y: 1296 };   // 256 px wide: x 70-326, clear of the phone even at the hook push-in (x >= 328); label ink starts at x 90  // TOUCH SIGNAL meter (same position everywhere)
 
   // ================================================================== TIMING
   K.load = async () => {
@@ -135,19 +135,23 @@
     return h;
   };
   K.drawHeads = (ft) => {
+    let scrim = 0;
     for (const h of K.heads) {
+      if (h.el.classList.contains('plate') && ft >= h.at && ft < h.out + 0.4) scrim = Math.max(scrim, ease.smoothInOut(clamp((ft - h.at) / 0.35)) * (1 - ease.smoothInOut(clamp((ft - h.out + 0.15) / 0.5))));
       const on = ft >= h.at - 1e-6 && ft <= h.out + K.DUR.micro;
       if (!on) { K.show(h.el, false); if (h.subEl) K.show(h.subEl, false); continue; }
       const q = K.spring(ft - h.at);
       const o = clamp((ft - h.at) / 0.16) * (1 - K.outP(ft, h.out, K.DUR.micro));
       const so = 1 - 0.03 * K.outP(ft, h.out, K.DUR.micro);
       K.place(h.el, K.TX, h.y + 20 * (1 - q), { s: lerp(0.92, 1, q) * so, o, ax: 0, ay: 0 });
+      // the scrim eases in / out on its own, slower and smoother than the text (no single-frame step)
+      if (h.el.classList.contains('plate')) scrim = Math.max(scrim, ease.smoothInOut(clamp((ft - h.at) / 0.35)) * (1 - ease.smoothInOut(clamp((ft - h.out + 0.15) / 0.5))));
       // late parts (keyword on its own onset): pop with SPRING, as one block
       for (const sp of h.el.querySelectorAll('[data-at]')) {
         const a = Number(sp.dataset.at);
         const qq = K.spring(ft - a);
         sp.style.opacity = ft < a ? '0' : '1';                 // full #FFCF4A from its first frame (pop = scale only)
-        sp.style.transform = `translateY(${(16 * (1 - qq)).toFixed(1)}px) scale(${lerp(0.55, 1, qq).toFixed(3)})`;
+        sp.style.transform = `translateY(${(16 * (1 - qq)).toFixed(1)}px) scale(${lerp(0.92, 1, qq).toFixed(3)})`;   // same spring as the headline (0.92 -> 1)
       }
       if (h.subEl) {
         const p = K.EASE_OUT(clamp((ft - h.subAt) / K.DUR.standard));
@@ -156,6 +160,7 @@
         h.subEl.style.clipPath = `inset(0 ${(100 * (1 - p)).toFixed(1)}% 0 0)`;   // typed-on wipe, one block
       }
     }
+    K.$('scrim').style.opacity = scrim.toFixed(3);
   };
 
   // ================================================================== TAPE LABELS (mono, on paper tape)
@@ -242,7 +247,7 @@
     const M_ = K.meter;
     if (on <= 0.001) { K.show(M_.el, false); return; }
     const p = clamp(on);
-    K.place(M_.el, K.METER.x - 70 * (1 - p), K.METER.y, { o: p, ax: 0, ay: 0 });
+    K.place(M_.el, K.METER.x - 12 * (1 - p), K.METER.y, { o: p, ax: 0, ay: 0 });   // short slide: label ink never left of x 76
     [v, v2].forEach((val, i) => {
       const bar = M_.bars[i], fill = M_.fills[i];
       if (val == null) { bar.style.display = 'none'; return; }

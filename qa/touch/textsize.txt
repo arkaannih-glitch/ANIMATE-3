@@ -1,0 +1,6 @@
+headline font sizes in use: 100 px
+keyword size/scale problems: none
+headline background boxes: none
+rightmost headline ink x: 934 (<= 940 OK)
+meter box (fully shown): 256 px wide @ 70,1296
+TEXT SIZE / PLATE / METER: PASS

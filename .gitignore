@@ -2,6 +2,9 @@ node_modules/
 out/*
 !out/touch_preview.mp4
 !out/touch_preview_sheet.png
+!out/touch_final.mp4
+!out/touch_final_sheet.png
+!out/final_stills/
 !out/stills/
 out/stills/*
 !out/stills/touch_sheet.png

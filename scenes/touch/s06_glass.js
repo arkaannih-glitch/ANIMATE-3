@@ -10,13 +10,13 @@
   const P = K.PROPS, ST = K.STACK;
   const SIO = ease.smoothInOut;
   K.view = (t) => ({
-    elev: track(t, [[15.62, 90], [16.55, 40, SIO], [24.88, 40], [25.5, 90, SIO], [29.8, 90], [30.32, 26, SIO], [32.9, 26], [33.4, 90, SIO]]),
-    yaw: track(t, [[15.62, 0], [16.55, -16, SIO], [24.88, -16], [25.5, 0, SIO], [29.8, 0], [30.32, -10, SIO], [32.9, -10], [33.4, 0, SIO]]),
+    elev: track(t, [[15.62, 90], [16.55, 40, SIO], [24.88, 40], [25.5, 90, SIO], [29.8, 90], [30.32, 26, SIO], [32.75, 26], [33.3, 90, SIO]]),
+    yaw: track(t, [[15.62, 0], [16.55, -16, SIO], [24.88, -16], [25.5, 0, SIO], [29.8, 0], [30.32, -10, SIO], [32.75, -10], [33.3, 0, SIO]]),
     // 15.3-15.62 snap-zoom INTO the glass (3.2x on the screen centre: the glass alone fills the frame, no bezel bars)
-    scale: track(t, [[15.3, 1], [15.62, 3.2, ease.accel], [16.5, 0.86, SIO], [18.85, 0.86], [19.6, 0.9, SIO], [24.4, 0.94, ease.gentle], [24.88, 0.94], [25.5, 1, SIO], [29.8, 1], [30.32, 1.0, SIO], [32.9, 1.0], [33.4, 1, SIO]]),
-    cx: track(t, [[15.62, 540], [16.5, 556, SIO], [18.85, 556], [19.6, 648, SIO], [24.88, 648], [25.5, 540, SIO], [29.8, 540], [30.32, 640, SIO], [32.9, 640], [33.4, 540, SIO]]),   // the projected phone stays clear of the meter (x > 340)
-    cy: track(t, [[15.62, 1080], [16.5, 1180, SIO], [18.85, 1180], [19.6, 1140, SIO], [24.88, 1140], [25.5, 1080, SIO], [29.8, 1080], [30.32, 1150, SIO], [32.9, 1150], [33.4, 1080, SIO]]),
-    explode: track(t, [[15.75, 0], [16.55, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO], [29.8, 0], [30.32, 0.12, SIO], [32.9, 0.12], [33.4, 0, SIO]]),
+    scale: track(t, [[15.3, 1], [15.62, 3.2, ease.accel], [16.5, 0.86, SIO], [18.85, 0.86], [19.6, 0.9, SIO], [24.4, 0.94, ease.gentle], [24.88, 0.94], [25.5, 1, SIO], [29.8, 1], [30.32, 1.0, SIO], [32.75, 1.0], [33.3, 1, SIO]]),
+    cx: track(t, [[15.62, 540], [16.5, 556, SIO], [18.85, 556], [19.6, 648, SIO], [24.88, 648], [25.5, 540, SIO], [29.8, 540], [30.32, 640, SIO], [32.75, 640], [33.3, 540, SIO]]),   // the projected phone stays clear of the meter (x > 340)
+    cy: track(t, [[15.62, 1080], [16.5, 1180, SIO], [18.85, 1180], [19.6, 1140, SIO], [24.88, 1140], [25.5, 1080, SIO], [29.8, 1080], [30.32, 1150, SIO], [32.75, 1150], [33.3, 1080, SIO]]),
+    explode: track(t, [[15.75, 0], [16.55, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO], [29.8, 0], [30.32, 0.12, SIO], [32.75, 0.12], [33.3, 0, SIO]]),
   });
   ST.glassTop = (vw) => ST.heights(vw.explode).glass + 9;
   // draw the phone for the scene that owns t: projected (3D) or flat (2D)
@@ -41,7 +41,7 @@
       S.T = { press: K.snap(K.w('S6a', 'pressure')), strike: 13.15, feels: K.w('S6b', 'feels'), elec: K.w('S6b', 'electricity') };
       S.A = [196, 820]; S.B = [196, 1080];
       K.headline('Not <span class="y" data-at="12.9">pressure.</span>', 12.3, 13.68);
-      K.headline('It feels <span class="y" data-at="14.4667">electricity.</span>', 14.02, 15.32);
+      K.headline('It feels<br><span class="y" data-at="14.4667">electricity.</span>', 14.02, 15.32);   // two lines: never past x 940
       [
         { name: 'paper_slide', at: 11.72, gain: -12, pan: -0.6 },
         { name: 'cloth', at: 11.9, gain: -16, pan: 0.2, pitch: -4 },

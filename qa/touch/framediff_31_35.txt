@@ -1,0 +1,8 @@
+frame diff 31-35 s: max 31.07 at frame 1048 | median 1.35
+largest single-frame spikes vs local median (frame, diff, local, ratio):
+  #946 (31.53s)  3.00  0.80  x3.7
+  #948 (31.60s)  3.36  1.01  x3.3
+  #945 (31.50s)  2.29  0.73  x3.1
+  #947 (31.57s)  2.55  0.84  x3.0
+  #955 (31.83s)  1.69  0.63  x2.7
+  #964 (32.13s)  0.66  0.25  x2.7

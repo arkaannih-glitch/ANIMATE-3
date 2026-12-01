@@ -5,8 +5,8 @@
   const { clamp, lerp } = M;
   const WIN = {
     S1: [0, 2.35], S2: [2.35, 3.92], S3: [3.92, 7.95], S4: [7.95, 10.58], S5: [10.58, 11.6],   // windows start with their camera moves
-    S6: [11.6, 15.3], S7: [15.3, 18.85], S8: [18.85, 24.86], S9: [24.86, 29.96], S10: [29.96, 33.1],
-    S11: [33.1, 38.54], S12: [38.54, 42.6],
+    S6: [11.6, 15.3], S7: [15.3, 18.85], S8: [18.85, 24.86], S9: [24.86, 29.96], S10: [29.96, 33.2],
+    S11: [33.2, 38.54], S12: [38.54, 42.6],
   };
   K.WIN = WIN;
   const owner = (t) => {
@@ -14,7 +14,7 @@
     return K.scenes[0];
   };
   // TOUCH SIGNAL meter visibility: one continuous function of t (slides in / out, never blinks at a scene change)
-  const METER_WIN = [[0.45, 3.68], [11.9, 13.75], [19.2, 33.3], [39.5, 42.0]];   // out before the camera pans away
+  const METER_WIN = [[0.45, 3.68], [11.9, 13.75], [19.2, 33.0], [39.5, 42.0]];   // out before the camera pans away
   K.meterOn = (t) => METER_WIN.reduce((a, [i, o]) => Math.max(a, K.EASE_OUT(clamp((t - i) / 0.4)) * (1 - K.EASE_IN(clamp((t - o) / 0.32)))), 0);
   // world -> screen for the text layer (camera of the frame, depth 1)
   K.toScreen = (x, y, c = K.CF) => [c.focus[0] + c.x + c.zoom * (x - c.focus[0]), c.focus[1] + c.y + c.zoom * (y - c.focus[1])];

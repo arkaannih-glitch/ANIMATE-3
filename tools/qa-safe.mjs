@@ -12,7 +12,7 @@ const res = await p.evaluate((step) => {
   for (let t = 0; t < SCENE.duration; t += step) {
     renderAt(t);
     for (const el of document.querySelectorAll('#txt > *')) {
-      if (el.style.display === 'none' || Number(el.style.opacity || 1) < 0.5) continue;
+      if (el.style.display === 'none' || Number(el.style.opacity || 1) < 0.5 || !el.textContent.trim()) continue;   // skip the (empty) scrim
       const r = el.getBoundingClientRect();
       const kind = el.className;
       if (kind.includes('meter')) out.meter.push([+t.toFixed(2), Math.round(r.left), Math.round(r.top)]);

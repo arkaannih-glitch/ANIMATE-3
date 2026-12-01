@@ -21,7 +21,7 @@ const MAP = [   // [what, matcher, timing segment, word, fixed onset]; hd: = hea
   ['"rain"', 'hd:rain', 'S9a', 'rain'],
   ['"Every drop…" headline', 'hdstart:Every drop lookslike a finger.', 'S9b', 'drop'],
   ['"Gloves block it."', 'hdstart:Gloves block it.', 'S10a', 'gloves'],
-  ['"A plastic pen…" headline', 'hdstart:A plastic pen doesnothing.', 'S10b', 'plastic'],
+  ['"A plastic pen…" headline', 'hdstart:A plastic pendoes nothing.', 'S10b', 'plastic'],
   ['"touchscreen?"', 'hd:touchscreen?', 'S11a', 'touchscreen'],
   ['"1965." + IMPACT', 'hd:1965.', 'S11b', '1965'],
   ['"can’t tell." + pen "=" + IMPACT', 'hd:can’t tell.', 'S12', "can't"],

@@ -71,7 +71,10 @@
   .head { position: absolute; left: 0; top: 0; width: 864px; font-weight: 800; line-height: 1.02; letter-spacing: -.025em;
     color: #F4EFE2; text-shadow: 0 4px 0 rgba(0,0,0,.15); }
   .head .y { color: #FFCF4A; }
-  .head.plate { padding: 14px 22px 18px; margin: -14px 0 0 -22px; width: auto; max-width: 900px; border-radius: 18px; background: rgba(45,90,78,.7); }
+  /* 3D shots: no box behind the title — a soft top scrim (no visible edge) + a soft text shadow */
+  .head.plate { text-shadow: 0 4px 0 rgba(0,0,0,.15), 0 2px 12px rgba(0,0,0,.35); }
+  #scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, rgba(30,63,54,.55) 0%, rgba(30,63,54,.38) 40%, rgba(30,63,54,.12) 75%, rgba(30,63,54,0) 100%); }
   /* on the bright glass (macro): the reference's notebook variant — dark ink, yellow highlighter behind the keyword */
   .head.ink { color: #1b1b1b; text-shadow: none; }
   .head.ink .y { color: #1b1b1b; position: relative; z-index: 1; }
@@ -81,7 +84,7 @@
   .sub { position: absolute; left: 0; top: 0; font: 400 32px TMono; color: #b9d4c8; letter-spacing: .04em; white-space: nowrap; }
   .tape { position: absolute; left: 0; top: 0; padding: 12px 24px 12px 26px; background: rgba(239,230,201,.93); color: #2A3F8F;
     font-weight: 500; letter-spacing: .06em; white-space: nowrap; box-shadow: 1px 3px 4px rgba(12,20,16,.28); line-height: 1.15; }
-  .meter { position: absolute; left: 0; top: 0; width: 258px; padding: 18px 20px 22px; background: rgba(239,230,201,.93);
+  .meter { position: absolute; left: 0; top: 0; width: 256px; padding: 18px 20px 22px; background: rgba(239,230,201,.93);
     box-shadow: 1px 3px 5px rgba(12,20,16,.3); }
   .meter .ml { font: 500 26px TMono; color: #2A3F8F; letter-spacing: .02em; margin-bottom: 6px; white-space: nowrap; }
   .meter .mb { position: relative; height: 22px; margin-top: 14px; border-radius: 11px; background: rgba(42,63,143,.16); }
@@ -106,7 +109,7 @@
   <div id="front" class="layer" data-z="1.06"><svg id="fs" class="world-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="left:0;top:0"></svg></div>
   <div id="lamp"></div>
   <div id="crtfx"></div>
-  <div id="txt" class="layer" data-z="0"></div>
+  <div id="txt" class="layer" data-z="0"><div id="scrim"></div></div>
 </div>
 <script src="touch/core.js"></script>
 <script src="touch/desk.js"></script>

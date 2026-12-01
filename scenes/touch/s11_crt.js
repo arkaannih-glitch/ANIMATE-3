@@ -54,7 +54,7 @@
       K.tape('1965 · Royal Radar Establishment, UK', 36.2, 38.35, { x: K.TX, y: 400, size: 32 });
       K.impacts.push({ at: S.T.y1965, strength: 0.6, x: 540, y: 330, shake: 5, shakeFrames: 4, punch: 0.012, rot: 0, aberration: false });
       [
-        { name: 'paper_slide', at: 33.15, gain: -14, pitch: -5 },
+        { name: 'paper_slide', at: 33.28, gain: -14, pitch: -5 },
         { name: 'crt_hum', at: 33.75, gain: -17, dur: 0.9, fade: 0.3 },                // the CRT is already humming as we pan to it
         { name: 'crt_on', at: 34.55, gain: -6 },
         { name: 'crt_hum', at: 34.7, gain: -16, dur: 3.8, fade: 0.5 },
@@ -71,7 +71,7 @@
     },
     state(t) {
       // pan left to the CRT, then push in until its screen fills the frame
-      const pan = SIO(clamp((t - 33.12) / 0.8));   // starts while S10's 3D view settles: one continuous move
+      const pan = SIO(clamp((t - 33.25) / 0.8));   // after the 3D view has eased back to top-down: then one smooth pan left
       const push = SIO(clamp((t - 34.45) / 0.95));
       const a = K.CAM_PHONE(1.0), b = K.look(1.05, [CRT.x, 900], [540, 900]);
       let cam = K.lerpCam(a, b, pan);
@@ -80,7 +80,7 @@
         const s0 = K.toScreen(SC[0], SC[1], { ...b, focus: [540, 835] });
         cam = K.look(z, SC, [lerp(s0[0], 540, push), lerp(s0[1], 940, push)]);
       }
-      return { cam, dof: lerp(2, 4, push), crt: clamp((push - 0.55) / 0.4) * 0.8 };
+      return { cam, dof: lerp(3, 4, push), crt: clamp((push - 0.55) / 0.4) * 0.8 };
     },
     draw(t) {
       const T = S.T;
