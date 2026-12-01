@@ -416,6 +416,169 @@ def crt_off():
     return zipf + fizz
 
 
+# ----------------------------------------------------------------------------- maker-desk foley (physical, not digital)
+def _scribble(strokes, seed):
+    """Ballpoint on paper/glass: band-passed noise, amplitude follows pen speed per stroke."""
+    dur = sum(d for d, _ in strokes) + 0.12
+    t = t_axis(dur)
+    n = fft_filter(rng(seed).standard_normal(len(t)), lo=1800, hi=7000)
+    grit = fft_filter(rng(seed + 1).standard_normal(len(t)), lo=4000) * (rng(seed + 2).random(len(t)) > 0.985)
+    env = np.zeros_like(t)
+    t0 = 0.0
+    for d, gap in strokes:
+        u = np.clip((t - t0) / d, 0, 1)
+        env += ((t >= t0) & (t < t0 + d)) * np.sin(np.pi * u) ** 0.6 * (0.8 + 0.2 * np.sin(2 * np.pi * 23 * t))
+        t0 += d + gap
+    return fade((n + 2.5 * grit) * env, 0.004, 0.03)
+
+
+def pen_check():  return _scribble([(0.07, 0.03), (0.16, 0)], 71)
+def pen_cross():  return _scribble([(0.15, 0.06), (0.15, 0)], 72)
+def pen_strike(): return _scribble([(0.2, 0)], 73)
+def pen_arrow():  return _scribble([(0.14, 0.05), (0.12, 0)], 74)
+def pen_equal():  return _scribble([(0.12, 0.05), (0.12, 0)], 75)
+def pen_bolt():   return _scribble([(0.06, 0.01), (0.04, 0.01), (0.08, 0)], 76)
+
+
+def paper_slide():
+    """Polaroid / sticky note pushed across the mat: soft friction swish that slows down."""
+    t = t_axis(0.62)
+    n = fft_filter(rng(81).standard_normal(len(t)), lo=300, hi=3500)
+    rough = 0.75 + 0.25 * fft_filter(rng(82).standard_normal(len(t)), hi=40) * 4
+    env = np.clip(t / 0.03, 0, 1) * np.exp(-t / 0.22)
+    return fade(n * rough * env, 0.003, 0.08)
+
+
+def slide_soft():
+    """An object moved over the mat (sausage, hand): short low swish."""
+    t = t_axis(0.42)
+    n = fft_filter(rng(83).standard_normal(len(t)), lo=150, hi=1800)
+    env = np.sin(np.pi * np.clip(t / 0.42, 0, 1)) ** 1.5
+    return fade(n * env, 0.01, 0.05)
+
+
+def tape_pull():
+    """Paper tape peeled and pressed: sticky crackle bursts + a soft rip."""
+    t = t_axis(0.38)
+    r = rng(84)
+    clicks = np.zeros_like(t)
+    for i in r.integers(0, int(0.28 * SR), 70):
+        clicks[i:i + 30] += r.uniform(0.3, 1) * np.exp(-np.arange(30) / 6)
+    rip = fft_filter(r.standard_normal(len(t)), lo=1500, hi=8000) * np.exp(-t / 0.12) * 0.4
+    return fade(fft_filter(clicks, lo=800) + rip, 0.002, 0.04)
+
+
+def glass_tap():
+    """Fingertip / sausage on glass: soft knock + short glassy click (no long ring)."""
+    t = t_axis(0.16)
+    knock = np.sin(sweep_phase(240 * np.exp(-t / 0.02) + 130)) * env_exp(t, 0.025, 0.0008)
+    ring = (np.sin(2 * np.pi * 2900 * t) + 0.6 * np.sin(2 * np.pi * 4370 * t)) * env_exp(t, 0.012, 0.0003)
+    click = fft_filter(rng(85).standard_normal(len(t)), lo=2000) * env_exp(t, 0.003, 0.0002)
+    return soft(knock + 0.25 * ring + 0.3 * click, 1.3)
+
+
+def key_tap():
+    t = t_axis(0.08)
+    return (np.sin(2 * np.pi * 3300 * t) * env_exp(t, 0.008, 0.0002) + fft_filter(rng(86).standard_normal(len(t)), lo=2500) * env_exp(t, 0.004, 0.0002) * 0.6
+            + np.sin(2 * np.pi * 300 * t) * env_exp(t, 0.012, 0.001) * 0.5)
+
+
+def glove_tap():
+    """Knit glove on glass: padded, muffled, no click."""
+    t = t_axis(0.22)
+    body = np.sin(sweep_phase(130 * np.exp(-t / 0.05) + 60)) * env_exp(t, 0.05, 0.003)
+    fuzz = fft_filter(rng(87).standard_normal(len(t)), lo=200, hi=900) * env_exp(t, 0.03, 0.003)
+    return soft(body + 0.6 * fuzz, 1.6)
+
+
+def cloth():
+    """Knit sleeve moving: soft fabric rustle."""
+    t = t_axis(0.4)
+    n = fft_filter(rng(88).standard_normal(len(t)), lo=700, hi=3200)
+    mod = np.clip(fft_filter(rng(89).standard_normal(len(t)), hi=30) * 6, 0, None)
+    return fade(n * mod * np.sin(np.pi * np.clip(t / 0.4, 0, 1)), 0.01, 0.05)
+
+
+def msg_in():
+    """Soft message arrival: a tiny felt 'pop' (quiet, rounded)."""
+    t = t_axis(0.14)
+    return np.sin(sweep_phase(520 + 380 * (1 - np.exp(-t / 0.02)))) * env_exp(t, 0.04, 0.003)
+
+
+def sausage_drop():
+    """A sausage landing on the mat: soft squishy thud."""
+    t = t_axis(0.2)
+    body = np.sin(sweep_phase(150 * np.exp(-t / 0.04) + 70)) * env_exp(t, 0.05, 0.002)
+    squish = fft_filter(rng(90).standard_normal(len(t)), lo=300, hi=1500) * env_exp(t, 0.02, 0.002)
+    return soft(body + 0.45 * squish, 1.5)
+
+
+def metal_set():
+    """Small iron weight set on glass: heavy clunk + short inharmonic ring."""
+    t = t_axis(0.5)
+    thump = np.sin(sweep_phase(110 * np.exp(-t / 0.05) + 55)) * env_exp(t, 0.07, 0.001)
+    ring = sum(a * np.sin(2 * np.pi * f * t) * env_exp(t, d, 0.0005) for f, a, d in [(910, 0.5, 0.12), (1440, 0.35, 0.08), (2230, 0.25, 0.05), (3100, 0.15, 0.03)])
+    click = fft_filter(rng(91).standard_normal(len(t)), lo=1500) * env_exp(t, 0.004, 0.0002)
+    return soft(thump + 0.5 * ring + 0.4 * click, 1.4)
+
+
+def glass_lift():
+    """Glass sheet lifting off: airy glassy shimmer, rising."""
+    t = t_axis(0.7)
+    n = svf_bandpass(rng(92).standard_normal(len(t)), 1200 + 2600 * t / 0.7, 3.0)
+    sh = sum(np.sin(2 * np.pi * f * t) for f in (1870, 2810, 3960)) * 0.08
+    return fade((n + sh) * np.sin(np.pi * np.clip(t / 0.7, 0, 1)), 0.02, 0.1)
+
+
+def salt_set():
+    """Glass salt shaker set down: clink + grains."""
+    t = t_axis(0.3)
+    clink = (np.sin(2 * np.pi * 2400 * t) + 0.5 * np.sin(2 * np.pi * 3650 * t)) * env_exp(t, 0.03, 0.0003)
+    r = rng(93)
+    grains = np.zeros_like(t)
+    for i in r.integers(int(0.01 * SR), int(0.22 * SR), 60):
+        grains[i:i + 12] += r.uniform(0.2, 0.6) * np.exp(-np.arange(12) / 3)
+    return 0.6 * clink + fft_filter(grains, lo=3000) + 0.4 * glass_tap()[: len(t)] if len(glass_tap()) >= len(t) else 0.6 * clink + fft_filter(grains, lo=3000)
+
+
+def blip_fake():
+    """A drop landing on glass: wet tick."""
+    t = t_axis(0.09)
+    f = 1800 + 1400 * (1 - np.exp(-t / 0.008))
+    return np.sin(sweep_phase(f)) * env_exp(t, 0.018, 0.0004)
+
+
+def pen_click():
+    t = t_axis(0.2)
+    y = np.zeros_like(t)
+    for t0 in (0.0, 0.09):
+        tt = np.clip(t - t0, 0, None)
+        y += (t >= t0) * fft_filter(rng(94).standard_normal(len(t)), lo=2500, hi=9000) * np.exp(-tt / 0.004)
+    return y
+
+
+def pen_tap():
+    """Plastic pen tip on glass: hard, short, plasticky."""
+    t = t_axis(0.1)
+    return (np.sin(2 * np.pi * 1850 * t) * env_exp(t, 0.012, 0.0003) + fft_filter(rng(95).standard_normal(len(t)), lo=2000) * env_exp(t, 0.003, 0.0002) * 0.7)
+
+
+def crt_hum():
+    """Vintage CRT: 60 Hz hum + flyback whine + faint static."""
+    t = t_axis(4.2)
+    hum = 0.6 * np.sin(2 * np.pi * 60 * t) + 0.3 * np.sin(2 * np.pi * 120 * t) + 0.12 * np.sin(2 * np.pi * 180 * t)
+    whine = 0.05 * np.sin(2 * np.pi * 15734 * t)
+    stat = fft_filter(rng(96).standard_normal(len(t)), lo=3000) * 0.05
+    return fade(soft(hum, 1.2) + whine + stat, 0.3, 0.4)
+
+
+def crt_beep():
+    """Vintage console beep: soft square-ish 1 kHz, short."""
+    t = t_axis(0.22)
+    sq = np.tanh(3 * np.sin(2 * np.pi * 1000 * t))
+    return fft_filter(sq, hi=3500) * np.clip(t / 0.004, 0, 1) * (t < 0.15) * np.exp(-np.clip(t - 0.15, 0, None) / 0.01)
+
+
 LIBRARY = {
     'tick': tick, 'pop': pop, 'pop_big': pop_big, 'blip': blip,
     'whoosh_in': whoosh_in, 'whoosh_out': whoosh_out, 'whoosh_tiny': whoosh_tiny, 'whoosh_slam': whoosh_slam,
@@ -425,6 +588,11 @@ LIBRARY = {
     'electric_rise': electric_rise,
     'tap': tap, 'ripple': ripple, 'thud': thud, 'nope': nope, 'wind': wind, 'rain': rain, 'drip': drip,
     'glitch': glitch, 'lock': lock, 'strike': strike, 'radar': radar, 'crt_on': crt_on, 'crt_off': crt_off,
+    'pen_check': pen_check, 'pen_cross': pen_cross, 'pen_strike': pen_strike, 'pen_arrow': pen_arrow, 'pen_equal': pen_equal, 'pen_bolt': pen_bolt,
+    'paper_slide': paper_slide, 'slide_soft': slide_soft, 'tape_pull': tape_pull, 'glass_tap': glass_tap, 'key_tap': key_tap,
+    'glove_tap': glove_tap, 'cloth': cloth, 'msg_in': msg_in, 'sausage_drop': sausage_drop, 'metal_set': metal_set,
+    'glass_lift': glass_lift, 'salt_set': salt_set, 'blip_fake': blip_fake, 'pen_click': pen_click, 'pen_tap': pen_tap,
+    'crt_hum': crt_hum, 'crt_beep': crt_beep,
 }
 
 if __name__ == '__main__':

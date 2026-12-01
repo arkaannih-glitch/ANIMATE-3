@@ -1,5 +1,5 @@
 frames 1278
-static: longest run of near-identical frames = 2 frames (0.07 s) ending at frame 365  [threshold 0.12 grey levels]  -> PASS
-per-frame motion: min 0.067  median 0.875  max 49.87 (frame 344)
-loop: |frame0 - last| = 1.30 grey levels (vs |frame0 - mid| = 34.82)
+static: longest run of near-identical frames = 9 frames (0.30 s) ending at frame 451  [threshold 0.12 grey levels]  -> PASS
+per-frame motion: min 0.044  median 0.673  max 44.72 (frame 252)
+loop: |frame0 - last| = 0.57 grey levels (vs |frame0 - mid| = 33.27)
 -> qa/touch/loop_first_last.png

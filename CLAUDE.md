@@ -4,6 +4,13 @@ Proyek aktif: **touch** ("Your phone screen works with a sausage", VO `vo/touch.
 Timeline: `scenes/touch.html` + modul `scenes/touch/`; timing `timing.json` / `timing.md`; storyboard `storyboard.md`; QA `qa.md`.
 Video lama (battery) diarsipkan di `archive/battery/` (binary-nya ada di riwayat git, commit 798850f).
 
+> **Override gaya untuk "touch" (restyle "maker desk", lihat `storyboard.md` + `ref/maker_desk_ref.*`):** bagian C
+> (navy/PCB/cyan, Space Grotesk, flash putih) TIDAK dipakai di video ini. Pakai: cutting mat hijau + props meja,
+> lampu kiri atas (bayangan ke kanan bawah), Inter ExtraBold + JetBrains Mono (bundle `lib/desk.css`, nama family
+> `TInter`/`TMono`), teks rata kiri x 76 (maks 940), y ≥ 230; impact = bump kamera + lampu bergoyang, tanpa flash/CA.
+> Elemen yang di-`display:none` tidak boleh memakai filter SVG (`url(#…)`) — hasilnya bisa basi tergantung frame
+> sebelumnya (non-deterministik). Taruh gradient/pattern di `<defs>` global; filter hanya di layer yang selalu tampil.
+
 Repo ini membuat video motion graphic edukasi TikTok **berbahasa Inggris** (semua teks on-screen dalam bahasa Inggris).
 Target kualitas: setara motion designer profesional — rasa explainer Kurzgesagt / Vox / iklan Apple.
 **Bukan** template Canva, bukan animasi "AI generik". Setiap scene = satu file HTML di `scenes/`,

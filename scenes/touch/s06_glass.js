@@ -1,268 +1,216 @@
-// S6 macro glass (edge-on): pressure does nothing, electricity does.
-// S7 the bolt shatters into the electrode grid; camera tilts into an exploded view; field loops.
-// S8 a finger (salt + water = conductor) pulls the field and charge at one crossing -> X/Y.
-// Also defines K.view(t): the stack camera path for S6-S10 (big moves: smoothInOut, no overshoot).
+// S6 macro on the glass (camera zoomed ~9x into the phone): an iron "KG" weight presses -> nothing;
+//   red pen strike. A yellow bolt is drawn with a pen stroke.
+// S7 zoom back out; the camera tilts to 3/4 and the glass + ITO electrode sheet lift off the phone
+//   (CSS 3D: phone, mat and props on matrix3d planes). Tape labels. Thin cream field lines appear.
+// S8 a finger (salt + water on the desk, taped labels) comes down: the nearest field lines bend into it,
+//   yellow charge flows grid -> finger, crosshair locks "X 312 · Y 845", meter passes the threshold.
+// K.view(t) = the stack camera path S7-S10 (big moves: smoothInOut, no overshoot).
 (function () {
-  const { clamp, lerp, ease, bump, wiggle, hash, rand, track, mix, SAFE, FPS } = M;
-  const ST = K.STACK;
+  const { clamp, lerp, ease, bump, wiggle, rand, track } = M;
+  const P = K.PROPS, ST = K.STACK;
   const SIO = ease.smoothInOut;
   K.view = (t) => ({
-    elev: track(t, [[11.4, 0], [15.6, 0], [16.65, 38, SIO], [24.88, 38], [25.5, 90, SIO], [29.8, 90], [30.32, 14, SIO]]),
-    yaw: track(t, [[11.4, 0], [15.6, 0], [16.65, -24, SIO], [24.88, -24], [25.5, 0, SIO], [29.8, 0], [30.32, -14, SIO]]),
-    scale: track(t, [[11.4, 2.4], [15.6, 2.4], [16.65, 0.95, SIO], [18.85, 0.95], [19.6, 1.16, SIO], [24.4, 1.21, ease.gentle], [24.88, 1.21], [25.5, 1.0, SIO], [29.8, 1.0], [30.32, 1.75, SIO]]),
-    // yaw pulls the projection left: shift so the focal crossing / finger sits on x 540
-    cx: track(t, [[15.6, 540], [16.65, 576, SIO], [18.85, 576], [19.6, 578, SIO], [24.88, 578], [25.5, 540, SIO], [29.8, 540], [30.32, 619, SIO]]),
-    cy: track(t, [[11.4, 1180], [15.6, 1180], [16.65, 1170, SIO], [18.85, 1170], [19.6, 1120, SIO], [24.88, 1120], [25.5, 900, SIO], [29.8, 900], [30.32, 1250, SIO]]),
-    explode: track(t, [[11.4, 0], [15.85, 0], [16.75, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO]]),
+    elev: track(t, [[16.2, 90], [17.0, 40, SIO], [24.88, 40], [25.5, 90, SIO], [29.8, 90], [30.32, 26, SIO], [32.95, 26], [33.45, 90, SIO]]),
+    yaw: track(t, [[16.2, 0], [17.0, -16, SIO], [24.88, -16], [25.5, 0, SIO], [29.8, 0], [30.32, -10, SIO], [32.95, -10], [33.45, 0, SIO]]),
+    scale: track(t, [[16.2, 1], [17.0, 0.86, SIO], [18.85, 0.86], [19.6, 1.0, SIO], [24.4, 1.04, ease.gentle], [24.88, 1.04], [25.5, 1, SIO], [29.8, 1], [30.32, 1.45, SIO], [32.95, 1.45], [33.45, 1, SIO]]),
+    cx: track(t, [[16.2, 540], [17.0, 556, SIO], [18.85, 556], [19.6, 500, SIO], [24.88, 500], [25.5, 540, SIO], [29.8, 540], [30.32, 520, SIO], [32.95, 520], [33.45, 540, SIO]]),
+    cy: track(t, [[16.2, 1080], [17.0, 1150, SIO], [18.85, 1150], [19.6, 1190, SIO], [24.88, 1190], [25.5, 1080, SIO], [29.8, 1080], [30.32, 1230, SIO], [32.95, 1230], [33.45, 1080, SIO]]),
+    explode: track(t, [[16.3, 0], [17.0, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO], [29.8, 0], [30.32, 0.12, SIO], [32.95, 0.12], [33.45, 0, SIO]]),
   });
-  K.T6 = { land: 11.4, settle: 11.8 };
-  // camera for the macro beats: lands from the snap zoom (S5 ends at zoom 9), then breathing only
-  K.macroCam = (t) => ({ zoom: lerp(2.4, 1, K.EASE_OUT(clamp((t - K.T6.land) / 0.42))) });
+  ST.glassTop = (vw) => ST.heights(vw.explode).glass + 9;
+  // draw the phone for the scene that owns t: projected (3D) or flat (2D)
+  K.drawPhoneAuto = (t, vw, opts, phoneSt = {}) => {
+    if (ST.is3D(vw)) return ST.draw(t, vw, opts);
+    P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, late: 1, ...phoneSt });
+    return null;
+  };
 
+  // ------------------------------------------------------------------ S6 macro
   const S = {};
-  // bolt polygon (local), the darker facet, and its perimeter (for the shatter)
-  const BOLT = [[-34, -230], [96, -230], [34, -46], [122, -46], [-64, 232], [-12, 34], [-108, 34]];
-  const FACET = [[34, -46], [122, -46], [-64, 232]];
-  const perim = (() => {
-    const L = [0];
-    for (let k = 1; k <= BOLT.length; k++) {
-      const a = BOLT[k - 1], b = BOLT[k % BOLT.length];
-      L.push(L[k - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
-    }
-    return (s) => {
-      const d = (s % 1) * L[L.length - 1];
-      let k = 1;
-      while (L[k] < d) k++;
-      const a = BOLT[k - 1], b = BOLT[k % BOLT.length], u = (d - L[k - 1]) / (L[k] - L[k - 1]);
-      return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
-    };
-  })();
-  const poly = (pts, x, y, s) => 'M' + pts.map(([a, b]) => `${(x + a * s).toFixed(1)} ${(y + b * s).toFixed(1)}`).join(' L') + ' Z';
-
   K.scene({
     id: 'S6',
-    pre: 0, post: 0.4,
+    pre: 0, post: 0.3,
     setup() {
-      const ws = K.$('ws');
-      ST.build(ws);
-      // weight (kettlebell-ish block) — pressure
-      S.wt = K.reg(K.el('g', {}, ws));
-      K.el('path', { d: 'M-66 -170 Q-70 -270 0 -270 Q70 -270 66 -170', fill: 'none', stroke: '#F5F7FA', 'stroke-width': 44, 'stroke-linecap': 'round' }, S.wt);
-      K.el('path', { d: 'M-66 -170 Q-70 -270 0 -270 Q70 -270 66 -170', fill: 'none', stroke: '#2A3A63', 'stroke-width': 14, 'stroke-linecap': 'round' }, S.wt);
-      K.el('path', { d: 'M-92 0 Q-140 -60 -128 -118 Q-108 -200 0 -200 Q108 -200 128 -118 Q140 -60 92 0 Z', fill: '#2A3A63', stroke: '#F5F7FA', 'stroke-width': 16, 'stroke-linejoin': 'round' }, S.wt);
-      K.el('path', { d: 'M-84 -130 Q-80 -160 -52 -172', fill: 'none', stroke: 'rgba(255,255,255,.4)', 'stroke-width': 14, 'stroke-linecap': 'round' }, S.wt);
-      K.el('text', { x: 0, y: -62, 'text-anchor': 'middle', 'font-size': 64, 'font-weight': 700, fill: '#F5F7FA' }, S.wt, 'KG');
-      S.wtStrike = K.el('path', { d: 'M-160 40 L160 -290', fill: 'none', stroke: '#FF4D4D', 'stroke-width': 22, 'stroke-linecap': 'round' }, S.wt);
-      S.wtStrike.style.strokeDasharray = '420';
-      // bolt (electric: glow allowed)
-      S.boltG = K.reg(K.el('g', {}, ws));
-      S.boltGlow = K.glowGroup(S.boltG, 12);
-      S.boltHalo = K.el('path', { fill: '#FFD60A', opacity: 0.6 }, S.boltGlow);
-      S.boltFill = K.el('path', { fill: '#FFD60A', stroke: '#F5F7FA', 'stroke-width': 14, 'stroke-linejoin': 'round' }, S.boltG);
-      S.boltFacet = K.el('path', { fill: '#C9A20C' }, S.boltG);
-      S.arcs = K.glowGroup(K.reg(K.el('g', {}, ws)), 5);
-      S.arcEls = Array.from({ length: 3 }, () => K.el('path', { fill: 'none', stroke: '#3DDCFF', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, S.arcs));
+      ST.build();
+      const W = K.$('world'), top = K.$('wtop');
+      S.refl = K.reg(K.el('g', {}, top));                 // reflections + dust on the glass (only visible up close)
+      const [qx, qy] = K.Q;
+      K.el('path', { d: `M${qx - 80} ${qy + 40} L${qx - 40} ${qy - 70} L${qx - 26} ${qy - 70} L${qx - 66} ${qy + 40} Z`, fill: 'rgba(255,255,255,.35)' }, S.refl);
+      K.el('path', { d: `M${qx - 50} ${qy + 60} L${qx} ${qy - 76} L${qx + 6} ${qy - 76} L${qx - 44} ${qy + 60} Z`, fill: 'rgba(255,255,255,.22)' }, S.refl);
+      K.el('path', { d: `M${qx + 30} ${qy + 70} L${qx + 76} ${qy - 60} L${qx + 90} ${qy - 60} L${qx + 44} ${qy + 70} Z`, fill: 'rgba(255,255,255,.16)' }, S.refl);
+      for (let i = 0; i < 14; i++) K.el('circle', { cx: qx + rand(i, 61, -60, 60), cy: qy + rand(i, 62, -110, 110), r: rand(i, 63, 0.3, 0.9), fill: 'rgba(120,110,90,.35)' }, S.refl);
+      S.wt = P.makeWeight(W, 'weight');
+      S.strike = K.makePen(top, 'strike', '#D9442E', { width: 9, seed: 14 });
+      S.bolt = K.makePen(top, 'bolt', '#FFCF4A', { width: 18, seed: 2, under: '#C98F12' });   // thick two-tone pen bolt
       S.T = { press: K.snap(K.w('S6a', 'pressure')), strike: 13.15, feels: K.w('S6b', 'feels'), elec: K.w('S6b', 'electricity') };
-      K.keyword('PRESSURE', S.T.press, 13.68, { strike: S.T.strike });
-      K.keyword('ELECTRICITY', S.T.elec, 15.42);
+      K.headline('Not <span class="y">pressure.</span>', S.T.press, 13.68, { ink: true });
+      K.headline('It feels <span class="y" data-at="14.4667">electricity.</span>', 14.02, 15.42, { ink: true });
       [
-        { name: 'whoosh_in', at: 11.78, gain: -15, pitch: -6 },
-        { name: 'hum', at: 11.5, gain: -17, pitch: -5, dur: 2.2, fade: 0.5 },
-        { name: 'whoosh_slam', end: S.T.press, gain: -13, pitch: -5 },
-        { name: 'thud', at: S.T.press, gain: -6, pitch: -3 },
-        { name: 'strike', at: S.T.strike, gain: -9 },
-        { name: 'whoosh_out', at: 13.66, gain: -15 },
-        { name: 'zap', at: S.T.feels, gain: -7 },
-        { name: 'hum', at: S.T.feels + 0.05, gain: -18, dur: 1.2, fade: 0.4 },
-        { name: 'zap_small', at: S.T.elec, gain: -11 },
-      ].map((c) => ({ ...c, gain: c.gain + 2.5 })).forEach(K.cue);   // S6: measured 14 dB under VO -> ~11.5
+        { name: 'whoosh_out', at: 11.42, gain: -16, pitch: -4 },
+        { name: 'hum', at: 11.45, gain: -16, pitch: -7, dur: 1.5, fade: 0.4 },          // low glass resonance under the macro
+        { name: 'metal_set', at: S.T.press, gain: -2 },
+        { name: 'pen_strike', at: S.T.strike, gain: -5 },
+        { name: 'slide_soft', at: 13.66, gain: -14, pitch: 3 },
+        { name: 'pen_bolt', at: S.T.feels, gain: -5 },
+        { name: 'zap_small', at: S.T.elec, gain: -16 },
+      ].forEach(K.cue);
     },
-    state(t) { return { cam: K.macroCam(t), bg: { flow: 0.35 * K.inP(t, S.T.feels, 0.4) } }; },   // flow stays on into S7 (continuous)
+    state(t) {
+      const z = K.MACRO_Z * lerp(1, 1.04, SIO(clamp((t - 11.4) / 4)));
+      return { cam: K.CAM_MACRO(z), dof: 4 };
+    },
     draw(t, ft, env) {
       const T = S.T;
-      const vw = K.view(t);
-      const own = env.own === 'S6';
-      const { glassTop } = own ? ST.draw(t, vw, { gridO: 0.75 * (1 - K.EASE_IN(clamp((t - 15.2) / 0.3))), loopOn: () => 0 }) : { glassTop: [ST.proj(vw, 0, 0, ST.glassTop(vw.explode))] };
-      const top = glassTop.reduce((a, q) => Math.min(a, q[1]), 1e9);       // glass top edge (screen y)
-      // weight: enters, hovers, anticipates up, slams onto the glass on "pressure", nothing happens
-      if (t < 14.0) {
-        const hover = top - 260;
-        let y = lerp(-300, hover, K.EASE_OUT(clamp((t - 11.5) / 0.55)));   // enters while the macro lands
-        y -= 12 * SIO(clamp((t - (T.press - 0.32)) / 0.17)) * (t < T.press ? 1 : 0);
-        if (t >= T.press - 0.15) y = lerp(hover - 12, top - 4, ease.accel(clamp((t - (T.press - 0.15)) / 0.15)));
-        y += 0;
+      if (env.own === 'S6' || (env.own === 'S7' && t < 16.2)) P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, late: 1 });
+      K.show(S.refl, t < 16.4);
+      S.refl.setAttribute('transform', `translate(${wiggle(t, { freq: 0.12, amp: 2.2, seed: 61 }).toFixed(2)} ${wiggle(t, { freq: 0.1, amp: 1.6, seed: 62 }).toFixed(2)})`);   // reflections drift
+      // dust on the glass drifts a little (secondary motion in the macro)
+      [...S.refl.querySelectorAll('circle')].forEach((c, i) => c.setAttribute('transform', `translate(${wiggle(t, { freq: 0.25, amp: 3, seed: 70 + i }).toFixed(2)} ${wiggle(t, { freq: 0.2, amp: 4, seed: 90 + i }).toFixed(2)})`));
+      if (t > 11.36 && t < 14.1) {
+        const [qx, qy] = K.Q;
+        let h = lerp(900, 120, ease.gentle(clamp((t - 11.38) / (T.press - 0.32 - 11.38)))) + 10 * wiggle(t, { freq: 0.7, seed: 4 }) * (t < T.press - 0.35 ? 1 : 0);   // keeps sinking slowly until the anticipation
+        if (t > T.press - 0.32) h = lerp(120, 140, SIO(clamp((t - (T.press - 0.32)) / 0.17)));
+        if (t > T.press - 0.15) h = lerp(140, 0, ease.accel(clamp((t - (T.press - 0.15)) / 0.15)));
+        const exitY = -260 * K.EASE_IN(clamp((t - 13.66) / 0.4));   // leaves the frame upward (world px at 9x)
+        h += 300 * K.EASE_IN(clamp((t - 13.66) / 0.4));
         const sq = t >= T.press ? bump(t - T.press, { stiffness: 520, damping: 18 }) : 0;
-        y += wiggle(t, { freq: 0.6, amp: 3, seed: 2 }) * (t < T.press - 0.3 ? 1 : 0);
-        y -= 1200 * K.EASE_IN(clamp((t - 13.66) / 0.34));
-        K.tf(S.wt, { x: SAFE.cx, y, sx: 1 + 0.06 * sq, sy: 1 - 0.08 * sq });
-        S.wtStrike.style.strokeDashoffset = (420 * (1 - K.EASE_OUT(clamp((t - T.strike) / 0.25)))).toFixed(1);
+        K.place(S.wt, qx + 0.5 * wiggle(t, { freq: 0.5, seed: 41 }), qy + 10 + exitY + 0.5 * wiggle(t, { freq: 0.45, seed: 42 }), { s: 0.12 * (1 + h / 900), sx: 1 + 0.05 * sq, sy: 1 - 0.06 * sq, ax: 0.5, ay: 0.96 });
+        S.wt.style.filter = K.shadowCSS(h, 0.45);
+        K.drawPen(S.strike, t, T.strike, { x: qx, y: qy - 2, s: 0.15, out: 13.62, dur: 0.18 });
       }
-      // bolt: SPRINGs in on "feels", crackles; S7 shatters it (fill shrinks while the outline flies)
-      if (t >= T.feels && t < 15.9) {
-        const q = K.spring(t - T.feels);
-        const gone = K.EASE_IN(clamp((t - 15.58) / 0.2));
-        const s = 0.85 * lerp(0.4, 1, q) * (1 + 0.025 * Math.sin(t * 9)) * (1 - 0.4 * gone);
-        const x = SAFE.cx, y = top - 250 + wiggle(t, { freq: 0.5, amp: 4, seed: 6 });
-        S.boltG.style.opacity = (clamp((t - T.feels) / 0.06) * (1 - gone)).toFixed(3);
-        S.boltFill.setAttribute('d', poly(BOLT, x, y, s));
-        S.boltHalo.setAttribute('d', poly(BOLT, x, y, s * 1.04));
-        S.boltFacet.setAttribute('d', poly(FACET, x, y, s));
-        K.show(S.boltG);
-        // electric arcs around the bolt, re-crackling every 2 frames
-        const fr = Math.floor(Math.round(t * FPS) / 2);
-        S.arcEls.forEach((el, k) => {
-          const a0 = hash(fr * 7 + k, 81) * Math.PI * 2;
-          let d = '';
-          let px = x + Math.cos(a0) * 170 * s, py = y + Math.sin(a0) * 250 * s;
-          d += `M${px.toFixed(1)} ${py.toFixed(1)}`;
-          for (let m = 0; m < 4; m++) {
-            px += Math.cos(a0) * 26 + (hash(fr * 13 + k * 5 + m, 82) - 0.5) * 40;
-            py += Math.sin(a0) * 26 + (hash(fr * 17 + k * 3 + m, 83) - 0.5) * 40;
-            d += ` L${px.toFixed(1)} ${py.toFixed(1)}`;
-          }
-          el.setAttribute('d', hash(fr + k * 31, 84) < 0.7 ? d : '');
-        });
-        K.show(S.arcs.parentNode);
-        S.arcs.style.opacity = (q * (1 - gone)).toFixed(3);
-        S.boltPose = { x, y, s: 0.85 };
-      }
+      K.drawPen(S.bolt, t, T.feels, { x: K.Q[0], y: K.Q[1] - 2 + wiggle(t, { freq: 0.6, amp: 0.4, seed: 3 }), s: 0.26, out: 15.62, dur: 0.22 });
     },
   });
 
-  // ------------------------------------------------------------------ S7 exploded view
+  // ------------------------------------------------------------------ S7 layers lift
   const S7 = {};
   K.scene({
     id: 'S7',
     pre: 0.1, post: 0.2,
     setup() {
-      const ws = K.$('ws');
-      S7.segG = K.glowGroup(K.reg(K.el('g', {}, ws)), 5);
-      S7.lines = [...ST.COLS.map((_, i) => ['col', i]), ...ST.ROWS.map((_, j) => ['row', j])];
-      S7.segs = S7.lines.map(() => K.el('path', { fill: 'none', 'stroke-linecap': 'round' }, S7.segG));
-      S7.starts = M.stagger(S7.lines.length, { start: 15.6, each: 0.045, jitter: 0.3, seed: 12 });
       S7.T = { glass: K.w('S7', 'glass'), grid: K.w('S7', 'grid'), elec: K.w('S7', 'electric') };
-      const lb = (txt, at, layer, dy) => {
-        const L = K.label(txt, at, 18.7, { anchor: 'left', size: 54, color: layer === 'grid' ? '#3DDCFF' : '#F5F7FA', pill: true });
-        L.follow = (ft) => {
-          const vw = K.view(ft), h = ST.heights(vw.explode);
-          const z = layer === 'glass' ? h.glass + 40 : layer === 'grid' ? h.grid : h.disp;
-          const q = ST.proj(vw, -ST.U, -ST.V, z);
-          return [Math.max(146, q[0] - 20), q[1] + dy];
-        };
-      };
-      lb('GLASS', S7.T.glass, 'glass', -10);
-      lb('ELECTRODES', S7.T.grid, 'grid', -10);
+      S7.lines = [...ST.COLS.map((_, i) => ['col', i]), ...ST.ROWS.map((_, j) => ['row', j])];
+      S7.starts = M.stagger(S7.lines.length, { start: 16.42, each: 0.04, jitter: 0.3, seed: 12 });
+      const lb = (txt, at, z, dy) => K.tape(txt, at, 18.7, { size: 30, follow: (ft) => {
+        const vw = K.view(ft), h = ST.heights(vw.explode);
+        const zz = z === 'glass' ? h.glass + 9 : z === 'grid' ? h.grid : 0;
+        const q = ST.proj(vw, -ST.U, -ST.V, zz);
+        const sp = K.toScreen(Math.max(K.SAFE.x0, q[0] - 40), q[1] + dy);
+        return [sp[0], Math.min(1415, sp[1])];                 // keep labels above the TikTok UI
+      } });
+      lb('GLASS', S7.T.glass, 'glass', -12);
+      lb('ELECTRODES · ITO (transparent)', S7.T.grid, 'grid', -12);
       lb('DISPLAY', 17.1, 'disp', 40);
-      K.keyword('ELECTRIC FIELDS', S7.T.elec, 18.72, { size: 112 });
+      K.headline('A grid of tiny<br><span class="y" data-at="17.7">electric fields.</span>', 16.76, 18.72);
       [
-        { name: 'whoosh_in', at: 15.55, gain: -12, pitch: 2 },
-        ...S7.starts.map((s, i) => ({ name: 'zap_small', at: s + 0.4, gain: -19, vary: 0.8, pitch: i * 0.3, pan: (i % 5 - 2) / 6 })),
-        { name: 'pop', at: S7.T.glass, gain: -14, vary: 0.4 },
-        { name: 'pop', at: S7.T.grid, gain: -13, vary: 0.4, pitch: 2 },
-        { name: 'pop', at: 17.1, gain: -14, vary: 0.4, pitch: -2 },
-        { name: 'electric_rise', at: S7.T.elec - 0.1, gain: -16 },
-        { name: 'hum', at: S7.T.elec, gain: -17, dur: 1.4, fade: 0.5 },
+        { name: 'whoosh_out', at: 15.55, gain: -12, pitch: -2 },
+        { name: 'glass_lift', at: 16.35, gain: -6 },
+        ...S7.starts.map((s, i) => ({ name: 'tick', at: s + 0.3, gain: -20, vary: 0.8, pitch: i * 0.3 })),
+        { name: 'tape_pull', at: S7.T.glass, gain: -11 },
+        { name: 'tape_pull', at: S7.T.grid, gain: -12, pitch: 2 },
+        { name: 'tape_pull', at: 17.1, gain: -12, pitch: -2 },
+        { name: 'hum', at: S7.T.elec, gain: -19, dur: 1.2, fade: 0.5 },
       ].forEach(K.cue);
     },
-    state(t) { return { cam: {}, bg: { flow: 0.35 } }; },
+    state(t) {
+      // zoom out of the macro (2D), then the stack camera takes over at identity
+      const p = SIO(clamp((t - 15.53) / 0.67));
+      const z = lerp(K.MACRO_Z * 1.04, 1, p);
+      const s0 = K.toScreen(K.Q[0], K.Q[1], { ...K.CAM_MACRO(K.MACRO_Z * 1.04), focus: [540, 835] });
+      const sq = K.toScreen(K.Q[0], K.Q[1], { ...K.look(1, [540, 835]), focus: [540, 835] });
+      const cam = t < 16.2 ? K.look(z, K.Q, [lerp(s0[0], sq[0], p), lerp(s0[1], sq[1], p)]) : {};
+      return { cam, dof: lerp(4, 3, clamp(t - 15.53)) };
+    },
     draw(t, ft, env) {
+      if (env.own !== 'S7') return;
       const vw = K.view(t);
       const grown = (kind, idx) => {
         const k = S7.lines.findIndex(([a, b]) => a === kind && b === idx);
-        return clamp((t - S7.starts[k] - 0.42) / 0.01);           // line exists once its segment landed
+        return K.EASE_OUT(clamp((t - S7.starts[k]) / 0.32));
       };
-      const loopOn = (i, j) => K.EASE_OUT(clamp((t - S7.T.elec - (Math.abs(i - 2) + Math.abs(j - 4.5)) * 0.045) / 0.4));
-      if (env.own === 'S7') ST.draw(t, vw, { gridP: grown, loopOn, loopH: 60 });
-      // the bolt outline flies apart into the 15 electrode lines
-      const bp = S.boltPose || { x: SAFE.cx, y: 700, s: 1.15 };
-      const h = ST.heights(vw.explode);
-      S7.lines.forEach(([kind, idx], k) => {
-        const p = clamp((t - S7.starts[k]) / 0.42);
-        const el = S7.segs[k];
-        if (p <= 0 || p >= 1) { el.setAttribute('d', ''); return; }
-        const e = K.EASE_OUT(p);
-        const a0 = perim(k / S7.lines.length), a1 = perim((k + 1) / S7.lines.length);
-        const A = [bp.x + a0[0] * bp.s, bp.y + a0[1] * bp.s], B = [bp.x + a1[0] * bp.s, bp.y + a1[1] * bp.s];
-        const T0 = kind === 'col' ? ST.proj(vw, ST.COLS[idx], -ST.V + 14, h.grid) : ST.proj(vw, -ST.U + 14, ST.ROWS[idx], h.grid);
-        const T1 = kind === 'col' ? ST.proj(vw, ST.COLS[idx], ST.V - 14, h.grid) : ST.proj(vw, ST.U - 14, ST.ROWS[idx], h.grid);
-        const P0 = [lerp(A[0], T0[0], e), lerp(A[1], T0[1], e)], P1 = [lerp(B[0], T1[0], e), lerp(B[1], T1[1], e)];
-        el.setAttribute('d', `M${P0[0].toFixed(1)} ${P0[1].toFixed(1)} L${P1[0].toFixed(1)} ${P1[1].toFixed(1)}`);
-        el.setAttribute('stroke', mix('#FFD60A', '#3DDCFF', e));
-        el.setAttribute('stroke-width', lerp(12, 7 * T0[3], e).toFixed(2));
-      });
-      K.show(S7.segG.parentNode);
+      const loopOn = (i, j) => K.EASE_OUT(clamp((t - S7.T.elec - (Math.abs(i - 2) + Math.abs(j - 4.5)) * 0.04) / 0.4));
+      K.drawPhoneAuto(t, vw, { gridP: grown, loopOn, loopH: 62 });
     },
   });
 
   // ------------------------------------------------------------------ S8 finger pulls the charge
   const S8 = {};
-  const TI = 2, TJ = 4;                                         // the crossing under the finger
+  const TI = 3, TJ = 5;
   K.TARGET = [TI, TJ];
+  S8.tipZ = (t, vw) => {
+    const top = ST.glassTop(vw);
+    const T = S8.T || { cond: 21.7 };
+    let z = lerp(top + 1300, top + 120, K.EASE_OUT(clamp((t - 19.05) / 0.85)));
+    z += wiggle(t, { freq: 0.5, amp: 6, seed: 8 });
+    if (t > T.cond - 0.3) z = lerp(top + 120, top + 132, SIO(clamp((t - (T.cond - 0.3)) / 0.15)));
+    if (t > T.cond - 0.15) z = lerp(top + 132, top + 2, ease.accel(clamp((t - (T.cond - 0.15)) / 0.15)));
+    return z;
+  };
   K.scene({
     id: 'S8',
-    pre: 0, post: 0.4,
+    pre: 0, post: 0.65,
     setup() {
-      const ws = K.$('ws');
-      S8.hand = K.makeHand(ws, 'hand8');
-      S8.cross = K.makeCross(ws);
-      K.CROSS_HAND = S8.hand;
-      S8.T = {
-        salt: K.w('S8', 'salty'), water: K.w('S8', 'water'), cond: K.snap(K.w('S8', 'conducts')),
-        charge: 22.6, tap: K.snap(K.w('S8', 'tap')),
-      };
-      const tag = (txt, at, dy, color) => {
-        const L = K.label(txt, at, 21.5, { anchor: 'right', size: 56, color, pill: true });
-        L.follow = (ft) => { const f = S8.tip(ft); return [f[0] - 92, f[1] + dy]; };
-      };
-      tag('SALT', S8.T.salt, -300, '#F5F7FA');
-      tag('WATER', S8.T.water, -190, '#3DDCFF');
-      K.keyword('CONDUCTS', S8.T.cond, 24.1);
-      const coord = K.label('X 312 · Y 845', S8.T.tap, 24.86, { size: 54, color: '#F5F7FA', pill: true });
-      coord.follow = (ft) => { const q = ST.crossing(K.view(ft), TI, TJ); return [q[0], q[1] + 118]; };
+      const W = K.$('world');
+      S8.salt = P.makeSalt(W, 'salt');
+      S8.drop = P.makeDrop(W, 'wdrop', 46);
+      S8.hand = P.makeHand(W, 'hand8');
+      S8.cross = K.makeCross(K.$('wtop'));
+      S8.T = { salt: K.w('S8', 'salty'), water: K.w('S8', 'water'), cond: K.snap(K.w('S8', 'conducts')), charge: 22.6, tap: K.snap(K.w('S8', 'tap')) };
+      S8.SALT = [150, 960]; S8.DROP = [200, 1110];
+      const deskLabel = (txt, at, D, dy) => K.tape(txt, at, 21.55, { size: 30, follow: (ft) => {
+        const q = ST.desk(K.view(ft), D[0], D[1], -34);
+        return K.toScreen(q[0] - 60, q[1] + dy);
+      } });
+      deskLabel('SALT', S8.T.salt, S8.SALT, 70);
+      deskLabel('WATER', S8.T.water, S8.DROP, 64);
+      K.headline('Your finger<br><span class="y" data-at="21.7">conducts.</span>', 19.1, 24.1);
+      K.tape('X 312 · Y 845', S8.T.tap, 24.86, { size: 32, follow: (ft) => { const q = ST.crossing(K.view(ft), TI, TJ); return K.toScreen(q[0] - 120, q[1] + 96); } });
       [
-        { name: 'whoosh_in', end: 19.9, gain: -13, pitch: -2 },
-        { name: 'pop', at: S8.T.salt, gain: -11, vary: 0.5 },
-        { name: 'pop', at: S8.T.water, gain: -11, vary: 0.5, pitch: 3 },
-        { name: 'tap', at: S8.T.cond, gain: -6 },
-        { name: 'zap_small', at: S8.T.cond + 0.02, gain: -9 },
-        { name: 'electric_rise', at: S8.T.charge - 0.1, gain: -15 },
-        ...Array.from({ length: 9 }, (_, i) => ({ name: 'blip', at: 22.7 + i * 0.2, gain: -20, vary: 0.8, pitch: 6 + i * 0.4 })),
-        { name: 'lock', at: S8.T.tap, gain: -6 },
+        { name: 'whoosh_in', end: 19.95, gain: -14, pitch: -3 },
+        { name: 'salt_set', at: S8.T.salt - 0.05, gain: -8 },
+        { name: 'drip', at: S8.T.water - 0.02, gain: -8 },
+        { name: 'tape_pull', at: S8.T.salt + 0.03, gain: -14 },
+        { name: 'tape_pull', at: S8.T.water + 0.03, gain: -14, pitch: 2 },
+        { name: 'glass_tap', at: S8.T.cond, gain: -5 },
+        { name: 'zap_small', at: S8.T.cond + 0.02, gain: -15 },
+        ...Array.from({ length: 9 }, (_, i) => ({ name: 'tick', at: 22.7 + i * 0.19, gain: -19, vary: 0.8, pitch: 4 + i * 0.4 })),
+        { name: 'lock', at: S8.T.tap, gain: -7 },
       ].forEach(K.cue);
     },
-    state(t) { return { cam: {}, bg: { flow: 0.35 } }; },
+    state(t) {
+      const T = S8.T;
+      const v = K.signal(t, T.charge, 0.35, 99) + 0.48 * SIO(clamp((t - 23.2) / 1.16));
+      return { cam: {}, dof: 3, meter: { on: K.inP(t, 19.2, 0.4) * (1 - K.outP(t, 24.8, 0.2)), v } };
+    },
     draw(t, ft, env) {
       const T = S8.T;
       const vw = K.view(t);
-      const fz = S8.tipZ(t);
-      const F = [ST.COLS[TI], ST.ROWS[TJ], fz];
+      const tipZ = S8.tipZ(t, vw);
+      const F = [ST.COLS[TI], ST.ROWS[TJ], tipZ];
       const near = (L) => (L.i === TI && L.j === TJ ? 1 : Math.abs(L.i - TI) + Math.abs(L.j - TJ) === 1 ? 0.5 : 0);
       const bendW = K.EASE_OUT(clamp((t - T.cond) / 0.4));
-      const bend = (L) => ({ w: near(L) * bendW, F });
       const chP = K.win(t, T.charge, 24.7, 0.3, 0.3);
-      const bent = ST.loops.filter((L) => near(L) > 0);
-      if (env.own === 'S8') ST.draw(t, vw, {
-        loopOn: () => 1, loopH: 56, bend,
-        dimNode: { i: TI, j: TJ, a: 0.85 * K.EASE_OUT(clamp((t - T.charge) / 1.2)) },
-        charges: chP > 0.001 ? { t: t - T.charge, p: chP, loops: bent } : null,
-        o: 1,
-      });
-      // the hand (pointing down), fingertip at F
+      if (env.own === 'S8') {
+        K.drawPhoneAuto(t, vw, {
+          loopOn: () => 1, loopH: 54, bend: (L) => ({ w: near(L) * bendW, F }),
+          dim: { i: TI, j: TJ, a: 0.85 * K.EASE_OUT(clamp((t - T.charge) / 1.2)) },
+          charges: chP > 0.001 ? { t: t - T.charge, p: chP, loops: ST.loops.filter((L) => near(L) > 0) } : null,
+        });
+      }
+      const onDesk = (el, D, at, s0) => {
+        if (t < at - 0.3 || t > 25.3) return;
+        const q = ST.desk(vw, D[0], D[1], -34);
+        const a = K.slide(t, at - 0.3, 0.45);
+        K.place(el, q[0] - 260 * (1 - a), q[1], { s: s0 * q[3], ax: 0.5, ay: el.id === 'salt' ? 0.95 : 0.5 });
+        el.style.filter = K.shadowCSS(el.id === 'salt' ? 10 : 1, 0.35);
+      };
+      onDesk(S8.salt, S8.SALT, T.salt, 0.95);
+      onDesk(S8.drop, S8.DROP, T.water, 1);
       const tip = ST.proj(vw, F[0], F[1], F[2]);
       const ex = K.EASE_IN(clamp((t - 24.72) / 0.36));
-      K.drawHand(S8.hand, { x: tip[0], y: tip[1] - 1300 * ex, s: 0.74, flip: true });
-      K.drawCross(S8.cross, t, T.tap, { x: ST.crossing(vw, TI, TJ)[0], y: ST.crossing(vw, TI, TJ)[1], out: 24.86, s: 0.9 });
+      if (t > 19.0) P.drawHand(S8.hand, { x: tip[0], y: tip[1] - 1400 * ex, s: 0.7 * tip[3], flip: true, h: Math.max(4, tipZ - ST.glassTop(vw)) * 0.6 });
+      const cq = ST.crossing(vw, TI, TJ);
+      K.drawCross(S8.cross, t, T.tap, { x: cq[0], y: cq[1], out: 24.86, s: cq[3] });
     },
   });
-  // fingertip height above the plane: descends, hovers, anticipation up, touches on "conducts"
-  S8.tipZ = (t) => {
-    const vw = K.view(t), top = ST.glassTop(vw.explode);
-    const T = S8.T || { cond: 21.7 };
-    let z = lerp(top + 1100, top + 120, K.EASE_OUT(clamp((t - 19.05) / 0.85)));
-    z += wiggle(t, { freq: 0.5, amp: 6, seed: 8 });
-    if (t > T.cond - 0.3) z = lerp(top + 120, top + 132, SIO(clamp((t - (T.cond - 0.3)) / 0.15)));
-    if (t > T.cond - 0.15) z = lerp(top + 132, top + 3, ease.accel(clamp((t - (T.cond - 0.15)) / 0.15)));
-    return z;
-  };
-  S8.tip = (ft) => ST.proj(K.view(ft), ST.COLS[TI], ST.ROWS[TJ], S8.tipZ(ft));
 })();

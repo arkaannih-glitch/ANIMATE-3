@@ -1,0 +1,3 @@
+all visible text inside x 76-940, y 230-1450
+meter visible in 98 samples; settled positions: 76,1320 | 76,1318
+SAFE ZONE: PASS

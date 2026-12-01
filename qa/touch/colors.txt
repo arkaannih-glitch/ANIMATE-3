@@ -1,0 +1,6 @@
+frame   249 ( 8.30s)  cyan 0.090%  purple 0.000%
+frame   246 ( 8.20s)  cyan 0.052%  purple 0.000%
+frame   126 ( 4.20s)  cyan 0.049%  purple 0.000%
+frame   129 ( 4.30s)  cyan 0.035%  purple 0.000%
+frame   243 ( 8.10s)  cyan 0.025%  purple 0.000%
+max over 426 sampled frames: cyan 0.090%  purple 0.000%  -> PASS

@@ -1,118 +1,95 @@
-# QA — touch (preview, `--sub 1`)
+# QA — touch, "maker desk" restyle (preview, `--sub 1`)
 
-Video: `out/touch_preview.mp4` · 1080×1920 · 30 fps · 42.600 s (1278 frames) · H.264 CRF 18 (veryfast, preview) yuv420p BT.709 · AAC 192k 48 kHz · 25.4 MB.
-Evidence files in `qa/touch/`. Re-run everything with the commands at the bottom.
+Video: `out/touch_preview.mp4` · 1080×1920 · 30 fps · 42.600 s (1278 frames) · H.264 CRF 18 veryfast yuv420p BT.709 ·
+AAC 192k 48 kHz · **33.0 MB** (limit 80 MB). Reference: `ref/maker_desk_ref.png` / `.html`. Evidence in `qa/touch/`.
+Timing, scene order and the motion system are unchanged from the previous pass (see `timing.md`, `storyboard.md`).
 
-## Result summary
+## Summary
 
 | check | result | evidence |
 |---|---|---|
-| a. stills ≥ 20 (every beat start + mid-transition) | 32 stills + contact sheet | `qa/touch/stills_sheet.png` (tiles 360×640 = 1/3 scale) |
-| b. centre x = 540 ±8 (focus element) | pass (see table) | `measure-center.mjs` |
-| c. tilt 0° at rest | pass — only the intended 3D exploded view is oblique | code review + stills |
-| d. safe zone + readability at 1/3 | pass — all text in x 146–935, y 220–1450; keywords read at 1/3 and at 25 % + blur | `stills_sheet.png`, `stills_sheet_25pct_blur.png` |
-| e. sync ±2 frames | 19/19 within ±1 frame; 4/4 impacts have an audio onset within ±1 frame | table below, `sync_*.png` |
-| f. motion around transitions (per 2 frames) | pass after fixes (list below) | `qa/touch/transitions/T1…T10, LOOP.png` |
-| g. no static run > 0.5 s | longest near-identical run = 2 frames (0.07 s) | `frames.txt` |
-| h. loop | frame 0 vs last: 1.30 grey levels mean diff (a mid frame differs by 34.8) | `loop_first_last.png` |
-| i. glow / flash | text never filtered; bloom 0.10 above 80 % luma only; flash peak 0.32 × strength ≤ 0.29 (< 40 %) | `lib/background.js`, `SCENE.post` |
+| 0. fonts (no fallback) | PASS — TInter 500/700/800 + TMono 400/500 loaded from bundled woff2 (`@fontsource`), metrics differ from fallbacks, only these two families in use | `fonts.txt`, `font_check.png` |
+| a. stills ≥ 20 | 32 stills (every beat start + mid transition) | `stills_sheet.png` |
+| b/d. safe zone (section 3) | PASS — every visible headline / sub / tape / meter inside x 76–940, y 230–1450 (sampled every 0.2 s) | `safe.txt` |
+| meter consistency | PASS — TOUCH SIGNAL always at (76, 1318); S1 / S8 / S9 / S12 pass the 60 % threshold (yellow), S2 glove ≤ 17 %, S10 glove ≤ 16 %, pen ≈ 2 % | `safe.txt`, stills |
+| c. tilt | text, phone, tapes, meter at 0°; only hand-held things keep the reference's natural angle (sausage −16°, hands ±18°) and the intended 3D tilt in S7–S10 | stills |
+| e. sync ±2 frames | 21/21 within ±1 frame; impacts F46 / F99 / F1078 / F1216 each have an audio onset within ±1 frame | `sync-table.md`, `sync_*.png` |
+| f. transitions per 2 frames | no pop / jump / empty frame | `transitions/*.png` |
+| g. no static run > 0.5 s | longest 9 frames (0.30 s) | `frames.txt` |
+| h. loop | frame 0 vs last: 0.57 grey levels (mid frame: 33.3) | `loop_first_last.png` |
 | check-smooth | **RESULT: SMOOTH** (determinism, timing, motion, content, audio sync) | `check-smooth.txt` |
-| loudness | −14.1 LUFS integrated, true peak −1.2 dBTP, LRA 2.3 LU | `loudness.txt` |
-| SFX vs VO | 11.9 dB under on average (per scene 10.1–14.3, snap-zoom gap 24); hits ≥ 7.6 dB under | `sfx-levels.txt` |
+| colours | PASS — saturated cyan max 0.090 % of a frame (S4 typing-snow frame, under the 0.1 % bar), purple 0.000 % (426 frames sampled) | `colors.txt` |
+| shadow direction | all shadows bottom-right (one lamp, `K.shadowCSS`); longer + softer with height (falling sausages, finger, weight) | stills |
+| reference vs S1 | same materials: bevelled phone + diagonal glass glare, sausage gradient + grill lines, mat grid, props with shadows | `ref_vs_s1.png` |
+| grain / banding | thin luma grain, no banding in the mat gradient at 2× zoom | `grain_crop.png` |
+| loudness | −14.1 LUFS integrated, true peak −1.4 dBTP, LRA 2.3 LU | `loudness.txt` |
+| SFX vs VO | 12.1 dB under on average; per scene 11.1–14.1 dB (S5 snap-zoom gap 24.6); hits ≥ 7.6 dB under | `sfx-levels.txt` |
 
-## e. Sync table (frames @ 30 fps; onset = first phoneme, from `timing.md`)
+## Sync table (frames @ 30 fps)
 
-| element | VO word | onset (s) | target frame | actual frame | diff |
+| element | VO word | onset (s) | target | actual | diff |
 |---|---|---|---|---|---|
-| keyword SAUSAGE ✓ + IMPACT | "sausage" (S1) | 1.50 | 45 | 46 | +1 |
-| keyword GLOVES ✗ + IMPACT | "gloves" (S2) | 3.30 | 99 | 99 | 0 |
-| label SOUTH KOREA · 2009 | (sentence start) | 4.31 | 129 | 129 | 0 |
-| keyword SAUSAGE SALES | "sausage" (S3) | 6.10 | 183 | 183 | 0 |
-| arrow up | "went up" | 7.36 | 221 | 221 | 0 |
-| keyword PRESSURE | "pressure" | 12.89 | 387 | 387 | 0 |
-| keyword ELECTRICITY | "electricity" | 14.47 | 434 | 434 | 0 |
-| label GLASS | "glass" | 16.10 | 483 | 483 | 0 |
-| label ELECTRODES | "grid" | 16.76 | 503 | 503 | 0 |
-| keyword ELECTRIC FIELDS | "electric" | 17.70 | 531 | 531 | 0 |
-| tag SALT | "salty" | 20.02 | 601 | 601 | 0 |
-| tag WATER | "water" | 20.72 | 622 | 622 | 0 |
-| keyword CONDUCTS (+ field bends) | "conducts" | 21.70 | 651 | 651 | 0 |
-| crosshair lock X 312 · Y 845 | "tap" | 24.36 | 731 | 731 | 0 |
-| keyword RAIN | "rain" | 25.82 | 775 | 775 | 0 |
-| keyword FAKE TOUCH (+ crosshairs) | "drop" | 28.62 | 859 | 859 | 0 |
-| keyword GLOVES ✗ | "gloves" (S10) | 30.20 | 906 | 906 | 0 |
-| keyword PLASTIC PEN ✗ | "plastic" | 31.72 | 952 | 952 | 0 |
-| keyword 1965 + IMPACT | "1965" | 35.92 | 1078 | 1078 | 0 |
-| "=" + SAME TOUCH + IMPACT | "can't" | 40.52 | 1216 | 1216 | 0 |
+| "sausage." + IMPACT | sausage | 1.50 | 45 | 46 | +1 |
+| "gloves." + IMPACT | gloves | 3.30 | 99 | 99 | 0 |
+| tape SOUTH KOREA · WINTER 2009–10 | (sentence start) | 4.31 | 129 | 129 | 0 |
+| "Sausage sales" | sausage | 6.10 | 183 | 183 | 0 |
+| "went up." + pen arrow | went up | 7.36 | 221 | 221 | 0 |
+| "Not pressure." + weight lands | pressure | 12.89 | 387 | 387 | 0 |
+| "electricity." | electricity | 14.47 | 434 | 434 | 0 |
+| tape GLASS | glass | 16.10 | 483 | 483 | 0 |
+| tape ELECTRODES · ITO | grid | 16.76 | 503 | 503 | 0 |
+| "electric fields." + field lines | electric | 17.70 | 531 | 531 | 0 |
+| tape SALT / WATER | salty / water | 20.02 / 20.72 | 601 / 622 | 601 / 622 | 0 |
+| "conducts." + lines bend | conducts | 21.70 | 651 | 651 | 0 |
+| crosshair + X 312 · Y 845 | tap | 24.36 | 731 | 731 | 0 |
+| "rain" | rain | 25.82 | 775 | 775 | 0 |
+| "Every drop…" | drop | 28.62 | 859 | 859 | 0 |
+| "Gloves block it." | gloves | 30.20 | 906 | 906 | 0 |
+| "A plastic pen does nothing." | plastic | 31.72 | 952 | 952 | 0 |
+| "touchscreen?" | touchscreen | 34.50 | 1035 | 1035 | 0 |
+| "1965." + IMPACT | 1965 | 35.92 | 1078 | 1078 | 0 |
+| "can't tell." + pen "=" + IMPACT | can't | 40.52 | 1216 | 1216 | 0 |
 
-Audio onsets found by check-smooth at the impacts (SFX stem): 45 (46), 99 (99), 1077 (1078), 1215 (1216).
-Strips with waveform: `qa/touch/sync_{sausage,gloves,pressure,conducts,y1965,cant}.png` — the impact frame sits on the word's first burst
-(e.g. "sausage": /s/ from frame 45, stressed vowel 47.5, flash on 46; "can't": /k/ burst 1215.6, "=" lands on 1216).
-Caveat: word onsets were read manually from spectrograms (no ASR could be installed), so the *target* column itself is ±1–2 frames.
+## Problems found during the restyle and how they were fixed
+1. **Objects placed off by their own size** — boxes were measured while `display:none` (0×0); SVG has no `offsetWidth`. `K.place` now shows first and measures `<svg>` from its width/height attributes.
+2. **Phone not under the lifted layers** — the homography assumed the phone's layout box sat at its desk position; mapped with the real origin.
+3. **Field lines invisible** (cream on the cream display) — the display switches off while the layers are apart (also what you would see).
+4. **Macro headlines unreadable** (cream on cream glass) — reference `#n` notebook variant (ink + yellow highlighter) inside the glass only.
+5. **Text layer zoomed with the camera** (3 % of 9× zoom) → headlines/tapes slid off; text layer is now depth 0 (screen-fixed).
+6. **Keyboard stuck open in S10** — phone inner state was not set in 3D frames (non-pure); `phoneInner` now runs every frame in 2D and 3D.
+7. **Non-deterministic CRT** (pixels depended on the previous frame) — an SVG `feGaussianBlur` inside a `display:none`-toggled element rendered stale; no SVG filters on toggled elements any more (glow = wide faint stroke), all defs hoisted to one global `<defs>`, desk planes reset `transform` + `transform-origin` every frame.
+8. **Jumps** — S5 forced the keyboard shut; the weight "rose" ~2.7× and vanished; both fixed (keyboard keeps retracting, weight leaves the frame).
+9. **Empty frames on the CRT pull-out** (panning across bare mat) — zoom out on the CRT first, then pan; the CRT stays in frame until the phone arrives.
+10. **Static runs** (macro hover, S12 set-up) — the weight keeps sinking slowly with a small wobble, glass dust/reflections drift, longer pan settle + slow push-in; S12 entry/tap curves made continuous (the hand jumped ~50 px between them).
+11. **1965 impact without a detectable onset** — impact transient added under the CRT beep.
+12. **Labels outside the safe zone** — headline ink started at y 220 (Inter ascender); box moved to y 242. Layer tapes clamped to y ≤ 1415.
+13. **Sparse audio** in S2 / S6a / S10a / S11a (14–17 dB under VO) — quiet physical beds (sleeve cloth, low glass hum, CRT hum during the pan); now 11.6–14.1 dB.
+14. **"The first touchscreen?" over the CRT's beige bezel** during the push-in — leaves at 34.85 s.
 
-## b. Horizontal centre (DOM after camera, `node measure-center.mjs touch <t>`)
+## 3 strongest stills (`picks/best_top_weak_bottom.png`, top row)
+1. **1.55 s — hook contact.** Closest to the reference: material phone, sausage with grill lines, ripple, the meter going yellow, lamp shadows, props softly out of focus.
+2. **22.80 s — finger conducts.** The whole desk tilted in real perspective, glass + ITO sheets lifted, field lines bending into the fingertip with yellow charge, salt + water taped on the mat.
+3. **37.50 s — CRT radar.** Full-frame phosphor with scanlines and curvature, the fingertip selecting the blip, cream headline + tape label crisp on top.
 
-| t | focus element(s) | centre x | union of all content |
-|---|---|---|---|
-| 0.50 | phone / sausage | 539 / 634 | 298–781 (539) |
-| 1.70 | SAUSAGE ✓, phone | 540, 552 (dip+ripple) | 208–871 (540) |
-| 3.40 | GLOVES ✗, phone | 531*, 540 | 255–806 (531) |
-| 5.30 | label, launch phone | 540, 540 | 125–956 → snow particles only past the edges |
-| 7.00 | SAUSAGE SALES, pile | 541 | 153–928 (541) |
-| 12.40 | kettlebell | 540 | 379–701 |
-| 14.80 | ELECTRICITY | 541 | 190–893 |
-| 17.90 | exploded stack / ELECTRIC FIELDS | 540 / 541 | 150–930 |
-| 20.50 / 23.50 | hand (focus) / CONDUCTS | 542 / 540 | stack runs past the frame edge by design (close-up) |
-| 26.50 / 28.90 | phone (front view) / FAKE TOUCH | 540 / 541 | 196–887 |
-| 30.60 / 32.40 | glove / pen | 539 / 558 (pen clip on its right side) | 169–914 |
-| 34.30 | ? | 539 | |
-| 36.60 | 1965 / label | 541 / 539 | 153–926 |
-| 41.30 | phone / SAME TOUCH | 542 / 542 | 175–908 |
+## 3 weakest stills (bottom row) and why
+1. **12.95 s — macro "Not pressure."** Mostly an empty cream field with a small weight; reads correctly but it is the least rich frame. Could use a stronger glass texture or a closer/larger weight.
+2. **32.30 s — clear pen (S10).** The field-line "comb" over the dimmed display is busy and the transparent pen gets a bit lost in it; the glove shot has the same density issue.
+3. **7.45 s — sausage pile.** Reads as "a pile", but the logs overlap untidily and the pen arrow on the sticky note is small next to them.
 
-\* GLOVES ✗: word + icon block is centred; the visual ink centre shifts with the icon. Frames during shake ignored as asked.
-
-## f. Problems found and fixed (in order)
-
-1. **Elements leaking between scenes** — a child set to `visibility: visible` shows inside a hidden parent (yellow arrow visible through S4/S5). Registry now hides with `display: none`.
-2. **Arrow exit stretched instead of moving** — whole arrow now translates up on T3.
-3. **Empty frame at the start of T2** — night opened before anything was inside; launch phone now rises from 3.95 s; wipe changed from a front-loaded curve (phone gone in 2 frames) to `smoothInOut`.
-4. **T2 mask / S12 clip misplaced** — SVG resolves `userSpaceOnUse` in the *transformed* phone group; circles moved to phone-local coordinates.
-5. **Weight read as a shopping bag** → kettlebell with "KG".
-6. **Bolt overlapped the keyword; exploded view ran off the right edge** → bolt lower/smaller; stack scale 0.95 and a yaw-compensating centre offset (focus crossing on x 540).
-7. **Crosshair invisible on the cyan grid** → crosshair is yellow with a dark under-stroke everywhere (still the identical symbol in S1, S8, S9, S12).
-8. **Two scenes drawing the 3D stack in the overlap** → only the scene owning time t draws it.
-9. **Launch phone never left S3** (and an `?`/`1965` timing line was disabled) — two inline comments had swallowed code; found with `node --check` + a grep; fixed.
-10. **check-smooth jumps** at 5.17 s (launch screen light popped on → 4-frame ramp) and 15.53 s (PCB flow + electrode lines changed at the S6→S7 hand-off → continuous).
-11. **Empty frame at 33.80 s** (stack gone before `?`) → stack exit delayed, `?` starts 2 frames early, they overlap.
-12. **Micro-holds flagged as frozen** (typing 8.63/9.33 s, 38.50 s) → sausage arrives on the tap and leaves sooner, full 0.98 dip per key, CRT hand exit overlaps the grade beam, continuous camera S11→S12.
-13. **T7: phone outline drew on while the stack was still tilted** → outline starts once the camera is ~front-on.
-14. **CRT→phone morph showed two outlines / CRT fill hid the phone** → CRT fill clears with the morph; phone body stroke hidden until the morph lands on it.
-15. **Bottom 40 % empty in S6** → macro scale 2.4, slab reaches y ≈ 1450.
-16. **Small labels at 1/3 scale** → layer pills 54 px, SALT/WATER 56 px, ROYAL RADAR label 56 px.
-17. **SFX 13.7–14.4 dB under VO in the hook / S6** (sparse hits) → soft electric bed under S1–S2 and S6a; overall 11.9 dB.
-
-## Self-critique (CLAUDE.md checklist)
-
-- Static elements > 0.5 s: none (motes in front, PCB pulses, breathing camera, snow/drops, radar sweep, loop pulse).
-- Linear / plain fades: none — all motion uses the house curves; keyword exit is the requested 200 ms opacity + 3 % scale. Background washes (night, grade) ride on motion.
-- Tilt at rest: none. Rotation only while falling (pile), flying (T3 sausage) and in the shake (≤0.15°).
-- "Template look" risks: the chat-app UI is generic by design (no brand); the field-loop mesh in S8/S10 is busy — it reads as "field", but it is the densest image in the video.
-- Colour: navy/white base, yellow = keyword/arrow/crosshair/=, cyan = electric, green ✓, red ✗. Phosphor green only in S11. **Exception:** the sausage is a muted red-brown (`#C2474E`, red mixed toward navy) — yellow read as a banana; red is otherwise reserved for ✗.
-
-## Simplified vs the brief
-- 3D exploded view uses our own perspective projection into SVG instead of CSS `perspective` + `rotateX/Y` (same look; lets field lines, finger and crosshair sit exactly in 3D).
-- CRT "curvature" = rounded inner bezel shadow + vignette, not a barrel-distortion warp. The grade shifts the whole frame (colour matrix) while a scan beam sweeps — not a region-by-region reveal.
-- Grain kept but thin (3.5), bloom reduced to 0.10 above 80 % luma so text never blooms.
-- No music bed (pipeline has none); ducking therefore not needed. SFX levelled against the VO by `sfx/mix.py`.
+## Simplified / deviations
+- CSS 3D is done as one projection: the phone, mat and props are put on 3D planes with `matrix3d` homographies; sheets, field lines and charges are projected SVG. Perspective fades in with the tilt, so the top view stays pixel-identical to the flat desk.
+- Chat and keyboard text use 28 / 24 px (reference ×2 would be 25 px); mono labels 30–32 px and the meter label 25 px are below the old CLAUDE.md 34 px letter-height rule — kept small on purpose per the brief ("label teknis monospace kecil"). All headlines are 100 px.
+- The S12 chat returns to the 4 frame-0 bubbles (the late "why are you texting with a sausage" only exists in S1–S9) so the loop matches.
+- No music bed in the pipeline, so no ducking; SFX levelled against the VO by `sfx/mix.py`.
 
 ## Commands
 ```bash
+node tools/font-check.mjs scenes/touch.html
 node render.mjs touch --preview --out out/touch_preview.mp4 --lufs -14
 node check-smooth.mjs out/touch_preview.mp4 --scene touch
-python3 tools/qa-frames.py out/touch_preview.mp4 qa/touch
 node tools/qa-sync.mjs
+node tools/qa-safe.mjs 0.2
+python3 tools/qa-colors.py out/touch_preview.mp4 3
+python3 tools/qa-frames.py out/touch_preview.mp4 qa/touch
 python3 sfx/measure.py out/.work/touch.mix.wav out/.work/touch.vo.wav timing.json
-node measure-center.mjs touch 0.5,1.7,17.9,41.3
-node qa-strip.mjs out/touch_preview.mp4 40-52 qa/touch/sync_sausage.png
-node tools/remix.mjs out/touch_preview.mp4      # audio-only re-mix + re-mux (no video re-render)
 ```

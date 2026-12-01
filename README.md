@@ -61,9 +61,13 @@ node tools/qa-sync.mjs                                                     # tab
 python3 tools/qa-frames.py out/touch_preview.mp4 qa/touch                  # loop (frame 0 vs akhir) + frame diam
 python3 sfx/measure.py out/.work/touch.mix.wav out/.work/touch.vo.wav timing.json
 node tools/remix.mjs out/touch_preview.mp4                                 # re-mix audio saja + re-mux (tanpa render ulang video)
+node tools/font-check.mjs scenes/touch.html                                # font bundel termuat, tidak ada fallback
+python3 tools/qa-colors.py out/touch_preview.mp4 3                         # tidak ada cyan / ungu saturasi tinggi
+node tools/qa-safe.mjs 0.2                                                 # semua teks di x 76-940, y 230-1450 + posisi meter
 ```
-- Satu timeline kontinu: `scenes/touch.html` + `scenes/touch/` (`core.js` = sistem gerak `K.DUR/EASE_OUT/EASE_IN/SPRING`, keyword,
-  props; `stack3d.js` = layar sebagai tumpukan 3D kaca/elektroda/display; `s01…s11*.js` = scene; `main.js` = driver, grade fosfor).
+- Satu timeline kontinu di satu meja: `scenes/touch.html` + `scenes/touch/` (`core.js` = sistem gerak + headline/tape/pena/meter,
+  `desk.js` = cutting mat + props + lampu, `props.js` = HP/sosis/tangan/sarung tangan/pulpen, `stack3d.js` = tumpukan layar CSS 3D +
+  meja miring via matrix3d, `s01…s11*.js` = scene, `main.js` = driver). Gaya: `ref/maker_desk_ref.*`.
 - Timing dari `timing.json` (diukur ulang, lihat `timing.md`); storyboard `storyboard.md`; QA `qa.md`.
 - Alat timing VO: `tools/vo_onsets.py` (kandidat onset energi), `tools/vo_spec.py` (spektrogram + grid 0.1 s untuk membaca onset kata).
 - Video lama (battery) ada di `archive/battery/`.

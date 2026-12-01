@@ -1,0 +1,12 @@
+TInter 500 loaded
+TInter 700 loaded
+TInter 800 loaded
+TMono 400 loaded
+TMono 500 loaded
+TInter 500   real 959.5  fallback 901.5  OK (distinct glyph metrics)
+TInter 700   real 976.5  fallback 957.7  OK (distinct glyph metrics)
+TInter 800   real 986.9  fallback 957.7  OK (distinct glyph metrics)
+TMono 400    real 1140  fallback 1143.9  OK (distinct glyph metrics)
+TMono 500    real 1140  fallback 1143.9  OK (distinct glyph metrics)
+font-family values in use: TInter | TMono
+FONT CHECK: PASS (all bundled faces loaded, none falls back)

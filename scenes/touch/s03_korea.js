@@ -1,235 +1,212 @@
 // S3 "When the iPhone launched in Korea, sausage sales actually went up."
-// T2: the S1 ripple ring grows into a circular mask that opens the snowy night.
-// S4 "People were using them to text in the cold." close-up typing with a sausage.
+//   Camera pans right along the desk while a polaroid slides in (night, snow, a shop window that lights up
+//   on "launched"); tape label SOUTH KOREA · WINTER 2009-10. Sausages drop onto the mat and pile up; a
+//   sticky note slides in and gets a pen arrow on "went up". No numbers, no chart.
+// S4 "People were using them to text in the cold." Pan back + push-in on the keyboard, snow drifts over the
+//   desk, the sausage types "so cold", keys light per tap.
 // S5 "Here's why." snap zoom into the glass (-> S6 macro).
 (function () {
-  const { clamp, lerp, ease, bump, wiggle, hash, rand, mix, SAFE, FPS, W, H } = M;
+  const { clamp, lerp, ease, bump, wiggle, hash, rand, FPS } = M;
+  const P = K.PROPS;
   const S = {};
-  // T2 mask: ring from the S1 tap point
-  K.T2 = [3.95, 4.4];
-  K.maskR = (t) => 1750 * ease.smoothInOut(clamp((t - K.T2[0]) / (K.T2[1] - K.T2[0])));   // wipe: accelerate then settle
-  K.nightAmt = (t) => clamp((t - K.T2[0]) / (K.T2[1] - K.T2[0])) * (1 - ease.smoothInOut(clamp((t - 10.9) / 0.5)));
+  const PX = 1620, PY = 860;                        // polaroid centre (desk)
+  // camera that looks at desk point P (shown at screen point Sc) with zoom z
+  K.look = (z, Pp, Sc = [540, 835]) => K.camAt(z, Pp, Sc);
+  K.lerpCam = (a, b, p) => ({ zoom: lerp(a.zoom, b.zoom, p), x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p) });
+  K.CAM_PHONE = (z = 1.045) => K.look(z, [540, 835]);
+  K.CAM_POLA = K.look(1.05, [PX, 835]);
 
-  // ---- snow: deterministic flakes, gently drifting (speed noise-modulated, never linear)
-  function makeSnow(parent, n, seed, big) {
-    return Array.from({ length: n }, (_, i) => ({
-      el: K.el('circle', { fill: '#F5F7FA' }, parent),
-      x0: rand(i, seed, -40, W + 40), y0: rand(i, seed + 1, 0, H + 80),
-      sp: rand(i, seed + 2, big ? 150 : 70, big ? 260 : 140), r: rand(i, seed + 3, big ? 7 : 3, big ? 12 : 6.5),
-      a: rand(i, seed + 4, big ? 0.55 : 0.35, big ? 0.9 : 0.75), seed: seed * 100 + i,
-    }));
-  }
-  function drawSnow(flakes, t, fadeA) {
-    for (const f of flakes) {
-      const fall = t * f.sp + wiggle(t, { freq: 0.25, amp: 40, seed: f.seed });
-      const y = ((f.y0 + fall) % (H + 120)) - 60;
-      const x = f.x0 + wiggle(t, { freq: 0.3, amp: 46, seed: f.seed + 7 }) + 18 * Math.sin(t * 1.3 + f.seed);
-      K.attr(f.el, { cx: x, cy: y, r: f.r });
-      f.el.style.opacity = (f.a * fadeA).toFixed(3);
-    }
-  }
+  const photoSVG = `
+    <svg viewBox="0 0 500 470" width="500" height="470">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c44"/><stop offset="1" stop-color="#2A3F8F"/></linearGradient>
+        <radialGradient id="win" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#FFCF4A"/></radialGradient>
+        <radialGradient id="shopglow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="rgba(255,207,74,.55)"/><stop offset="1" stop-color="rgba(255,207,74,0)"/></radialGradient>
+      </defs>
+      <rect width="500" height="470" fill="url(#sky)"/>
+      <circle cx="400" cy="80" r="34" fill="#F4EFE2" opacity=".9"/>
+      <g fill="#10173a">
+        <rect x="0" y="170" width="110" height="230"/><rect x="100" y="120" width="90" height="280"/>
+        <rect x="300" y="150" width="96" height="250"/><rect x="390" y="200" width="110" height="200"/>
+      </g>
+      <g fill="url(#win)" opacity=".85">
+        <rect x="20" y="200" width="18" height="24"/><rect x="60" y="250" width="18" height="24"/><rect x="120" y="150" width="16" height="22"/>
+        <rect x="150" y="210" width="16" height="22"/><rect x="320" y="180" width="18" height="22"/><rect x="356" y="240" width="18" height="22"/><rect x="420" y="230" width="18" height="22"/>
+      </g>
+      <g>
+        <rect x="190" y="230" width="112" height="170" fill="#1b2556"/>
+        <rect x="204" y="270" width="84" height="80" fill="#0d1230" class="shopwin"/>
+        <rect x="216" y="282" width="26" height="46" rx="5" fill="#2a2a2e" stroke="#555" stroke-width="2"/><rect x="250" y="282" width="26" height="46" rx="5" fill="#2a2a2e" stroke="#555" stroke-width="2"/>
+        <ellipse class="glow" cx="246" cy="330" rx="120" ry="70" fill="url(#shopglow)" opacity="0"/>
+        <rect x="186" y="222" width="120" height="14" fill="#2A3F8F"/>
+      </g>
+      <path d="M0 400 Q 120 380 250 396 Q 380 410 500 392 V470 H0 Z" fill="#F4EFE2"/>
+      <path d="M0 420 Q 140 404 260 418 Q 390 430 500 414" fill="none" stroke="#d9d3c3" stroke-width="3"/>
+      <g class="snow" fill="#F4EFE2"></g>
+    </svg>`;
 
   K.scene({
     id: 'S3',
-    pre: 0.12, post: 2.7,       // snow keeps falling through the S4 close-up
+    pre: 0.15, post: 0.6,
     setup() {
-      const ws = K.$('ws'), fs = K.$('fs');
-      // circular mask (clip for the new scene, inverse mask for the phone)
-      const defs = K.el('defs', {}, ws);
-      const cp = K.el('clipPath', { id: 't2clip' }, defs);
-      S.clipC = K.el('circle', { cx: K.TAP1[0], cy: K.TAP1[1], r: 0 }, cp);
-      // the mask is resolved in the phone group's own (local) space: centre = phone-local tap point
-      const mk = K.el('mask', { id: 't2mask', maskUnits: 'userSpaceOnUse', x: -1600, y: -1600, width: 3200, height: 3200 }, defs);
-      K.el('rect', { x: -1600, y: -1600, width: 3200, height: 3200, fill: '#fff' }, mk);
-      S.maskC = K.el('circle', { cx: K.TAP1_L[0], cy: K.TAP1_L[1], r: 0, fill: '#000' }, mk);
-      const fdefs = K.el('defs', {}, fs);
-      const fcp = K.el('clipPath', { id: 't2clipF' }, fdefs);
-      S.clipF = K.el('circle', { cx: K.TAP1[0], cy: K.TAP1[1], r: 0 }, fcp);
-
-      S.g = K.reg(K.el('g', { 'clip-path': 'url(#t2clip)' }, ws));
-      S.snowBack = makeSnow(S.g, 46, 11, false);
-      // the launch phone (generic, rises from the snow)
-      S.P = K.makePhone(S.g, 'phone2');
-      S.P.lit = K.el('rect', { x: -218, y: -468, width: 436, height: 936, rx: 62, fill: '#3DDCFF' }, S.P.g);
-      S.P.lit.style.mixBlendMode = 'screen';
-      S.arrowG = K.el('g', {}, S.g);
-      S.shaft = K.el('rect', { x: -34, y: 0, width: 68, height: 10, rx: 34, fill: '#FFD60A', stroke: '#0B0F1A', 'stroke-width': 0 }, S.arrowG);
-      S.head = K.el('path', { d: 'M-96 30 L0 -78 L96 30 Z', fill: '#FFD60A', stroke: '#FFD60A', 'stroke-width': 26, 'stroke-linejoin': 'round' }, S.arrowG);
-      // snowy ground (mounds), in front of the rising phone
-      S.ground = K.el('g', {}, S.g);
-      K.el('path', { d: 'M-60 1395 Q160 1305 380 1360 Q560 1405 720 1345 Q900 1285 1140 1375 L1140 2000 L-60 2000 Z', fill: '#1A2744', stroke: '#F5F7FA', 'stroke-width': 14, 'stroke-linejoin': 'round' }, S.ground);
-      K.el('path', { d: 'M90 1352 Q170 1330 250 1338 M770 1330 Q860 1306 950 1322', fill: 'none', stroke: 'rgba(245,247,250,.55)', 'stroke-width': 10, 'stroke-linecap': 'round' }, S.ground);
-      // sausage pile: rows [3,3,2,2,1]
-      S.pile = [];
-      const rows = [[238, 440, 642], [245, 440, 635], [340, 540], [345, 535], [440]];   // x = tip of a sausage lying left->right (body extends +200)
-      let k = 0;
-      rows.forEach((xs, ri) => xs.forEach((x) => {
-        const sa = K.makeSausage(S.g, `pile${k}`);
-        S.pile.push({ sa, x: x + rand(k, 41, -10, 10), y: 1306 - ri * 56, k });
-        k++;
-      }));
-      S.top = S.pile[S.pile.length - 1];
-      S.snowFrontG = K.reg(K.el('g', { 'clip-path': 'url(#t2clipF)' }, fs));
-      S.snowFront = makeSnow(S.snowFrontG, 22, 29, true);
-      S.ring = K.makeRipple(ws, 1);
-
-      S.T = {
-        launched: K.w('S3', 'iPhone') + 0.37,       // "launched" ~5.15
-        sales: K.w('S3', 'sausage'),                // 6.10
-        up: K.snap(K.w('S3', 'went up')),           // 7.36
-      };
-      K.label('SOUTH KOREA · 2009', 4.31, 5.92, { y: K.KEY_Y, size: 60 });
-      K.keyword('SAUSAGE SALES', S.T.sales, 7.9, { size: 116 });
-      S.drops = M.stagger(S.pile.length, { start: S.T.sales - 0.04, each: 0.055, jitter: 0.3, seed: 5 });
+      const W = K.$('world');
+      S.pola = K.reg(K.html(W, 'polaroid', `<div class="photo">${photoSVG}</div><div class="ptape"></div>`));
+      S.flakes = Array.from({ length: 34 }, (_, i) => ({ el: K.el('circle', { r: rand(i, 3, 2, 4.5) }, S.pola.querySelector('.snow')), x0: rand(i, 4, 0, 500), y0: rand(i, 5, 0, 470), sp: rand(i, 6, 24, 60) }));
+      S.glow = S.pola.querySelector('.glow'); S.shopwin = S.pola.querySelector('.shopwin');
+      const spots = [[300, 1390, 96], [420, 1410, 74], [540, 1395, 104], [360, 1345, 82], [480, 1350, 99], [600, 1360, 70],
+        [420, 1300, 88], [540, 1310, 109], [470, 1262, 92], [340, 1300, 66], [610, 1300, 112]];
+      S.pile = spots.map(([x, y, r], k) => ({ el: P.makeSausage(W, `pile${k}`, 70, 280), x: x + 1080, y, r, k }));
+      S.note = K.reg(K.html(W, 'sticky', ''));
+      S.arrow = K.makePen(K.$('wtop'), 'arrowUp', '#2A3F8F', { width: 9, seed: 21 });
+      S.T = { launched: K.w('S3', 'iPhone') + 0.37, sales: K.w('S3', 'sausage'), up: K.snap(K.w('S3', 'went up')) };
+      S.drops = M.stagger(S.pile.length, { start: S.T.sales - 0.02, each: 0.055, jitter: 0.3, seed: 5 });
+      K.tape('SOUTH KOREA · WINTER 2009–10', 4.31, 5.98, { follow: () => K.toScreen(PX - 252, PY + 250), size: 30 });
+      K.headline('Sausage sales<br><span class="y" data-at="7.3667">went up.</span>', S.T.sales, 7.9);
       [
-        { name: 'whoosh_in', end: K.T2[1], gain: -11, pitch: -3 },
-        { name: 'wind', at: 4.05, gain: -14, dur: 6.6, fade: 0.6 },
-        { name: 'pop_big', at: S.T.launched, gain: -10 },
-        { name: 'blip', at: S.T.launched + 0.03, gain: -12, pitch: 7 },
-        ...S.drops.map((d, i) => ({ name: 'tick', at: d + 0.2, gain: -12, vary: 0.8, pitch: i * 0.6, pan: (S.pile[i].x - 540) / 600 })),
-        { name: 'riser', end: S.T.up, gain: -12 },
-        { name: 'pop_big', at: S.T.up, gain: -7, pitch: 3 },
-        { name: 'whoosh_in', at: S.T.up - 0.02, gain: -14, pitch: 5 },
+        { name: 'paper_slide', at: 3.9, gain: -5, pan: 0.5 },
+        { name: 'tape_pull', at: 4.29, gain: -9 },
+        { name: 'pop', at: S.T.launched, gain: -14, vary: 0.4 },
+        ...S.drops.map((d, i) => ({ name: 'sausage_drop', at: d + 0.26, gain: -7, vary: 0.8, pan: (S.pile[i].x - 1080 - 540) / 600 })),
+        { name: 'paper_slide', at: 6.88, gain: -10, pan: 0.6, pitch: 3 },
+        { name: 'pen_arrow', at: S.T.up, gain: -5, pan: 0.5 },
       ].forEach(K.cue);
     },
     state(t) {
-      const z = lerp(1.0, 1.04, ease.smoothInOut(clamp((t - 4.05) / 4)));
-      return { cam: { zoom: z }, bg: { night: K.nightAmt(t), rays: 0.6 * K.win(t, S.T.launched, 5.95, 0.15, 0.4) * Math.exp(-Math.max(0, t - S.T.launched) / 1.4), raysAt: [540, 950] } };
-    },
-    draw(t, ft) {
-      const T = S.T;
-      const r = K.maskR(t);
-      S.clipC.setAttribute('r', r.toFixed(1)); S.maskC.setAttribute('r', r.toFixed(1)); S.clipF.setAttribute('r', r.toFixed(1));
-      K.show(S.g, r > 0.5);
-      // ring edge of the mask (cyan, glowing) while it opens
-      const rp = clamp((t - K.T2[0]) / (K.T2[1] - K.T2[0] + 0.15));
-      if (rp > 0 && rp < 1) {
-        const c = S.ring.rings[0];
-        K.attr(c, { cx: K.TAP1[0], cy: K.TAP1[1], r: Math.max(1, r), 'stroke-width': 18 * (1 - rp) + 4 });
-        c.style.opacity = (1 - rp).toFixed(3);
-        K.show(S.ring.g);
-      }
-      // T3 exits
-      const exDown = K.EASE_IN(clamp((t - 7.95) / 0.4));
-      const night = K.nightAmt(t);
-      drawSnow(S.snowBack, t, night);
-      drawSnow(S.snowFront, t, night);
-      K.show(S.snowFrontG, r > 0.5 && night > 0.01);
-      S.ground.setAttribute('transform', `translate(0 ${(900 * exDown).toFixed(1)})`);
-      // launch phone: rises, lights on "launched", sinks as the pile starts
-      // big object: no overshoot; sinks back into the snow as the pile starts
-      const rise = K.EASE_OUT(clamp((t - 3.95) / 0.6)) * (1 - K.EASE_IN(clamp((t - 5.93) / 0.4)));
-      const live = wiggle(t, { freq: 0.4, amp: 4, seed: 3 });
-      if (rise > 0.001) {
-        K.drawPhone(S.P, { x: 540, y: lerp(1720, 900, rise) + live, s: 0.74 * (1 + 0.035 * bump(t - T.launched, { stiffness: 260, damping: 18 })) });
-        const L = (0.14 + 0.22 * Math.exp(-Math.max(0, t - T.launched - 0.1) / 0.25)) * K.EASE_OUT(clamp((t - T.launched) / 0.12)) * (1 + 0.08 * Math.sin(t * 5));   // lights up over 4 frames
-        S.P.lit.style.opacity = L.toFixed(3);
-      } else K.show(S.P.g, false);
-      // pile: each sausage falls (gravity) and lands with a small spring; lifts on "went up"
-      const lift = -46 * K.EASE_OUT(clamp((t - T.up) / 0.4));
-      S.pile.forEach((p, i) => {
-        const d = S.drops[i];
-        if (t < d) { K.show(p.sa.g, false); return; }
-        if (p === S.top && t > 7.95) return;                       // becomes the typing sausage (S4)
-        const fall = clamp((t - d) / 0.2);
-        const land = t - d - 0.2;
-        let y = p.y - 520 * (1 - ease.accel(fall));
-        const sq = land > 0 ? bump(land, { stiffness: 520, damping: 18 }) : 0;
-        const rot = land > 0 ? 9 * (hash(i, 3) - 0.5) * (1 - K.spring(land)) : 12 * (hash(i, 3) - 0.5);
-        y += lift + 1100 * exDown + 6 * sq;
-        K.tf(p.sa.g, { x: p.x, y, s: 0.42, sx: 1 + 0.06 * sq, sy: 1 - 0.08 * sq, r: -90 + rot, o: clamp((t - d) / 0.06) });
-      });
-      // arrow up on "went up": shaft grows from the pile top, head springs
-      const ga = K.EASE_OUT(clamp((t - T.up) / 0.32));
-      if (ga > 0.001) {
-        const off = -1300 * K.EASE_IN(clamp((t - 7.9) / 0.38));          // T3: the whole arrow leaves upward
-        const ax = 540, yb = 1000 + lift + off, yt = lerp(1000 + lift, 560, ga) + off;
-        K.attr(S.shaft, { x: ax - 34, y: yt, width: 68, height: Math.max(10, yb - yt) });
-        const hq = K.spring(t - T.up - 0.12);
-        S.head.setAttribute('transform', `translate(${ax} ${(yt + 10).toFixed(1)}) scale(${lerp(0.2, 1, hq).toFixed(3)})`);
-        K.show(S.arrowG);
-      } else K.show(S.arrowG, false);
-    },
-  });
-
-  // ------------------------------------------------------------------ S4 typing close-up
-  const S4 = {};
-  const KB = { x: 540, y: 655, s: 1.5 };                 // close-up phone pose
-  K.scene({
-    id: 'S4',
-    pre: 0.15, post: 0.9,                                // phone stays through the S5 snap zoom
-    setup() {
-      // "so cold": s o _ c o l d -> key indices, tap times on VO syllables
-      S4.keys = [11, 8, 26, 21, 8, 18, 12];
-      S4.taps = [8.64, 8.89, 9.12, 9.31, 9.51, 9.74, 10.03];
-      S4.text = 'so cold';
-      S4.TP = (i) => K.phoneToWorld(KB, K.P.keys[S4.keys[i]].x, K.P.keys[S4.keys[i]].y);
-      S4.taps.forEach((tt, i) => K.cue({ name: 'tick', at: tt, gain: -6, vary: 0.7, pitch: [0, 2, -3, 1, 2, -1, 4][i] }));
-      K.cue({ name: 'whoosh_in', end: 8.42, gain: -12, pitch: -4 });
-      K.cue({ name: 'whoosh_out', at: 10.38, gain: -14, pan: 0.5 });
-    },
-    state(t) {
-      return { cam: { zoom: lerp(1.0, 1.04, ease.smoothInOut(clamp((t - 8.06) / 2.5))) }, bg: { night: K.nightAmt(t) } };
+      const p = K.BIG(clamp((t - 3.92) / 0.62));
+      return { cam: K.lerpCam(K.CAM_PHONE(1.045), K.CAM_POLA, p), dof: 2 };
     },
     draw(t) {
-      // phone close-up rises in (big object: slower, no overshoot)
-      const rise = K.BIG(clamp((t - 7.92) / 0.56));
-      let dip = 1;
-      S4.taps.forEach((tt) => { dip *= K.dip(t, tt); });   // full 0.98 dip per key tap
-      const lit = K.P.keys.map((_, k) => S4.keys.reduce((a, key, i) => (key === k && t >= S4.taps[i] ? Math.max(a, Math.exp(-(t - S4.taps[i]) / 0.22)) : a), 0));
-      const n = S4.taps.filter((tt) => t >= tt).length;
-      const P = { x: KB.x, y: KB.y + 1500 * (1 - rise), s: KB.s * dip };
-      K.P.g.setAttribute('mask', '');
-      K.P.g.setAttribute('clip-path', '');
-      K.drawPhone(K.P, { ...P, kb: 1, lit, typed: S4.text.slice(0, n), caret: Math.sin(t * 9) > 0 ? 1 : 0.15 });
-      // sausage: flies from the pile top (T3), then taps keys; lifts slightly between keys
-      const base = 1.2;
-      let pose;
-      const top = S.top, pileLift = -46;
-      const fromPile = { x: top.x, y: top.y + pileLift, s: 0.42, r: -90 };
-      const k0 = S4.TP(0);
-      const hover0 = { x: k0[0] + 40, y: k0[1] + 70, s: base * 1.08, r: 0 };
-      if (t < 8.48) {
-        const p = K.EASE_OUT(clamp((t - 7.95) / 0.53));
-        const arc = -160 * Math.sin(Math.PI * p);
-        pose = { x: lerp(fromPile.x, hover0.x, p), y: lerp(fromPile.y, hover0.y, p) + arc, s: lerp(fromPile.s, hover0.s, p), r: lerp(fromPile.r, 0, p) };
-      } else {
-        let i = S4.taps.findIndex((tt) => t < tt);
-        if (i === -1) i = S4.taps.length;
-        const cur = i < S4.taps.length ? S4.TP(i) : S4.TP(S4.taps.length - 1);
-        const prev = i > 0 ? S4.TP(i - 1) : [hover0.x, hover0.y];
-        const t0 = i > 0 ? S4.taps[i - 1] + 0.035 : 8.48, t1 = i < S4.taps.length ? S4.taps[i] : t0 + 0.01;   // arrive ON the tap: no dead hold
-        const u = ease.smoothInOut(clamp((t - t0) / Math.max(0.01, t1 - t0)));
-        const away = i < S4.taps.length ? Math.sin(Math.PI * u) : 0;
-        pose = { x: lerp(prev[0], cur[0], u) + wiggle(t, { freq: 1.1, amp: 3, seed: 21 }), y: lerp(prev[1], cur[1], u) + wiggle(t, { freq: 0.9, amp: 3, seed: 22 }), s: base * (1 + 0.07 * away + (i === 0 ? 0.08 * (1 - u) : 0)), r: 0 };
-        // after the last tap: lift, then leave down-right (before the snap zoom)
-        const ex = K.EASE_IN(clamp((t - 10.38) / 0.36));
-        pose.x += 620 * ex; pose.y += 900 * ex + -14 * K.EASE_OUT(clamp((t - 10.1) / 0.25));
+      const T = S.T;
+      const sl = K.slide(t, 3.92, 0.62);
+      const out = K.EASE_IN(clamp((t - 7.95) / 0.45));
+      if (t > 3.9) {
+        const x = lerp(2500, PX, sl) - 900 * out, rr = 6 * (1 - K.spring(t - 4.2)) * (t < 4.7 ? 1 : 0);
+        K.place(S.pola, x, PY, { r: rr });
+        S.pola.style.filter = K.shadowCSS(sl < 1 ? 10 : 5, 0.4);
+        S.flakes.forEach((f, i) => {
+          const y = (f.y0 + t * f.sp + wiggle(t, { freq: 0.3, amp: 10, seed: i })) % 470;
+          f.el.setAttribute('cx', (f.x0 + wiggle(t, { freq: 0.25, amp: 14, seed: 50 + i })).toFixed(1));
+          f.el.setAttribute('cy', y.toFixed(1));
+        });
+        const L = K.EASE_OUT(clamp((t - T.launched) / 0.2));
+        S.glow.setAttribute('opacity', (L * (0.85 + 0.15 * Math.sin(t * 4))).toFixed(3));
+        S.shopwin.setAttribute('fill', L > 0.01 ? M.mix('#0d1230', '#FFCF4A', L) : '#0d1230');
       }
-      K.tf(K.SA.g, pose);
+      // sausages drop onto the mat: from above (bigger, longer shadow), soft bounce, pile
+      S.pile.forEach((p, i) => {
+        const d = S.drops[i];
+        if (t < d) return;
+        const fall = clamp((t - d) / 0.26), land = t - d - 0.26;
+        let h = 520 * (1 - ease.accel(fall));
+        if (land > 0) h = 26 * Math.max(0, bump(land, { stiffness: 260, damping: 14 }));
+        const stack = 6 + 4 * Math.floor(i / 3);
+        P.drawSausage(p.el, { x: p.x - 900 * out, y: p.y + 60 * out, r: p.r + (land > 0 ? 0 : 14 * (1 - fall)), s: 1 + h / 900, h: h + stack });
+      });
+      // sticky note slides in, pen arrow drawn on "went up"
+      if (t > 6.85) {
+        const sl2 = K.slide(t, 6.85, 0.5);
+        const nx = lerp(2300, PX + 250, sl2) - 900 * out, ny = 1295;
+        K.place(S.note, nx, ny);
+        S.note.style.filter = K.shadowCSS(4, 0.38);
+        K.drawPen(S.arrow, t, T.up, { x: nx, y: ny + 8, s: 1.15, out: 7.92, dur: 0.14 });
+      }
     },
   });
 
-  // ------------------------------------------------------------------ S5 snap zoom
+  // ------------------------------------------------------------------ S4 typing close-up, snow
+  const S4 = {};
+  K.KEYS = { s: [84, 661], o: [344, 595], ' ': [204, 793], c: [164, 727], l: [364, 661], d: [124, 661] };
+  K.CAM_KB = K.look(1.55, [540, 1268], [540, 1010]);
+  K.scene({
+    id: 'S4',
+    pre: 0.15, post: 0.9,
+    setup() {
+      S4.text = 'so cold';
+      S4.taps = [8.64, 8.89, 9.12, 9.31, 9.51, 9.74, 10.03];
+      S4.keyIdx = (ch) => {
+        const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+        if (ch === ' ') return 26;
+        let base = 0;
+        for (const r of rows) { const k = r.indexOf(ch); if (k >= 0) return base + k; base += r.length; }
+        return -1;
+      };
+      S4.snow = Array.from({ length: 46 }, (_, i) => ({
+        el: K.reg(K.el('circle', { fill: '#F4EFE2' }, K.$('fs'))), x0: rand(i, 81, -60, 1140), y0: rand(i, 82, -200, 1900),
+        sp: rand(i, 83, 40, 95), r: rand(i, 84, 3, 8), a: rand(i, 85, 0.45, 0.9),
+      }));
+      S4.taps.forEach((tt, i) => K.cue({ name: 'key_tap', at: tt, gain: -4, vary: 0.6, pitch: [0, 2, -3, 1, 2, -1, 3][i] }));
+      K.cue({ name: 'paper_slide', at: 7.95, gain: -12, pan: -0.4, pitch: -3 });
+      K.cue({ name: 'wind', at: 8.0, gain: -16, dur: 2.7, fade: 0.6 });
+      K.cue({ name: 'slide_soft', at: 10.36, gain: -14, pan: 0.4 });
+    },
+    state(t) {
+      const p = K.BIG(clamp((t - 7.95) / 0.62));
+      const push = lerp(1, 1.03, ease.smoothInOut(clamp((t - 8.6) / 2)));
+      const cam = K.lerpCam(K.CAM_POLA, K.CAM_KB, p);
+      cam.zoom *= push;
+      return { cam, dof: lerp(2, 4, p) };
+    },
+    draw(t) {
+      const kb = K.EASE_OUT(clamp((t - 8.12) / 0.36)) * (1 - K.EASE_IN(clamp((t - 10.48) / 0.32)));
+      let dip = 1;
+      S4.taps.forEach((tt) => { dip *= K.dip(t, tt); });
+      const lit = {};
+      S4.taps.forEach((tt, i) => {
+        const k = S4.keyIdx(S4.text[i]);
+        if (t >= tt) lit[k] = Math.max(lit[k] || 0, Math.exp(-(t - tt) / 0.24));
+      });
+      const n = S4.taps.filter((tt) => t >= tt).length;
+      P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, s: dip, kb, lit, typed: S4.text.slice(0, n), caret: Math.sin(t * 8) > 0 ? 1 : 0.1, late: 1 });
+      const keyW = (i) => P.scrToWorld(K.HOME, ...K.KEYS[S4.text[Math.min(i, S4.text.length - 1)]]);
+      let i = S4.taps.findIndex((tt) => t < tt);
+      if (i === -1) i = S4.taps.length;
+      let tip, d;
+      if (i === 0) {
+        tip = keyW(0);
+        d = t <= 8.5 ? lerp(700, 40, K.EASE_OUT(clamp((t - 8.15) / 0.35))) : lerp(40, 0, ease.accel(clamp((t - 8.5) / (S4.taps[0] - 8.5))));
+      } else {
+        const prev = keyW(i - 1), cur = i < S4.taps.length ? keyW(i) : prev;
+        const t0 = S4.taps[i - 1] + 0.035, t1 = i < S4.taps.length ? S4.taps[i] : t0 + 1;
+        const u = ease.smoothInOut(clamp((t - t0) / Math.max(0.01, t1 - t0)));
+        tip = [lerp(prev[0], cur[0], u), lerp(prev[1], cur[1], u)];
+        d = i < S4.taps.length ? 34 * Math.sin(Math.PI * u) : 0;
+        d += 18 * K.EASE_OUT(clamp((t - 10.12) / 0.25)) + 900 * K.EASE_IN(clamp((t - 10.36) / 0.38));
+      }
+      const ps = K.sausagePose(tip, d);
+      ps.x += wiggle(t, { freq: 1.1, amp: 2, seed: 21 }); ps.y += wiggle(t, { freq: 0.9, amp: 2, seed: 22 });
+      if (t > 8.12) P.drawSausage(K.SA, { ...ps, s: ps.s * dip });
+      // snow drifting down over the desk (front layer), speed noise-modulated
+      const on = K.EASE_OUT(clamp((t - 7.95) / 0.5)) * (1 - K.EASE_IN(clamp((t - 10.9) / 0.4)));
+      if (on > 0.002) S4.snow.forEach((f, k) => {
+        const y = ((f.y0 + t * f.sp + wiggle(t, { freq: 0.3, amp: 40, seed: k })) % 2100) - 100;
+        K.attr(f.el, { cx: f.x0 + wiggle(t, { freq: 0.22, amp: 50, seed: 300 + k }), cy: y - 600 * (1 - on), r: f.r });
+        f.el.style.opacity = (f.a * on).toFixed(3);
+        K.show(f.el);
+      });
+    },
+  });
+
+  // ------------------------------------------------------------------ S5 snap zoom into the glass
   const S5 = {};
+  K.Q = P.scrToWorld(K.HOME, 204, 735);            // empty glass below the chat
+  K.MACRO_Z = 9;
+  K.CAM_MACRO = (z = K.MACRO_Z) => K.look(z, K.Q, [540, 900]);
   K.scene({
     id: 'S5',
     pre: 0, post: 0,
     setup() {
-      S5.P = K.phoneToWorld(KB, 0, 201);           // input bar
       S5.z0 = 10.92; S5.z1 = 11.4;
       K.blur.push({ from: S5.z0 + 0.1, to: S5.z1 + 0.08, sub: 14, shutter: 0.6 });
-      K.cue({ name: 'whoosh_slam', end: S5.z1 - 0.03, gain: -7, pitch: 2 });
-      K.cue({ name: 'impact_click', at: S5.z1, gain: -9 });
-      K.cue({ name: 'blip', at: S5.z1 + 0.02, gain: -16, pitch: -5 });
+      K.cue({ name: 'whoosh_slam', end: S5.z1 - 0.03, gain: -9, pitch: 2 });
+      K.cue({ name: 'glass_tap', at: S5.z1, gain: -9, pitch: 5 });
     },
     state(t) {
       const p = ease.accel(clamp((t - S5.z0) / (S5.z1 - S5.z0)));
-      const z = lerp(1.04, 9, p);
-      const S0 = [SAFE.cx + 1.04 * (S5.P[0] - SAFE.cx), SAFE.cy + 1.04 * (S5.P[1] - SAFE.cy)];   // = S4's framing at p 0
-      const cam = K.camAt(z, S5.P, [lerp(S0[0], SAFE.cx, p), lerp(S0[1], 900, p)]);
-      return { cam, bg: { night: K.nightAmt(t) } };
+      const a = { ...K.CAM_KB, zoom: K.CAM_KB.zoom * 1.03 };
+      const z = lerp(a.zoom, K.MACRO_Z, p);
+      const s0 = K.toScreen(K.Q[0], K.Q[1], { ...a, focus: [540, 835] });
+      return { cam: K.look(z, K.Q, [lerp(s0[0], 540, p), lerp(s0[1], 900, p)]), dof: 4 };
     },
-    draw() {},
+    draw() {},                                     // S4 keeps drawing the phone + sausage through the zoom
   });
 })();

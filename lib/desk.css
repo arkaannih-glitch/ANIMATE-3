@@ -1,0 +1,20 @@
+/* "Maker desk" brand (video: touch). Fonts are bundled (@fontsource) under unique family names so a
+   system font can never silently stand in: TInter = Inter 500/700/800, TMono = JetBrains Mono 400/500. */
+@font-face { font-family: 'TInter'; font-weight: 500; src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TInter'; font-weight: 700; src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TInter'; font-weight: 800; src: url('../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TMono'; font-weight: 400; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TMono'; font-weight: 500; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+:root {
+  --mat: #2D5A4E; --grid: #4D7B6E; --grid2: #6F9D8F;
+  --cream: #F4EFE2; --yellow: #FFCF4A; --yellow2: #FFD95E;
+  --red: #D9442E; --blue: #2F6FD6; --ink: #2A3F8F; --ito: #E9D7A6; --chat: #1F6F5C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--mat); color: var(--cream);
+  font-family: 'TInter'; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.abs { position: absolute; left: 0; top: 0; }
+.mono { font-family: 'TMono'; }
