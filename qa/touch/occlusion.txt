@@ -1,0 +1,2 @@
+no text overlaps any object
+OCCLUSION: PASS

@@ -28,8 +28,8 @@
   K.TX = 76;                     // text left edge
   K.TY = 242;                    // headline box top (Inter's ascender overflows the 1.02 line box by ~10 px -> ink starts >= 230)
   K.SAFE = { x0: 76, x1: 940, y0: 230, y1: 1450 };
-  K.PHONE = { x: 540, y: 1080, w: 440, h: 880, r: 72 };
-  K.METER = { x: 76, y: 1318 };  // TOUCH SIGNAL meter (same position everywhere)
+  K.PHONE = { x: 540, y: 1080, w: 400, h: 800, r: 66 };   // narrower than the ref so the 2x meter fits at its left
+  K.METER = { x: 76, y: 1296 };  // TOUCH SIGNAL meter (same position everywhere)
 
   // ================================================================== TIMING
   K.load = async () => {
@@ -104,10 +104,18 @@
     return [dx, dy];
   };
   K.T_NOW = 0;
+  // the desk lamp breathes very slightly (+-2 %); shadows follow its intensity
+  K.lamp = (t) => 1 + 0.02 * wiggle(t, { freq: 1.3, octaves: 3, seed: 808 });
   // CSS drop-shadow for an object lifted h px above the mat (h = 0: resting on it)
-  K.shadowCSS = (h, a = 0.42) => {
+  // CSS drop-shadow offsets live in the element's own (rotated / scaled / mirrored) space: convert the world
+  // offset into it, so every shadow falls bottom-right whatever the object's pose (rot deg, scale, mirror)
+  K.shadowCSS = (h, a = 0.42, rot = 0, scale = 1, mirror = false) => {
     const [sx, sy] = K.lightSway(K.T_NOW);
-    const dx = 3 + 0.42 * h + sx, dy = 5 + 0.7 * h + sy, b = 3 + 0.55 * h;
+    a *= K.lamp(K.T_NOW);
+    const wx = 3 + 0.42 * h + sx, wy = 5 + 0.7 * h + sy, b = (3 + 0.55 * h) / scale;
+    const ra = (-rot * Math.PI) / 180;
+    let dx = (wx * Math.cos(ra) - wy * Math.sin(ra)) / scale, dy = (wx * Math.sin(ra) + wy * Math.cos(ra)) / scale;
+    if (mirror) dx = -dx;
     return `drop-shadow(${dx.toFixed(1)}px ${dy.toFixed(1)}px ${b.toFixed(1)}px rgba(12,20,16,${(a * (1 - Math.min(0.45, h / 600))).toFixed(3)}))`;
   };
   K.shadowSoft = (h) => `${K.shadowCSS(h)} drop-shadow(1px 2px 1px rgba(12,20,16,.25))`;
@@ -116,8 +124,8 @@
   // Left aligned at x 76, top y 230; Inter ExtraBold cream, keyword spans yellow.
   // In: y +20 -> 0, scale 0.92 -> 1 (SPRING) on the word onset. Out: opacity -> 0 in 0.2 s (+ tiny scale).
   K.heads = [];
-  K.headline = (html, at, out, { size = 100, y = K.TY, sub = null, subAt = null, ink = false } = {}) => {
-    const el = K.reg(K.html(K.$('txt'), ink ? 'head ink' : 'head', html));
+  K.headline = (html, at, out, { size = 100, y = K.TY, sub = null, subAt = null, ink = false, plate = false } = {}) => {
+    const el = K.reg(K.html(K.$('txt'), `head${ink ? ' ink' : ''}${plate ? ' plate' : ''}`, html));
     el.style.fontSize = `${size}px`;
     let subEl = null;
     if (sub) subEl = K.reg(K.html(K.$('txt'), 'sub mono', sub));
@@ -138,8 +146,8 @@
       for (const sp of h.el.querySelectorAll('[data-at]')) {
         const a = Number(sp.dataset.at);
         const qq = K.spring(ft - a);
-        sp.style.opacity = (ft < a ? 0 : clamp((ft - a) / 0.08)).toFixed(3);
-        sp.style.transform = `translateY(${(14 * (1 - qq)).toFixed(1)}px) scale(${lerp(0.9, 1, qq).toFixed(3)})`;
+        sp.style.opacity = ft < a ? '0' : '1';                 // full #FFCF4A from its first frame (pop = scale only)
+        sp.style.transform = `translateY(${(16 * (1 - qq)).toFixed(1)}px) scale(${lerp(0.55, 1, qq).toFixed(3)})`;
       }
       if (h.subEl) {
         const p = K.EASE_OUT(clamp((ft - h.subAt) / K.DUR.standard));
@@ -163,13 +171,13 @@
   K.drawTapes = (ft) => {
     for (const t of K.tapes) {
       if (ft < t.at - 1e-6 || ft > t.out + K.DUR.micro) { K.show(t.el, false); continue; }
-      // tape is pulled on: a left-to-right wipe while it settles 10 px down (one block)
-      const p = K.EASE_OUT(clamp((ft - t.at) / K.DUR.standard));
-      const o = 1 - K.outP(ft, t.out, K.DUR.micro);
+      // tape pressed on as ONE piece: drops 14 px from slightly above, a little curled (skew + scaleY), settles flat
+      const q = K.spring(ft - t.at);
+      const o = clamp((ft - t.at) / 0.08) * (1 - K.outP(ft, t.out, K.DUR.micro));
       const [x, y] = t.follow ? t.follow(ft) : [t.x, t.y];
       const ax = t.anchor === 'left' ? 0 : t.anchor === 'right' ? 1 : 0.5;
-      K.place(t.el, x, y - 10 * (1 - p), { o: o * clamp(p * 4), ax, ay: 0.5 });
-      t.el.style.clipPath = `inset(-6px ${(100 * (1 - p)).toFixed(1)}% -6px 0)`;
+      K.place(t.el, x, y - 14 * (1 - q) + 6 * K.outP(ft, t.out, K.DUR.micro), { s: lerp(1.06, 1, q), sy: lerp(0.86, 1, q), o, ax, ay: 0.5 });
+      t.el.style.transform += ` skewX(${(-5 * (1 - q)).toFixed(2)}deg)`;
     }
   };
 
@@ -233,9 +241,8 @@
   K.drawMeter = (ft, { on, v = 0, v2 = null }) => {
     const M_ = K.meter;
     if (on <= 0.001) { K.show(M_.el, false); return; }
-    const p = K.EASE_OUT(clamp(on));
-    K.place(M_.el, K.METER.x, K.METER.y + 12 * (1 - p), { o: clamp(on * 3), ax: 0, ay: 0 });
-    M_.el.style.clipPath = `inset(-8px ${(100 * (1 - p)).toFixed(1)}% -8px 0)`;
+    const p = clamp(on);
+    K.place(M_.el, K.METER.x - 70 * (1 - p), K.METER.y, { o: p, ax: 0, ay: 0 });
     [v, v2].forEach((val, i) => {
       const bar = M_.bars[i], fill = M_.fills[i];
       if (val == null) { bar.style.display = 'none'; return; }

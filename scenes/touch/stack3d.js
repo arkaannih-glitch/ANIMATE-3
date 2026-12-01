@@ -7,10 +7,10 @@
 (function () {
   const { clamp, lerp, ease, wiggle, hash, mix } = M;
   const ST = (K.STACK = {});
-  const PW = 440, PH = 880, CX = 540, CY = 1080;            // phone footprint (= K.PHONE)
-  const U = 204, V = 424;                                    // screen half size (408 x 848)
-  ST.COLS = [-150, -75, 0, 75, 150];
-  ST.ROWS = Array.from({ length: 10 }, (_, j) => -382 + j * 85);
+  const PW = 400, PH = 800, CX = 540, CY = 1080;            // phone footprint (= K.PHONE)
+  const U = 186, V = 386;                                    // screen half size (372 x 772)
+  ST.COLS = [-136, -68, 0, 68, 136];
+  ST.ROWS = Array.from({ length: 10 }, (_, j) => -346 + j * 76.9);
   ST.U = U; ST.V = V;
   const BODY_T = 34;
 

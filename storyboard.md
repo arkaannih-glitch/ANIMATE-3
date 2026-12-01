@@ -6,6 +6,12 @@ Code: `scenes/touch.html` + `scenes/touch/` — `core.js` (motion system, headli
 `desk.js` (mat, props, lamp), `props.js` (phone, sausage, hands, glove, pen, salt, drops, weight), `stack3d.js`
 (CSS-3D stack + desk tilt), `s01…s11*.js` (scenes), `main.js` (driver).
 
+## Revision notes (P0–P7)
+One pointing-hand component (index at the thumb-side edge, thumb beside it, three curled knuckles; bare + knit glove),
+all arms from below / bottom-right, title complete at frame 0, one big desk (camera pans, nothing slides over the phone),
+S6 on the desk with a 5 KG weight, plates behind 3D-shot headlines, 2× meter with slide in/out, idle hands, lamp ±2 %.
+See `qa.md`.
+
 ## World
 One continuous desk (cutting mat `#2D5A4E`, 20 px grid `#4D7B6E`, 100 px grid `#6F9D8F`, 45° guides, arcs, ruler ticks +
 numbers on the top edge). The phone lives at x 0–1080; a polaroid corner to the right (x ≈ 1620); a vintage CRT to the
@@ -34,11 +40,11 @@ impacts (F46, F99, F1078, F1216) = camera bump ≤ 5 px / 4 frames + lamp sway +
 |---|---|---|---|---|
 | S1 | 0.00–2.35 | Your phone screen works with a sausage. | Reference layout. Frame 0: sausage already moving toward the glass; props blurred (focus = phone + sausage). Contact F46: cream ripple, blue pen ✓ drawn beside the phone, meter passes (yellow). Mom types → "why are you texting with a sausage". | "Your phone works with a **sausage.**" + `// test 01 · capacitive touch` |
 | S2 | 2.35–3.92 | But not with gloves. | Sausage slides out along its axis; grey knit glove (jacket sleeve) taps F99: nothing, red pen ✗, meter barely moves. | "But not with **gloves.**" |
-| S3 | 3.92–7.95 | When the iPhone launched in Korea, sausage sales actually went up. | Camera pans right along the desk while a polaroid slides in (night city, snow, a shop window lights on "launched"); tape label. Sausages drop onto the mat (fall + soft bounce) and pile up; sticky note slides in, blue pen arrow ↑ on "went up". | tape `SOUTH KOREA · WINTER 2009–10`; "Sausage sales **went up.**" |
+| S3 | 3.92–7.95 | When the iPhone launched in Korea, sausage sales actually went up. | Camera pans right along the desk while a polaroid slides in (night city, snow, a shop window lights on "launched"); tape label. Polaroid + sticky note already lie in the top-right corner of the desk (the camera pans there); sausages drop onto the mat when it arrives and pile up; blue pen arrow ↑ on "went up". Nothing slides over the phone. | tape `SOUTH KOREA · WINTER 2009–10`; "Sausage sales **went up.**" |
 | S4 | 7.95–10.58 | People were using them to text in the cold. | Pan back + push-in on the keyboard; snow drifts over the desk; the sausage types "so cold", each key lights. | — |
-| S5 | 10.58–11.40 | Here's why. | Snap zoom (×9) into the glass. | — |
-| S6 | 11.40–15.53 | Your screen doesn't feel pressure. It feels electricity. | Macro on the glass (reflections, dust). Iron "KG" weight sinks, anticipates, presses on "pressure": nothing; red pen strike. Yellow bolt drawn with a thick pen stroke. | ink variant (reference `#n`): "Not **pressure.**" / "It feels **electricity.**" |
-| S7 | 15.53–18.85 | Under the glass is a grid of tiny electric fields. | Zoom out; the camera tilts to 3/4 (whole desk on CSS 3D planes); glass + ITO sheet lift off the phone, display switches off; ITO lines draw on; thin cream field lines. | tapes `GLASS`, `ELECTRODES · ITO (transparent)`, `DISPLAY`; "A grid of tiny **electric fields.**" |
+| S5 | 10.58–11.60 | Here's why. | Camera pulls back from the keyboard to the whole phone. | "Here's **why.**" |
+| S6 | 11.60–15.30 | Your screen doesn't feel pressure. It feels electricity. | On the desk, phone from above: a big iron "5 KG" swings in, sinks (shadow shrinks), lands on "pressure", phone sinks 2 px, screen does nothing, meter 0; red pen cross on a sticky note. Weight lifted out; second sticky note gets a yellow pen bolt. 15.3: snap-zoom into the glass (3.2×, no bezel bars). | "Not **pressure.**" / "It feels **electricity.**" |
+| S7 | 15.30–18.85 | Under the glass is a grid of tiny electric fields. | Zoom out; the camera tilts to 3/4 (whole desk on CSS 3D planes); glass + ITO sheet lift off the phone, display switches off; ITO lines draw on; thin cream field lines. | tapes `GLASS`, `ELECTRODES · ITO (transparent)`, `DISPLAY`; "A grid of tiny **electric fields.**" |
 | S8 | 18.85–24.86 | Your finger is salty and full of water, so it conducts, and pulls a little charge right where you tap. | Salt shaker + water drop slide onto the desk (tape labels). Finger from above, touches on "conducts": nearest field lines bend into it, yellow charge flows grid → finger, that crossing dims, crosshair locks, meter passes. | "Your finger **conducts.**"; tape `X 312 · Y 845` |
 | S9 | 24.86–29.96 | That's also why rain makes your phone go crazy. Every drop looks like a finger. | Back to the top view. Drops fall onto the glass (refraction), each fires a red fake crosshair; chat glitches; meter jumps. | "That's why **rain** goes crazy." / "Every drop looks like **a finger.**" |
 | S10 | 29.96–33.46 | Gloves block it. A plastic pen does nothing. | 3D side view. Knit glove stays a fabric-thickness away: field lines bend only slightly, meter ≤ 20 %. Clear pen touches: lines pass through unchanged, meter flat. Red pen ✗ for both. | "Gloves **block it.**" / "A plastic pen does **nothing.**" |

@@ -24,7 +24,7 @@
           <div class="row"><div class="k space"></div></div>
         </div>
         <div class="off"></div>
-        <svg class="scrfx" viewBox="0 0 408 848" width="408" height="848"></svg>
+        <svg class="scrfx" viewBox="0 0 372 772" width="372" height="772"></svg>
         <div class="glare"></div>
       </div>`));
     el.id = id;
@@ -33,12 +33,19 @@
       dots: [...el.querySelectorAll('.typing i')], kb: q('.kb'), typed: q('.typed'), caret: q('.caret'), keys: [...el.querySelectorAll('.k')], fx: q('.scrfx'), chat: q('.chat'), off: q('.off') };
     return ph;
   };
-  // screen-local (0..408 x 0..848) -> world, for a phone drawn at (x, y) with scale s
-  P.SCR = { w: 408, h: 848, ox: 16, oy: 16 };
+  // centres of bubbles / keys in screen-local px, measured from the real layout (fonts loaded, no transforms)
+  P.measurePhone = (ph) => {
+    const scr = ph.el.querySelector('.scr').getBoundingClientRect();
+    const c = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2 - scr.left, r.top + r.height / 2 - scr.top]; };
+    ph.bubbleC = ph.bubbles.map(c);
+    ph.keyC = ph.keys.map(c);
+  };
+  // screen-local (0..372 x 0..772) -> world, for a phone drawn at (x, y) with scale s
+  P.SCR = { w: 372, h: 772, ox: 14, oy: 14 };
   P.scrToWorld = (st, lx, ly) => [st.x + (lx + P.SCR.ox - K.PHONE.w / 2) * st.s, st.y + (ly + P.SCR.oy - K.PHONE.h / 2) * st.s];
   // st: { x, y, s, o, h (lift), typing 0..1, late 0..1, kb 0..1, typed, caret, lit: {keyIdx: a}, scroll, jitter }
   P.drawPhone = (ph, t, st) => {
-    K.place(ph.el, st.x, st.y, { s: st.s ?? 1, o: st.o ?? 1 });
+    K.place(ph.el, st.x, st.y + (st.dy || 0), { s: st.s ?? 1, o: st.o ?? 1 });
     ph.off.style.opacity = '0';
     ph.el.style.filter = K.shadowCSS(st.h ?? 14, 0.5);
     P.phoneInner(ph, t, st);
@@ -75,63 +82,85 @@
     el.id = id;
     return el;
   };
-  P.drawSausage = (el, { x, y, r = -16, s = 1, h = 40, o = 1 }) => {
-    K.place(el, x, y, { r, s, o, ax: 0.5, ay: 0.02 });
-    el.style.filter = K.shadowCSS(h + 10, 0.42);
+  // squash: soft body pressed along its axis (0..1 -> up to 4 % shorter, 2 % wider)
+  P.drawSausage = (el, { x, y, r = -16, s = 1, h = 40, o = 1, squash = 0 }) => {
+    K.place(el, x, y, { r, s, sx: 1 + 0.02 * squash, sy: 1 - 0.04 * squash, o, ax: 0.5, ay: 0.02 });
+    el.style.filter = K.shadowCSS(h + 10, 0.42, r, s);
   };
 
-  // ---------------------------------------------------------------- hand (pointing; tip at 0,0, arm goes +y)
+  // ---------------------------------------------------------------- hand (ONE component, bare or knit glove)
+  // A clear "pointing" pose (☝ seen from the back of a right hand): the index finger rises from the THUMB-SIDE
+  // EDGE of the fist (left), the thumb lies along that same side below it, and middle / ring / little fingers are
+  // curled on the opposite side as three knuckle segments side by side. Fingertip = local (0,0), arm runs +y.
+  // mirror: true = left hand (thumb on the right). Never a centred finger with knuckles on both sides.
+  const HAND_VB = [-210, -30, 540, 1320];
   const skinDefs = (id, glove) => glove ? `
-    <pattern id="${id}knit" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 2 L5.5 14 L11 2 M11 2 L16.5 14 L22 2" fill="none" stroke="#6f7273" stroke-width="3" stroke-linejoin="round" opacity=".7"/><path d="M0 2 L5.5 14 L11 2" fill="none" stroke="#c2c5c5" stroke-width="1.4" opacity=".55" transform="translate(-1 -2)"/></pattern>
-    <linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#6c6f70"/><stop offset=".32" stop-color="#9da0a1"/><stop offset=".55" stop-color="#b3b6b6"/><stop offset="1" stop-color="#6a6d6e"/></linearGradient>
-    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#555859"/><stop offset=".45" stop-color="#7d8081"/><stop offset="1" stop-color="#505354"/></linearGradient>` : `
-    <linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#a9694f"/><stop offset=".25" stop-color="#d99b7b"/><stop offset=".48" stop-color="#f2c2a2"/><stop offset=".72" stop-color="#d9997a"/><stop offset="1" stop-color="#a5654b"/></linearGradient>
-    <linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e3d8"/><stop offset="1" stop-color="#e6b5a1"/></linearGradient>
+    <pattern id="${id}knit" width="20" height="16" patternUnits="userSpaceOnUse"><path d="M0 2 L5 13 L10 2 M10 2 L15 13 L20 2" fill="none" stroke="#5f6263" stroke-width="2.6" stroke-linejoin="round" opacity=".75"/><path d="M0 2 L5 13 L10 2" fill="none" stroke="#cfd2d2" stroke-width="1.2" opacity=".5" transform="translate(-1 -2)"/></pattern>
+    <linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#6d7071"/><stop offset=".3" stop-color="#9fa2a3"/><stop offset=".55" stop-color="#b6b9b9"/><stop offset="1" stop-color="#6b6e6f"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#7a7d7e"/><stop offset=".5" stop-color="#a5a8a9"/><stop offset="1" stop-color="#727576"/></linearGradient>
+    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#55585a"/><stop offset=".45" stop-color="#7e8182"/><stop offset="1" stop-color="#505355"/></linearGradient>` : `
+    <linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#ad6d52"/><stop offset=".25" stop-color="#da9c7c"/><stop offset=".5" stop-color="#f1c1a1"/><stop offset=".75" stop-color="#d8987a"/><stop offset="1" stop-color="#a7674d"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#c4846a"/><stop offset=".45" stop-color="#ecb898"/><stop offset="1" stop-color="#bd7c62"/></linearGradient>
+    <linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e5da"/><stop offset="1" stop-color="#e8b8a4"/></linearGradient>
     <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#1e2c66"/><stop offset=".5" stop-color="#2f4596"/><stop offset="1" stop-color="#1c285c"/></linearGradient>`;
   P.makeHand = (parent, id, { glove = false } = {}) => {
-    const W = glove ? 128 : 100;
-    const svg = svgObj(parent, id, '-260 -30 520 1300', 520, 1300);
+    const svg = svgObj(parent, id, HAND_VB.join(' '), HAND_VB[2], HAND_VB[3]);
     const defs = K.el('defs', {}, svg); defs.innerHTML = skinDefs(id, glove);
-    const fill = `url(#${id}f)`, edge = glove ? '#5b5e5f' : '#9a5e45';
+    const fill = `url(#${id}f)`, fill2 = `url(#${id}g)`, edge = glove ? '#55585a' : '#9a5e45', crease = glove ? '#55585a' : '#b47a5e';
     const sw = { stroke: edge, 'stroke-width': 3, 'stroke-linejoin': 'round' };
-    // arm / sleeve (runs off frame)
-    if (!glove) {
-      K.el('path', { d: 'M-120 520 C -126 700 -132 900 -140 1270 L 150 1270 C 140 900 132 700 126 520 Z', fill: `url(#${id}c)` }, svg);
-      for (let i = 0; i < 9; i++) K.el('path', { d: `M${-110 + i * 28} 560 V 720`, stroke: 'rgba(255,255,255,.12)', 'stroke-width': 6 }, svg);
-      K.el('path', { d: 'M-122 548 Q 2 576 126 548', fill: 'none', stroke: 'rgba(0,0,0,.25)', 'stroke-width': 8 }, svg);
-    } else {
-      K.el('path', { d: 'M-170 600 C -176 800 -180 1000 -184 1270 L 190 1270 C 186 1000 180 800 174 600 Z', fill: '#22305f' }, svg);   // jacket sleeve
-      K.el('path', { d: 'M-172 610 Q 0 650 176 610', fill: 'none', stroke: 'rgba(0,0,0,.3)', 'stroke-width': 10 }, svg);
-      K.el('path', { d: 'M-150 470 L -156 640 Q 0 668 160 640 L 154 470 Z', fill: `url(#${id}c)` }, svg);                                // knit cuff
-      for (let i = 0; i < 12; i++) K.el('path', { d: `M${-140 + i * 26} 486 V 640`, stroke: 'rgba(255,255,255,.16)', 'stroke-width': 7 }, svg);
-    }
-    // fist (palm + three curled fingers) and thumb
-    K.el('path', { d: 'M-150 300 Q -160 230 -96 214 L 70 214 Q 140 222 140 300 L 136 470 Q 120 560 0 566 Q -130 562 -146 470 Z', fill, ...sw }, svg);
-    if (glove) K.el('path', { d: 'M-150 300 Q -160 230 -96 214 L 70 214 Q 140 222 140 300 L 136 470 Q 120 560 0 566 Q -130 562 -146 470 Z', fill: `url(#${id}knit)` }, svg);
-    for (let i = 0; i < 3; i++) {
-      const y = 262 + i * 76;
-      K.el('path', { d: `M-150 ${y} Q -100 ${y - 18} -52 ${y + 2}`, fill: 'none', stroke: glove ? '#5b5e5f' : '#b97c60', 'stroke-width': glove ? 6 : 5, 'stroke-linecap': 'round', opacity: 0.8 }, svg);
-      if (!glove) K.el('path', { d: `M-140 ${y + 14} Q -100 ${y + 2} -60 ${y + 16}`, fill: 'none', stroke: 'rgba(255,230,210,.45)', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
-    }
-    K.el('path', { d: 'M96 286 Q 178 290 166 384 Q 152 452 70 440 Q 52 400 72 330 Z', fill, ...sw }, svg);
-    if (glove) K.el('path', { d: 'M96 286 Q 178 290 166 384 Q 152 452 70 440 Q 52 400 72 330 Z', fill: `url(#${id}knit)` }, svg);
-    // index finger
-    K.el('rect', { x: -W / 2, y: 0, width: W, height: 330, rx: W / 2, fill, ...sw }, svg);
+    const knit = (d) => { if (glove) K.el('path', { d, fill: `url(#${id}knit)` }, svg); };
+    // sleeve (runs off frame): knit cuff for the glove, sweater for the bare hand
     if (glove) {
-      K.el('rect', { x: -W / 2, y: 0, width: W, height: 330, rx: W / 2, fill: `url(#${id}knit)` }, svg);
-      K.el('path', { d: `M${-W / 2 + 10} 120 Q 0 108 ${W / 2 - 10} 120`, fill: 'none', stroke: 'rgba(60,62,63,.4)', 'stroke-width': 5 }, svg);
+      K.el('path', { d: 'M-80 640 C -86 860 -92 1060 -96 1290 L 270 1290 C 266 1060 262 860 258 640 Z', fill: '#22305f' }, svg);
+      K.el('path', { d: 'M-70 530 L -78 660 Q 90 690 262 660 L 254 530 Z', fill: `url(#${id}c)` }, svg);
+      for (let i = 0; i < 12; i++) K.el('path', { d: `M${-58 + i * 27} 544 V 660`, stroke: 'rgba(255,255,255,.17)', 'stroke-width': 7 }, svg);
     } else {
-      K.el('rect', { x: -27, y: 16, width: 54, height: 66, rx: 24, fill: `url(#${id}n)`, stroke: '#c98f78', 'stroke-width': 2.5 }, svg);
-      K.el('path', { d: 'M-15 30 Q -12 22 -2 22', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.85 }, svg);
-      K.el('path', { d: 'M-24 168 Q 0 158 24 168 M-22 196 Q 0 188 22 196', fill: 'none', stroke: '#b97c60', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.7 }, svg);
+      K.el('path', { d: 'M-66 560 C -72 800 -78 1040 -82 1290 L 262 1290 C 258 1040 252 800 246 560 Z', fill: `url(#${id}c)` }, svg);
+      for (let i = 0; i < 11; i++) K.el('path', { d: `M${-50 + i * 28} 600 V 760`, stroke: 'rgba(255,255,255,.12)', 'stroke-width': 6 }, svg);
+      K.el('path', { d: 'M-68 588 Q 90 616 248 588', fill: 'none', stroke: 'rgba(0,0,0,.25)', 'stroke-width': 8 }, svg);
     }
-    K.el('path', { d: `M${-W / 2 + 14} 50 Q ${-W / 2 + 8} 160 ${-W / 2 + 16} 260`, fill: 'none', stroke: 'rgba(255,240,228,.35)', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+    // back of the hand
+    const palm = 'M-58 292 Q -64 244 -18 240 L 222 232 Q 258 236 258 290 L 250 470 Q 240 566 150 592 L 36 596 Q -44 584 -58 500 Z';
+    K.el('path', { d: palm, fill, ...sw }, svg); knit(palm);
+    // middle / ring / little fingers curled on the far side: three knuckle segments side by side
+    [[64, 212], [130, 206], [194, 218]].forEach(([cx, top], k) => {
+      const w = k === 2 ? 52 : 60;
+      const d = `M${cx - w / 2} ${top + 30} Q ${cx - w / 2} ${top} ${cx} ${top} Q ${cx + w / 2} ${top} ${cx + w / 2} ${top + 30} L ${cx + w / 2 - 2} ${top + 112} Q ${cx} ${top + 126} ${cx - w / 2 + 2} ${top + 112} Z`;
+      K.el('path', { d, fill: fill2, ...sw }, svg); knit(d);
+      K.el('path', { d: `M${cx - w / 2 + 8} ${top + 64} Q ${cx} ${top + 56} ${cx + w / 2 - 8} ${top + 64}`, fill: 'none', stroke: crease, 'stroke-width': glove ? 5 : 4, 'stroke-linecap': 'round', opacity: 0.75 }, svg);
+      if (!glove) K.el('path', { d: `M${cx - w / 2 + 10} ${top + 16} Q ${cx} ${top + 6} ${cx + 6} ${top + 10}`, fill: 'none', stroke: 'rgba(255,236,220,.55)', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    });
+    // thumb along the near (left) side, tip pointing up-left beside the index base
+    const thumb = 'M-36 488 Q -118 470 -124 380 Q -126 316 -82 300 Q -40 296 -34 352 L -28 430 Z';
+    K.el('path', { d: thumb, fill: fill2, ...sw }, svg); knit(thumb);
+    if (!glove) {
+      K.el('path', { d: 'M-118 352 Q -118 318 -96 312 Q -78 312 -80 340 Q -94 352 -118 352 Z', fill: `url(#${id}n)`, stroke: '#c98f78', 'stroke-width': 2 }, svg);
+      K.el('path', { d: 'M-70 448 Q -50 440 -38 446', fill: 'none', stroke: crease, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.7 }, svg);
+    }
+    // index finger: straight, at the thumb-side edge
+    const W = glove ? 108 : 96;
+    const idx = `M${-W / 2} 300 L ${-W / 2} ${W / 2} A ${W / 2} ${W / 2} 0 0 1 ${W / 2} ${W / 2} L ${W / 2} 300 Z`;
+    K.el('path', { d: idx, fill, ...sw }, svg); knit(idx);
+    if (glove) {
+      K.el('path', { d: `M${-W / 2 + 10} 150 Q 0 140 ${W / 2 - 10} 150`, fill: 'none', stroke: 'rgba(60,62,63,.45)', 'stroke-width': 5 }, svg);
+    } else {
+      K.el('rect', { x: -26, y: 14, width: 52, height: 64, rx: 23, fill: `url(#${id}n)`, stroke: '#c98f78', 'stroke-width': 2.5 }, svg);
+      K.el('path', { d: 'M-14 28 Q -11 20 -1 20', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.85 }, svg);
+      K.el('path', { d: 'M-22 160 Q 0 151 22 160 M-20 186 Q 0 178 20 186', fill: 'none', stroke: crease, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.7 }, svg);
+    }
+    K.el('path', { d: `M${-W / 2 + 14} 56 Q ${-W / 2 + 8} 160 ${-W / 2 + 16} 268`, fill: 'none', stroke: 'rgba(255,240,228,.35)', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
     return svg;
   };
-  // flip: pointing down (comes from above). h = height of the fingertip above the surface
-  P.drawHand = (el, { x, y, r = 0, s = 1, h = 40, flip = false, o = 1 }) => {
-    K.place(el, x, y, { r, s, sy: flip ? -1 : 1, o, ax: 260 / 520, ay: 30 / 1300 });
-    el.style.filter = K.shadowCSS(h + 16, 0.4);
+  // h = height of the fingertip above the surface; mirror = left hand; idle = small living motion (px / deg)
+  P.drawHand = (el, { x, y, r = 0, s = 1, h = 40, mirror = false, o = 1, t = null, idle = 0 }) => {
+    let dx = 0, dy = 0, dr = 0;
+    if (t != null && idle > 0) {
+      dx = idle * 0.8 * wiggle(t, { freq: 0.6, seed: el.id.length * 7 });
+      dy = idle * wiggle(t, { freq: 0.5, seed: el.id.length * 7 + 1 });
+      dr = Math.min(1, idle * 0.35) * wiggle(t, { freq: 0.4, seed: el.id.length * 7 + 2 });
+    }
+    K.place(el, x + dx, y + dy, { r: r + dr, s, sx: mirror ? -1 : 1, o, ax: -HAND_VB[0] / HAND_VB[2], ay: -HAND_VB[1] / HAND_VB[3] });
+    el.style.filter = K.shadowCSS(h + 16, 0.4, r + dr, s, mirror);
   };
 
   // ---------------------------------------------------------------- clear plastic pen (tip at 0,0 pointing down in local -y? no: tip at bottom)
@@ -150,7 +179,7 @@
   };
   P.drawPen = (el, { x, y, r = 0, s = 1, h = 40, o = 1 }) => {
     K.place(el, x, y, { r, s, o, ax: 0.5, ay: 620 / 640 });
-    el.style.filter = K.shadowCSS(h + 12, 0.3);
+    el.style.filter = K.shadowCSS(h + 12, 0.32, r, s);
   };
 
   // ---------------------------------------------------------------- small props for S6 / S8
@@ -160,7 +189,7 @@
     K.el('path', { d: 'M-52 -150 Q -56 -222 0 -222 Q 56 -222 52 -150', fill: 'none', stroke: `url(#${id}g)`, 'stroke-width': 30, 'stroke-linecap': 'round' }, svg);
     K.el('path', { d: 'M-80 0 Q -118 -52 -108 -100 Q -92 -170 0 -170 Q 92 -170 108 -100 Q 118 -52 80 0 Z', fill: `url(#${id}g)` }, svg);
     K.el('path', { d: 'M-72 -110 Q -66 -138 -40 -148', fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
-    K.el('text', { x: 0, y: -52, 'text-anchor': 'middle', 'font-family': 'TInter', 'font-weight': 800, 'font-size': 52, fill: '#a9adb1' }, svg, 'KG');
+    K.el('text', { x: 0, y: -54, 'text-anchor': 'middle', 'font-family': 'TInter', 'font-weight': 800, 'font-size': 46, fill: '#b5b9bd' }, svg, '5 KG');
     return svg;
   };
   P.makeSalt = (parent, id) => {

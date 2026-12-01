@@ -30,7 +30,7 @@
     // ruler along the top edge (ticks + numbers every 200 px)
     const ruler = K.el('g', { stroke: '#cfe2da', 'stroke-width': 2.4, opacity: 0.75 }, mat);
     const nums = K.el('g', { 'font-family': 'TMono', 'font-size': 20, fill: '#cfe2da', opacity: 0.75 }, mat);
-    for (let x = -1660; x < 2900; x += 100) {
+    for (let x = -160; x < 1120; x += 100) {   // ruler printed along the phone area's top edge only
       const major = Math.round((x - 140) / 100) % 2 === 0;
       K.el('line', { x1: x, y1: 0, x2: x, y2: major ? 32 : 18 }, ruler);
       if (major) K.el('text', { x: x + 8, y: 56 }, nums, String(Math.round((x - 140) / 200) + 1));
@@ -47,7 +47,7 @@
       K.el('circle', { cx, cy, r: 104, fill: 'none', stroke: '#3b2a1a', 'stroke-width': 14, opacity: 0.18 }, pr);
       K.el('circle', { cx: cx + 6, cy: cy + 6, r: 98, fill: 'none', stroke: '#3b2a1a', 'stroke-width': 4, opacity: 0.2 }, pr);
     };
-    cof(910, 600); cof(-420, 420); cof(2050, 1650);
+    cof(910, 600); cof(-420, 420); cof(2020, 60);
     const resistor = (x, y, r, bands) => {
       const g = K.el('g', { filter: 'url(#psh2)', transform: `translate(${x} ${y}) rotate(${r}) scale(2)` }, pr);
       K.el('line', { x1: -46, y1: 0, x2: 46, y2: 0, stroke: '#c9ccd1', 'stroke-width': 2.5 }, g);
@@ -57,7 +57,7 @@
     };
     resistor(140, 600, 28, ['#8b4513', '#111', '#d22', '#c9a227']);
     resistor(970, 1040, -62, ['#e07b00', '#e07b00', '#8b4513', '#c9a227']);
-    resistor(1460, 1550, 12, ['#d22', '#d22', '#8b4513', '#c9a227']);
+    resistor(1250, 880, -30, ['#d22', '#d22', '#8b4513', '#c9a227']);
     resistor(-1080, 640, -35, ['#8b4513', '#111', '#e07b00', '#c9a227']);
     const led = (x, y, r) => {
       const g = K.el('g', { filter: 'url(#psh2)', transform: `translate(${x} ${y}) rotate(${r}) scale(2)` }, pr);
@@ -75,13 +75,13 @@
       '<line x1="22" y1="46" x2="22" y2="80"/><line x1="32" y1="46" x2="32" y2="80"/><line x1="8" y1="63" x2="22" y2="63"/><line x1="32" y1="63" x2="50" y2="63"/><path d="M60 52 q 12 -14 24 0 M60 62 q 12 -14 24 0 M60 72 q12 -14 24 0"/><path d="M92 92 l 10 0 m -4 -4 l 4 4 l -4 4"/>';
     // paper tape scraps
     K.el('rect', { x: 20, y: 840, width: 192, height: 60, fill: '#efe6c9', opacity: 0.8, transform: 'rotate(-12 116 870)' }, pr);
-    K.el('rect', { x: 1240, y: 300, width: 170, height: 54, fill: '#efe6c9', opacity: 0.75, transform: 'rotate(9 1325 327)' }, pr);
+    K.el('rect', { x: 1110, y: 250, width: 150, height: 50, fill: '#efe6c9', opacity: 0.75, transform: 'rotate(9 1185 275)' }, pr);
     K.el('rect', { x: -900, y: 1880, width: 200, height: 58, fill: '#efe6c9', opacity: 0.75, transform: 'rotate(-6 -800 1909)' }, pr);
     // jumper wires (paths re-shaped each frame: a very slight sway)
     D.wires = [
       { base: [[-20, 1280], [120, 1200], [180, 1440], [80, 1580], [40, 1800], [240, 1960]], col: '#d9442e', hi: '#ff8a6e', seed: 1 },
       { base: [[1120, 1120], [940, 1180], [1040, 1400], [900, 1520], [940, 1760], [840, 1980]], col: '#2f6fd6', hi: '#8fb6ff', seed: 2 },
-      { base: [[1180, 1900], [1400, 1760], [1560, 1980], [1800, 1800], [2000, 1900], [2300, 1780]], col: '#d9442e', hi: '#ff8a6e', seed: 3 },
+      { base: [[1180, 960], [1400, 820], [1560, 1040], [1800, 860], [2000, 960], [2300, 840]], col: '#d9442e', hi: '#ff8a6e', seed: 3 },
       { base: [[-1500, 400], [-1300, 520], [-1420, 760], [-1200, 900], [-1260, 1150], [-1100, 1300]], col: '#2f6fd6', hi: '#8fb6ff', seed: 4 },
     ];
     for (const w of D.wires) {

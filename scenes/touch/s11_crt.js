@@ -49,12 +49,12 @@
       S.blips = [...S.crt.querySelectorAll('.blip')]; S.sel = S.crt.querySelector('.sel');
       S.hand = P.makeHand(W, 'hand11');
       S.T = { first: K.w('S11a', 'first'), y1965: 1078 / FPS, air: K.snap(K.w('S11b', 'air')) };
-      K.headline('The first<br><span class="y" data-at="34.5">touchscreen?</span>', S.T.first, 34.85);   // leaves before the CRT bezel passes behind it
+      K.headline('The first<br><span class="y" data-at="34.5">touchscreen?</span>', S.T.first, 34.62);   // gone before the CRT bezel passes behind it
       K.headline('Built in <span class="y" data-at="35.9333">1965.</span>', 35.6, 38.35);
       K.tape('1965 · Royal Radar Establishment, UK', 36.2, 38.35, { x: K.TX, y: 400, size: 32 });
       K.impacts.push({ at: S.T.y1965, strength: 0.6, x: 540, y: 330, shake: 5, shakeFrames: 4, punch: 0.012, rot: 0, aberration: false });
       [
-        { name: 'paper_slide', at: 33.46, gain: -14, pitch: -5 },
+        { name: 'paper_slide', at: 33.15, gain: -14, pitch: -5 },
         { name: 'crt_hum', at: 33.75, gain: -17, dur: 0.9, fade: 0.3 },                // the CRT is already humming as we pan to it
         { name: 'crt_on', at: 34.55, gain: -6 },
         { name: 'crt_hum', at: 34.7, gain: -16, dur: 3.8, fade: 0.5 },
@@ -71,7 +71,7 @@
     },
     state(t) {
       // pan left to the CRT, then push in until its screen fills the frame
-      const pan = SIO(clamp((t - 33.46) / 0.62));
+      const pan = SIO(clamp((t - 33.12) / 0.8));   // starts while S10's 3D view settles: one continuous move
       const push = SIO(clamp((t - 34.45) / 0.95));
       const a = K.CAM_PHONE(1.0), b = K.look(1.05, [CRT.x, 900], [540, 900]);
       let cam = K.lerpCam(a, b, pan);
@@ -113,7 +113,7 @@
         const dir = [-Math.sin(14 * Math.PI / 180) * -1, Math.cos(14 * Math.PI / 180)];
         let d = t < T.air - 0.42 ? lerp(300, 10, K.EASE_OUT(clamp((t - 36.58) / 0.45))) : K.tapDist(t, T.air, { hover: 10, back: 2.5, release: 0.55, lift: 6 });
         d += 400 * K.EASE_IN(clamp((t - 38.12) / 0.4));
-        P.drawHand(S.hand, { x: tip[0] + dir[0] * d, y: tip[1] + dir[1] * d, r: -14, s: 0.2, h: d * 0.6 + 1 });
+        P.drawHand(S.hand, { x: tip[0] + dir[0] * d, y: tip[1] + dir[1] * d, r: -14, s: 0.2, h: d * 0.6 + 1, t, idle: t < T.air - 0.42 && t > 37.0 ? 0.5 : 0 });
       }
     },
   });
@@ -131,12 +131,16 @@
       S12.crossF = K.makeCross(K.$('wtop'));
       S12.crossS = K.makeCross(K.$('wtop'));
       S12.ripF = K.makeRipple(K.PH.fx); S12.ripS = K.makeRipple(K.PH.fx);
-      S12.TPF_L = [104, 159];                       // "dinner at 7?"
+      S12.TPF_L = [K.PH.bubbleC[0][0] - 46, K.PH.bubbleC[0][1]];   // left end of "dinner at 7?": the fist stays clear of the sausage
       S12.TPF = P.scrToWorld(K.HOME, ...S12.TPF_L);
-      S12.FDIR = [-Math.sin(18 * Math.PI / 180), Math.cos(18 * Math.PI / 180)];
+      S12.TPS_L = K.PH.bubbleC[1];                  // the sausage taps "yes": side by side with the finger, never touching it
+      S12.TPS = P.scrToWorld(K.HOME, ...S12.TPS_L);
+      S12.FDIR = [Math.sin(6 * Math.PI / 180), Math.cos(6 * Math.PI / 180)];   // from below, right hand: clear of the meter and the sausage
       S12.NOTE = [190, 905];
       S12.T = { tapF: 39.62, tapS: 39.88, eq: 1216 / FPS, finger: K.w('S12', 'finger'), sausage: K.w('S12', 'sausage'), out: 42.0, end: K.timing.duration - 1 / FPS };
       K.headline('It still <span class="y" data-at="40.5333">can’t tell.</span>', 39.6, 41.95, { sub: '// test 02 · finger vs sausage', subAt: 39.9 });
+      // loop: the hook title (without the keyword, which pops at 1.53 s) is back before the last frame
+      K.headline(K.HOOK_TITLE.replace('%AT%', '99'), 42.13, 99, { sub: '// test 01 · capacitive touch', subAt: 42.2 });
       K.impacts.push({ at: S12.T.eq, strength: 0.6, x: 190, y: 905, shake: 5, shakeFrames: 4, punch: 0.012, rot: 0, aberration: false });
       K.blur.push({ from: 38.6, to: 39.45, sub: 10, shutter: 0.55 });
       [
@@ -182,18 +186,21 @@
       P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, s: dip, late: 0 });
       // finger (left) + sausage (right)
       let dF = t < T.tapF - 0.42 ? lerp(1000, 46, K.EASE_OUT(clamp((t - 38.72) / (T.tapF - 0.42 - 38.72)))) : K.tapDist(t, T.tapF, { release: 9 });   // entry ends where the tap curve starts
-      dF += 1100 * K.EASE_IN(clamp((t - T.out) / 0.4));
-      if (t > 38.7) P.drawHand(S12.hand, { x: S12.TPF[0] + S12.FDIR[0] * dF, y: S12.TPF[1] + S12.FDIR[1] * dF, r: 18, s: 0.8 * (1 + 0.08 * clamp(dF / 300, 0, 1.5)) * dip, h: 4 + 0.55 * dF });
+      dF += 1800 * K.EASE_IN(clamp((t - T.out) / 0.36));   // fully out of frame well before the last frame
+      const fIdle = t > T.tapF + 0.6 && t < T.out ? 1.5 : 0;
+      if (t > 38.7 && t < T.out + 0.4) P.drawHand(S12.hand, { x: S12.TPF[0] + S12.FDIR[0] * dF, y: S12.TPF[1] + S12.FDIR[1] * dF, r: -6, s: 0.7 * (1 + 0.08 * clamp(dF / 300, 0, 1.5)) * dip, h: 4 + 0.55 * dF, t, idle: fIdle });
       let dS;
       if (t < T.tapS - 0.42) dS = lerp(1000, 46, K.EASE_OUT(clamp((t - 38.85) / (T.tapS - 0.42 - 38.85))));
       else if (t < T.out + 0.02) dS = K.tapDist(t, T.tapS, { release: 9 });
       else dS = lerp(0, K.SSTART, K.EASE_OUT(clamp((t - T.out - 0.02) / (T.end - T.out - 0.02))));   // back to the frame-0 pose
-      const ps = K.sausagePose(K.TAP1, dS);
-      if (t > 38.83) P.drawSausage(K.SA, { ...ps, s: ps.s * dip });
+      // after the tap it travels back to its frame-0 pose (tip target slides from "yes" to "on it")
+      const back = K.EASE_OUT(clamp((t - T.out - 0.02) / (T.end - T.out - 0.02)));
+      const ps = K.sausagePose([lerp(S12.TPS[0], K.TAP1[0], back), lerp(S12.TPS[1], K.TAP1[1], back)], dS);
+      if (t > 38.83) P.drawSausage(K.SA, { ...ps, s: ps.s * dip, squash: K.squash(t, T.tapS) });
       K.drawRipple(S12.ripF, t, T.tapF, { x: S12.TPF_L[0], y: S12.TPF_L[1], r: 110 });
-      K.drawRipple(S12.ripS, t, T.tapS, { x: K.TAP1_L[0], y: K.TAP1_L[1], r: 110 });
+      K.drawRipple(S12.ripS, t, T.tapS, { x: S12.TPS_L[0], y: S12.TPS_L[1], r: 110 });
       K.drawCross(S12.crossF, t, T.tapF + 1 / FPS, { x: S12.TPF[0], y: S12.TPF[1], pulse: T.finger, out: T.out - 0.02 });
-      K.drawCross(S12.crossS, t, T.tapS + 1 / FPS, { x: K.TAP1[0], y: K.TAP1[1], pulse: T.sausage, out: T.out - 0.02 });
+      K.drawCross(S12.crossS, t, T.tapS + 1 / FPS, { x: S12.TPS[0], y: S12.TPS[1], pulse: T.sausage, out: T.out - 0.02 });
       // sticky note slides in, "=" drawn on it on "can't"; slides away for the loop
       if (t > 40.05 && t < T.end + 0.1) {
         const a = K.slide(t, 40.05, 0.45), b = K.EASE_IN(clamp((t - T.out - 0.05) / 0.45));

@@ -4,15 +4,18 @@
 (function () {
   const { clamp, lerp } = M;
   const WIN = {
-    S1: [0, 2.35], S2: [2.35, 3.92], S3: [3.92, 7.95], S4: [7.95, 10.58], S5: [10.58, 11.4],   // S3/S4 start with their camera moves
-    S6: [11.4, 15.53], S7: [15.53, 18.85], S8: [18.85, 24.86], S9: [24.86, 29.96], S10: [29.96, 33.46],
-    S11: [33.46, 38.54], S12: [38.54, 42.6],
+    S1: [0, 2.35], S2: [2.35, 3.92], S3: [3.92, 7.95], S4: [7.95, 10.58], S5: [10.58, 11.6],   // windows start with their camera moves
+    S6: [11.6, 15.3], S7: [15.3, 18.85], S8: [18.85, 24.86], S9: [24.86, 29.96], S10: [29.96, 33.1],
+    S11: [33.1, 38.54], S12: [38.54, 42.6],
   };
   K.WIN = WIN;
   const owner = (t) => {
     for (let i = K.scenes.length - 1; i >= 0; i--) if (t >= K.scenes[i].from) return K.scenes[i];
     return K.scenes[0];
   };
+  // TOUCH SIGNAL meter visibility: one continuous function of t (slides in / out, never blinks at a scene change)
+  const METER_WIN = [[0.45, 3.68], [11.9, 13.75], [19.2, 33.3], [39.5, 42.0]];   // out before the camera pans away
+  K.meterOn = (t) => METER_WIN.reduce((a, [i, o]) => Math.max(a, K.EASE_OUT(clamp((t - i) / 0.4)) * (1 - K.EASE_IN(clamp((t - o) / 0.32)))), 0);
   // world -> screen for the text layer (camera of the frame, depth 1)
   K.toScreen = (x, y, c = K.CF) => [c.focus[0] + c.x + c.zoom * (x - c.focus[0]), c.focus[1] + c.y + c.zoom * (y - c.focus[1])];
 
@@ -52,12 +55,14 @@
     M.applyCamera(cf, [K.$('txt')]);
     K.STACK.reset();                                  // desk planes back to 2D unless a 3D scene maps them
     K.DESK.draw(t, { dof: S.dof ?? 0 });
+    K.$('lamp').style.opacity = clamp(K.lamp(t)).toFixed(3);
     const cr = K.$('crtfx');
     cr.style.opacity = (S.crt || 0).toFixed(3);
     const env = { c, cf, own: own.id, S };
     for (const s of K.scenes) if (t >= s.from - s.pre && t < s.to + s.post) s.draw(t, ft, env);
     K.drawHeads(ft);
     K.drawTapes(ft);
-    K.drawMeter(ft, SF.meter || { on: 0 });
+    const mv = SF.meter || {};
+    K.drawMeter(ft, { on: K.meterOn(ft), v: mv.v ?? 0, v2: mv.v2 ?? null });
   };
 })();

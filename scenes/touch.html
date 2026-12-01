@@ -11,29 +11,29 @@
   .obj { position: absolute; left: 0; top: 0; overflow: visible; }
 
   /* ---------- phone (ref/maker_desk_ref.html, x0.88 of its 2x size) ---------- */
-  .phone { position: absolute; left: 0; top: 0; width: 440px; height: 880px; border-radius: 72px;
+  .phone { position: absolute; left: 0; top: 0; width: 400px; height: 800px; border-radius: 66px;
     background: linear-gradient(150deg, #3b3b3e, #121214 55%, #2b2b2e);
     box-shadow: inset 0 0 0 4px #5a5a5f, inset 0 0 0 10px #111, 0 6px 4px rgba(0,0,0,.35); }
-  .phone .scr { position: absolute; inset: 16px; border-radius: 58px; overflow: hidden; background: #f5f3ee; }
+  .phone .scr { position: absolute; inset: 14px; border-radius: 54px; overflow: hidden; background: #f5f3ee; }
   .phone .glare { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.5), rgba(255,255,255,0) 35%); }
   .phone .chat { position: absolute; inset: 0; }
-  .phone .top { position: relative; z-index: 2; height: 100px; display: flex; align-items: center; gap: 20px; padding: 0 30px;
-    border-bottom: 2px solid #e6e1d6; font: 700 30px TInter; color: #222; background: #f5f3ee; }
-  .phone .av { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ecc77a, #d9a441 70%); }
+  .phone .top { position: relative; z-index: 2; height: 92px; display: flex; align-items: center; gap: 18px; padding: 0 28px;
+    border-bottom: 2px solid #e6e1d6; font: 700 28px TInter; color: #222; background: #f5f3ee; }
+  .phone .av { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ecc77a, #d9a441 70%); }
   .phone .msgs { position: relative; padding-top: 10px; }
-  .phone .b { max-width: 310px; padding: 15px 22px; border-radius: 30px; font: 500 28px/1.3 TInter; margin: 16px 24px;
+  .phone .b { max-width: 280px; padding: 14px 20px; border-radius: 28px; font: 500 26px/1.3 TInter; margin: 14px 22px;
     color: #222; background: #e7e2d7; width: fit-content; transform-origin: 0 100%; }
   .phone .b.me { margin-left: auto; background: #1f6f5c; color: #fff; transform-origin: 100% 100%; }
   .phone .typing { padding: 22px 24px; }
   .phone .typing i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #8a857a; margin: 0 4px; }
-  .phone .kb { position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: #e9e5dc; border-top: 2px solid #ddd7ca; padding: 16px 8px; }
-  .phone .inp { height: 66px; margin: 0 10px 18px; border-radius: 33px; background: #fff; box-shadow: inset 0 0 0 2px #ddd7ca;
-    font: 500 30px/66px TInter; padding: 0 24px; color: #222; white-space: nowrap; }
+  .phone .kb { position: absolute; left: 0; right: 0; bottom: 0; height: 350px; background: #e9e5dc; border-top: 2px solid #ddd7ca; padding: 16px 8px; }
+  .phone .inp { height: 60px; margin: 0 8px 16px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 2px #ddd7ca;
+    font: 500 28px/60px TInter; padding: 0 22px; color: #222; white-space: nowrap; }
   .phone .caret { display: inline-block; width: 3px; height: 34px; margin-left: 3px; background: #1f6f5c; vertical-align: -6px; }
-  .phone .row { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
-  .phone .k { width: 34px; height: 54px; border-radius: 8px; background: #fff; box-shadow: 0 3px 0 #cfc9bb;
-    font: 500 24px/54px TInter; color: #333; text-align: center; }
-  .phone .k.space { width: 200px; }
+  .phone .row { display: flex; justify-content: center; gap: 5px; margin-bottom: 11px; }
+  .phone .k { width: 31px; height: 50px; border-radius: 8px; background: #fff; box-shadow: 0 3px 0 #cfc9bb;
+    font: 500 23px/50px TInter; color: #333; text-align: center; }
+  .phone .k.space { width: 184px; }
   .phone .off { position: absolute; inset: 0; background: linear-gradient(150deg, #1d2321, #0e1211); opacity: 0; }
   .phone .scrfx { position: absolute; left: 0; top: 0; overflow: visible; }
 
@@ -71,6 +71,7 @@
   .head { position: absolute; left: 0; top: 0; width: 864px; font-weight: 800; line-height: 1.02; letter-spacing: -.025em;
     color: #F4EFE2; text-shadow: 0 4px 0 rgba(0,0,0,.15); }
   .head .y { color: #FFCF4A; }
+  .head.plate { padding: 14px 22px 18px; margin: -14px 0 0 -22px; width: auto; max-width: 900px; border-radius: 18px; background: rgba(45,90,78,.7); }
   /* on the bright glass (macro): the reference's notebook variant — dark ink, yellow highlighter behind the keyword */
   .head.ink { color: #1b1b1b; text-shadow: none; }
   .head.ink .y { color: #1b1b1b; position: relative; z-index: 1; }
@@ -80,12 +81,12 @@
   .sub { position: absolute; left: 0; top: 0; font: 400 32px TMono; color: #b9d4c8; letter-spacing: .04em; white-space: nowrap; }
   .tape { position: absolute; left: 0; top: 0; padding: 12px 24px 12px 26px; background: rgba(239,230,201,.93); color: #2A3F8F;
     font-weight: 500; letter-spacing: .06em; white-space: nowrap; box-shadow: 1px 3px 4px rgba(12,20,16,.28); line-height: 1.15; }
-  .meter { position: absolute; left: 0; top: 0; width: 240px; padding: 14px 18px 18px; background: rgba(239,230,201,.93);
+  .meter { position: absolute; left: 0; top: 0; width: 258px; padding: 18px 20px 22px; background: rgba(239,230,201,.93);
     box-shadow: 1px 3px 5px rgba(12,20,16,.3); }
-  .meter .ml { font: 500 25px TMono; color: #2A3F8F; letter-spacing: .02em; margin-bottom: 4px; white-space: nowrap; }
-  .meter .mb { position: relative; height: 20px; margin-top: 12px; border-radius: 10px; background: rgba(42,63,143,.16); }
-  .meter .mf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; }
-  .meter .mt { position: absolute; left: 60%; top: -9px; bottom: -9px; border-left: 3px dashed #D9442E; }
+  .meter .ml { font: 500 26px TMono; color: #2A3F8F; letter-spacing: .02em; margin-bottom: 6px; white-space: nowrap; }
+  .meter .mb { position: relative; height: 22px; margin-top: 14px; border-radius: 11px; background: rgba(42,63,143,.16); }
+  .meter .mf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 11px; }
+  .meter .mt { position: absolute; left: 60%; top: -10px; bottom: -10px; border-left: 4px dashed #D9442E; }
 
   /* desk lamp: warm pool top-left, darker edges (screen space) */
   #lamp { position: absolute; inset: 0; pointer-events: none;
@@ -99,8 +100,8 @@
 <body>
 <div id="stage">
   <svg id="gdefs" width="0" height="0" style="position:absolute;left:0;top:0"><defs id="gdefs-d"></defs></svg>
-  <div id="mat" class="layer" data-z="0.92"></div>
-  <div id="props" class="layer" data-z="0.96"></div>
+  <div id="mat" class="layer" data-z="0.9"></div>
+  <div id="props" class="layer" data-z="0.96"></div>   <!-- props a bit faster than the mat while panning -->
   <div id="world" class="layer" data-z="1"><svg id="ws" class="world-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="left:0;top:0"></svg><svg id="wtop" class="world-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="left:0;top:0"></svg></div>
   <div id="front" class="layer" data-z="1.06"><svg id="fs" class="world-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="left:0;top:0"></svg></div>
   <div id="lamp"></div>

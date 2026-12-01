@@ -74,8 +74,8 @@
       S10.xg = K.makePen(K.$('wtop'), 'cross', '#D9442E', { width: 10, seed: 31 });
       S10.xp = K.makePen(K.$('wtop'), 'cross', '#D9442E', { width: 10, seed: 41 });
       S10.T = { glove: K.w('S10a', 'gloves'), block: K.snap(K.w('S10a', 'block')), plastic: K.w('S10b', 'plastic'), pen: K.snap(K.w('S10b', 'pen')), nothing: K.snap(K.w('S10b', 'nothing')) };
-      K.headline('Gloves <span class="y" data-at="30.7667">block it.</span>', S10.T.glove, 31.4);
-      K.headline('A plastic pen does<br><span class="y" data-at="32.7">nothing.</span>', S10.T.plastic, 33.3);
+      K.headline('Gloves <span class="y" data-at="30.7667">block it.</span>', S10.T.glove, 31.4, { plate: true });
+      K.headline('A plastic pen does<br><span class="y" data-at="32.7">nothing.</span>', S10.T.plastic, 33.15, { plate: true });
       [
         { name: 'cloth', end: 30.45, gain: -11 },
         { name: 'hum', at: 29.95, gain: -16, pitch: -5, dur: 1.3, fade: 0.4 },
@@ -89,20 +89,20 @@
     },
     state(t) {
       const T = S10.T;
-      const v = K.signal(t, 30.42, 0.16, 30.95) + K.signal(t, T.pen, 0.02, T.pen + 0.3);
-      return { cam: {}, dof: 3, meter: { on: K.inP(t, 30.0, 0.4) * (1 - K.outP(t, 33.25, 0.2)), v } };
+      const v = K.signal(t, 30.42, 0.16, 30.95) + K.signal(t, T.pen, 0.04, T.pen + 0.35);   // glove <= 17 %, pen <= 5 % then back down
+      return { cam: {}, dof: 3, meter: { v } };
     },
     draw(t, ft, env) {
       const T = S10.T;
       const vw = K.view(t);
       const top = ST.glassTop(vw);
       const loopIn = K.EASE_OUT(clamp((t - 29.98) / 0.45)) * (1 - K.EASE_IN(clamp((t - 33.05) / 0.3)));
-      // glove: lowers, stays a fabric-thickness above the glass (too far), lifts out
-      const gz = lerp(top + 1300, top + 70, K.EASE_OUT(clamp((t - 29.98) / 0.44))) + 1500 * K.EASE_IN(clamp((t - 31.22) / 0.34));
-      // pen: lowers, anticipation, touches on "pen", stays, leaves
-      let pz = lerp(top + 1400, top + 60, K.EASE_OUT(clamp((t - 31.5) / 0.42)));
-      if (t > T.pen - 0.42) pz = top + K.tapDist(t, T.pen, { hover: 60, back: 10, release: 9 });
-      pz += 1500 * K.EASE_IN(clamp((t - 33.0) / 0.4));
+      // both come in from the bottom-right (never over the headline). glove: a fabric-thickness above the glass
+      const gz = top + 70;
+      const gAway = 1400 * (1 - K.EASE_OUT(clamp((t - 29.98) / 0.46))) + 1600 * K.EASE_IN(clamp((t - 31.22) / 0.36));
+      // pen: comes down to almost touching (anticipation), stays, leaves before the pan
+      const pz = top + 8 + 0.9 * K.tapDist(t, T.pen, { hover: 60, back: 10, release: 9 });
+      const pAway = 1400 * (1 - K.EASE_OUT(clamp((t - 31.5) / 0.46))) + 1600 * K.EASE_IN(clamp((t - 32.95) / 0.38));
       const near = (L) => (L.i === GI && L.j === GJ ? 1 : Math.abs(L.i - GI) + Math.abs(L.j - GJ) === 1 ? 0.5 : 0);
       const glovePull = gz < top + 400 ? 0.18 * K.EASE_OUT(clamp((t - 30.42) / 0.4)) : 0;   // only a slight bend: too far
       if (env.own === 'S10' || (env.own === 'S11' && ST.is3D(vw))) {
@@ -112,9 +112,11 @@
         });
       }
       const gp = ST.proj(vw, ST.COLS[GI], ST.ROWS[GJ], gz);
-      if (t > 29.9 && t < 31.7) P.drawHand(S10.glove, { x: gp[0], y: gp[1], s: 0.5 * gp[3], flip: true, h: (gz - top) * 0.5 });
+      const gIdle = t > 30.5 && t < 31.2 ? 2.2 : 0;
+      if (t > 29.9 && t < 31.7) P.drawHand(S10.glove, { x: gp[0] + 0.45 * gAway, y: gp[1] + 0.9 * gAway, r: -24, s: 0.5 * gp[3], h: (gz - top) * 0.5, t, idle: gIdle });
       const pp = ST.proj(vw, ST.COLS[GI], ST.ROWS[GJ], pz);
-      if (t > 31.45 && t < 33.5) P.drawPen(S10.pen, { x: pp[0], y: pp[1], s: 0.8 * pp[3], h: (pz - top) * 0.5 });
+      // held from the bottom-right: tip up-left, body down-right; its shadow lands on the glass
+      if (t > 31.45 && t < 33.5) P.drawPen(S10.pen, { x: pp[0] + 0.45 * pAway, y: pp[1] + 0.9 * pAway, r: 156, s: 0.8 * pp[3], h: (pz - top) * 0.6 });
       const xs = ST.proj(vw, ST.COLS[GI] - 150, ST.ROWS[GJ], top + 60);
       K.drawPen(S10.xg, t, T.block, { x: xs[0], y: xs[1] - 140, s: 1.1, out: 31.3 });
       K.drawPen(S10.xp, t, T.nothing, { x: xs[0], y: xs[1] - 140, s: 1.1, out: 33.25 });

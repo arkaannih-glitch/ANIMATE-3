@@ -4,7 +4,7 @@
   ok    all 1277 frame intervals = 33.33ms
   ok    no frozen or doubled frames
   ok    no sudden jumps
-  ok    big changes only at declared impacts / fast windows: #99 (3.30s, Δ=4.499), #100 (3.33s, Δ=5.340), #1217 (40.57s, Δ=5.940)
+  ok    big changes only at declared impacts / fast windows: #100 (3.33s, Δ=5.284), #1217 (40.57s, Δ=6.200)
   ok    every frame has content (min 0.50% bright pixels)
   ok    impact @1.53s (frame 46) has an audio onset at frame 45
   ok    impact @3.30s (frame 99) has an audio onset at frame 99

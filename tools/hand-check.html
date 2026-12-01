@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/desk.css">
+<script src="../lib/anim.js"></script><script src="../lib/camera.js"></script>
+<style>.obj{position:absolute;left:0;top:0;overflow:visible} .sil{filter:brightness(0)!important}</style></head>
+<body style="background:#F4EFE2"><div id="stage"><div id="world" class="layer"></div><div id="txt" class="layer"></div></div>
+<script src="../scenes/touch/core.js"></script><script src="../scenes/touch/props.js"></script>
+<script>
+  // hand component check: colour (top row) + solid silhouette (bottom row), bare + glove, right + left (mirror)
+  const P = K.PROPS, W = K.$('world');
+  const cfg = [[false, false, 0], [true, false, 0], [false, true, 18], [true, true, 18]];
+  window.sceneReady = Promise.resolve();
+  cfg.forEach(([glove, mirror, r], i) => {
+    for (const row of [0, 1]) {
+      const h = P.makeHand(W, `h${i}${row}`, { glove });
+      P.drawHand(h, { x: 150 + i * 255, y: 140 + row * 900, s: 0.62, r: mirror ? r : -r, mirror, h: 10 });
+      if (row) { h.style.filter = 'brightness(0)'; }
+    }
+  });
+</script></body></html>

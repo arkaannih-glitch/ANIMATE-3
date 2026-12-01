@@ -10,12 +10,13 @@
   const P = K.PROPS, ST = K.STACK;
   const SIO = ease.smoothInOut;
   K.view = (t) => ({
-    elev: track(t, [[16.2, 90], [17.0, 40, SIO], [24.88, 40], [25.5, 90, SIO], [29.8, 90], [30.32, 26, SIO], [32.95, 26], [33.45, 90, SIO]]),
-    yaw: track(t, [[16.2, 0], [17.0, -16, SIO], [24.88, -16], [25.5, 0, SIO], [29.8, 0], [30.32, -10, SIO], [32.95, -10], [33.45, 0, SIO]]),
-    scale: track(t, [[16.2, 1], [17.0, 0.86, SIO], [18.85, 0.86], [19.6, 1.0, SIO], [24.4, 1.04, ease.gentle], [24.88, 1.04], [25.5, 1, SIO], [29.8, 1], [30.32, 1.45, SIO], [32.95, 1.45], [33.45, 1, SIO]]),
-    cx: track(t, [[16.2, 540], [17.0, 556, SIO], [18.85, 556], [19.6, 500, SIO], [24.88, 500], [25.5, 540, SIO], [29.8, 540], [30.32, 520, SIO], [32.95, 520], [33.45, 540, SIO]]),
-    cy: track(t, [[16.2, 1080], [17.0, 1150, SIO], [18.85, 1150], [19.6, 1190, SIO], [24.88, 1190], [25.5, 1080, SIO], [29.8, 1080], [30.32, 1230, SIO], [32.95, 1230], [33.45, 1080, SIO]]),
-    explode: track(t, [[16.3, 0], [17.0, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO], [29.8, 0], [30.32, 0.12, SIO], [32.95, 0.12], [33.45, 0, SIO]]),
+    elev: track(t, [[15.62, 90], [16.55, 40, SIO], [24.88, 40], [25.5, 90, SIO], [29.8, 90], [30.32, 26, SIO], [32.9, 26], [33.4, 90, SIO]]),
+    yaw: track(t, [[15.62, 0], [16.55, -16, SIO], [24.88, -16], [25.5, 0, SIO], [29.8, 0], [30.32, -10, SIO], [32.9, -10], [33.4, 0, SIO]]),
+    // 15.3-15.62 snap-zoom INTO the glass (3.2x on the screen centre: the glass alone fills the frame, no bezel bars)
+    scale: track(t, [[15.3, 1], [15.62, 3.2, ease.accel], [16.5, 0.86, SIO], [18.85, 0.86], [19.6, 0.9, SIO], [24.4, 0.94, ease.gentle], [24.88, 0.94], [25.5, 1, SIO], [29.8, 1], [30.32, 1.0, SIO], [32.9, 1.0], [33.4, 1, SIO]]),
+    cx: track(t, [[15.62, 540], [16.5, 556, SIO], [18.85, 556], [19.6, 648, SIO], [24.88, 648], [25.5, 540, SIO], [29.8, 540], [30.32, 640, SIO], [32.9, 640], [33.4, 540, SIO]]),   // the projected phone stays clear of the meter (x > 340)
+    cy: track(t, [[15.62, 1080], [16.5, 1180, SIO], [18.85, 1180], [19.6, 1140, SIO], [24.88, 1140], [25.5, 1080, SIO], [29.8, 1080], [30.32, 1150, SIO], [32.9, 1150], [33.4, 1080, SIO]]),
+    explode: track(t, [[15.75, 0], [16.55, 1, SIO], [18.85, 1], [19.55, 0.3, SIO], [24.88, 0.3], [25.5, 0, SIO], [29.8, 0], [30.32, 0.12, SIO], [32.9, 0.12], [33.4, 0, SIO]]),
   });
   ST.glassTop = (vw) => ST.heights(vw.explode).glass + 9;
   // draw the phone for the scene that owns t: projected (3D) or flat (2D)
@@ -25,7 +26,7 @@
     return null;
   };
 
-  // ------------------------------------------------------------------ S6 macro
+  // ------------------------------------------------------------------ S6 pressure vs electricity (on the desk)
   const S = {};
   K.scene({
     id: 'S6',
@@ -33,52 +34,61 @@
     setup() {
       ST.build();
       const W = K.$('world'), top = K.$('wtop');
-      S.refl = K.reg(K.el('g', {}, top));                 // reflections + dust on the glass (only visible up close)
-      const [qx, qy] = K.Q;
-      K.el('path', { d: `M${qx - 80} ${qy + 40} L${qx - 40} ${qy - 70} L${qx - 26} ${qy - 70} L${qx - 66} ${qy + 40} Z`, fill: 'rgba(255,255,255,.35)' }, S.refl);
-      K.el('path', { d: `M${qx - 50} ${qy + 60} L${qx} ${qy - 76} L${qx + 6} ${qy - 76} L${qx - 44} ${qy + 60} Z`, fill: 'rgba(255,255,255,.22)' }, S.refl);
-      K.el('path', { d: `M${qx + 30} ${qy + 70} L${qx + 76} ${qy - 60} L${qx + 90} ${qy - 60} L${qx + 44} ${qy + 70} Z`, fill: 'rgba(255,255,255,.16)' }, S.refl);
-      for (let i = 0; i < 14; i++) K.el('circle', { cx: qx + rand(i, 61, -60, 60), cy: qy + rand(i, 62, -110, 110), r: rand(i, 63, 0.3, 0.9), fill: 'rgba(120,110,90,.35)' }, S.refl);
+      S.noteA = K.reg(K.html(W, 'sticky', '')); S.noteB = K.reg(K.html(W, 'sticky', ''));
       S.wt = P.makeWeight(W, 'weight');
-      S.strike = K.makePen(top, 'strike', '#D9442E', { width: 9, seed: 14 });
-      S.bolt = K.makePen(top, 'bolt', '#FFCF4A', { width: 18, seed: 2, under: '#C98F12' });   // thick two-tone pen bolt
+      S.cross = K.makePen(top, 'cross', '#D9442E', { width: 10, seed: 14 });
+      S.bolt = K.makePen(top, 'bolt', '#FFCF4A', { width: 13, seed: 2, under: '#C98F12' });
       S.T = { press: K.snap(K.w('S6a', 'pressure')), strike: 13.15, feels: K.w('S6b', 'feels'), elec: K.w('S6b', 'electricity') };
-      K.headline('Not <span class="y">pressure.</span>', S.T.press, 13.68, { ink: true });
-      K.headline('It feels <span class="y" data-at="14.4667">electricity.</span>', 14.02, 15.42, { ink: true });
+      S.A = [196, 820]; S.B = [196, 1080];
+      K.headline('Not <span class="y" data-at="12.9">pressure.</span>', 12.3, 13.68);
+      K.headline('It feels <span class="y" data-at="14.4667">electricity.</span>', 14.02, 15.32);
       [
-        { name: 'whoosh_out', at: 11.42, gain: -16, pitch: -4 },
-        { name: 'hum', at: 11.45, gain: -16, pitch: -7, dur: 1.5, fade: 0.4 },          // low glass resonance under the macro
+        { name: 'paper_slide', at: 11.72, gain: -12, pan: -0.6 },
+        { name: 'cloth', at: 11.9, gain: -16, pan: 0.2, pitch: -4 },
         { name: 'metal_set', at: S.T.press, gain: -2 },
-        { name: 'pen_strike', at: S.T.strike, gain: -5 },
-        { name: 'slide_soft', at: 13.66, gain: -14, pitch: 3 },
-        { name: 'pen_bolt', at: S.T.feels, gain: -5 },
-        { name: 'zap_small', at: S.T.elec, gain: -16 },
+        { name: 'pen_cross', at: S.T.strike, gain: -5, pan: -0.6 },
+        { name: 'slide_soft', at: 13.95, gain: -13, pitch: -3 },
+        { name: 'paper_slide', at: 13.95, gain: -13, pan: -0.6, pitch: 2 },
+        { name: 'pen_bolt', at: S.T.feels, gain: -5, pan: -0.6 },
+        { name: 'zap_small', at: S.T.elec, gain: -17 },
+        { name: 'paper_slide', at: 14.98, gain: -15, pan: -0.7, pitch: 4 },
       ].forEach(K.cue);
     },
     state(t) {
-      const z = K.MACRO_Z * lerp(1, 1.04, SIO(clamp((t - 11.4) / 4)));
-      return { cam: K.CAM_MACRO(z), dof: 4 };
+      return { cam: K.CAM_PHONE(lerp(1.0, 1.035, SIO(clamp((t - 11.6) / 3.7)))), dof: 3, meter: { v: 0.004 * Math.max(0, wiggle(t, { freq: 5, seed: 66 })) } };
     },
     draw(t, ft, env) {
       const T = S.T;
-      if (env.own === 'S6' || (env.own === 'S7' && t < 16.2)) P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, late: 1 });
-      K.show(S.refl, t < 16.4);
-      S.refl.setAttribute('transform', `translate(${wiggle(t, { freq: 0.12, amp: 2.2, seed: 61 }).toFixed(2)} ${wiggle(t, { freq: 0.1, amp: 1.6, seed: 62 }).toFixed(2)})`);   // reflections drift
-      // dust on the glass drifts a little (secondary motion in the macro)
-      [...S.refl.querySelectorAll('circle')].forEach((c, i) => c.setAttribute('transform', `translate(${wiggle(t, { freq: 0.25, amp: 3, seed: 70 + i }).toFixed(2)} ${wiggle(t, { freq: 0.2, amp: 4, seed: 90 + i }).toFixed(2)})`));
-      if (t > 11.36 && t < 14.1) {
-        const [qx, qy] = K.Q;
-        let h = lerp(900, 120, ease.gentle(clamp((t - 11.38) / (T.press - 0.32 - 11.38)))) + 10 * wiggle(t, { freq: 0.7, seed: 4 }) * (t < T.press - 0.35 ? 1 : 0);   // keeps sinking slowly until the anticipation
-        if (t > T.press - 0.32) h = lerp(120, 140, SIO(clamp((t - (T.press - 0.32)) / 0.17)));
-        if (t > T.press - 0.15) h = lerp(140, 0, ease.accel(clamp((t - (T.press - 0.15)) / 0.15)));
-        const exitY = -260 * K.EASE_IN(clamp((t - 13.66) / 0.4));   // leaves the frame upward (world px at 9x)
-        h += 300 * K.EASE_IN(clamp((t - 13.66) / 0.4));
+      // the weight rests on the phone: it sinks 2 px (rigid), nothing on the screen reacts
+      const onPhone = t >= T.press && t < 14.0 ? 1 : 0;
+      const sink = 2 * (onPhone ? K.EASE_OUT(clamp((t - T.press) / 0.08)) : 0);
+      if (env.own === 'S6') P.drawPhone(K.PH, t, { x: K.HOME.x, y: K.HOME.y, dy: sink, late: 1 });
+      // sticky notes: slide in from the left with friction, curl a little, settle flat; leave before the zoom
+      const note = (el, P0, at) => {
+        const a = K.slide(t, at, 0.42), out = K.EASE_IN(clamp((t - 14.98) / 0.32));
+        if (a <= 0) return;
+        const curl = 1 - K.spring(t - at - 0.3);
+        K.place(el, lerp(-200, P0[0], a) - 520 * out, P0[1], { r: lerp(-10, 0, a), sy: 1 - 0.06 * curl * (a >= 1 ? 1 : 0) });
+        el.style.filter = K.shadowCSS(4 + 10 * (1 - a), 0.38);
+      };
+      note(S.noteA, S.A, 11.72);
+      note(S.noteB, S.B, 13.95);
+      const out = K.EASE_IN(clamp((t - 14.98) / 0.32));
+      K.drawPen(S.cross, t, T.strike, { x: S.A[0] - 520 * out, y: S.A[1] + 10, s: 1.2, dur: 0.16 });
+      K.drawPen(S.bolt, t, T.feels, { x: S.B[0] - 520 * out, y: S.B[1] + 12, s: 0.9, dur: 0.22 });
+      // "5 KG": lowered from above (big + far soft shadow), anticipation, lands on "pressure", lifted out
+      if (t > 11.6 && t < 14.45) {
+        const [cx, cy] = [K.HOME.x, K.HOME.y + 40];
+        let h = lerp(900, 130, ease.gentle(clamp((t - 11.6) / (T.press - 0.32 - 11.6))));
+        if (t > T.press - 0.32) h = lerp(130, 150, SIO(clamp((t - (T.press - 0.32)) / 0.17)));
+        if (t > T.press - 0.15) h = lerp(150, 0, ease.accel(clamp((t - (T.press - 0.15)) / 0.15)));
+        const up = K.EASE_IN(clamp((t - 14.0) / 0.42));
+        h += 700 * up;
         const sq = t >= T.press ? bump(t - T.press, { stiffness: 520, damping: 18 }) : 0;
-        K.place(S.wt, qx + 0.5 * wiggle(t, { freq: 0.5, seed: 41 }), qy + 10 + exitY + 0.5 * wiggle(t, { freq: 0.45, seed: 42 }), { s: 0.12 * (1 + h / 900), sx: 1 + 0.05 * sq, sy: 1 - 0.06 * sq, ax: 0.5, ay: 0.96 });
-        S.wt.style.filter = K.shadowCSS(h, 0.45);
-        K.drawPen(S.strike, t, T.strike, { x: qx, y: qy - 2, s: 0.15, out: 13.62, dur: 0.18 });
+        const enter = -1400 * (1 - K.EASE_OUT(clamp((t - 11.6) / 0.75)));   // swings in from above the frame, never pops
+        K.place(S.wt, cx + 700 * up + 1.5 * wiggle(t, { freq: 0.5, seed: 41 }), cy + sink - 900 * up + enter, { s: 1.45 * (1 + h / 1100), sx: 1 + 0.03 * sq, sy: 1 - 0.04 * sq, ax: 0.5, ay: 0.62 });
+        S.wt.style.filter = K.shadowCSS(h * 0.5 + 6, 0.5, 0, 1.45 * (1 + h / 1100));
       }
-      K.drawPen(S.bolt, t, T.feels, { x: K.Q[0], y: K.Q[1] - 2 + wiggle(t, { freq: 0.6, amp: 0.4, seed: 3 }), s: 0.26, out: 15.62, dur: 0.22 });
     },
   });
 
@@ -91,6 +101,7 @@
       S7.T = { glass: K.w('S7', 'glass'), grid: K.w('S7', 'grid'), elec: K.w('S7', 'electric') };
       S7.lines = [...ST.COLS.map((_, i) => ['col', i]), ...ST.ROWS.map((_, j) => ['row', j])];
       S7.starts = M.stagger(S7.lines.length, { start: 16.42, each: 0.04, jitter: 0.3, seed: 12 });
+      K.blur.push({ from: 15.3, to: 15.75, sub: 12, shutter: 0.6 });
       const lb = (txt, at, z, dy) => K.tape(txt, at, 18.7, { size: 30, follow: (ft) => {
         const vw = K.view(ft), h = ST.heights(vw.explode);
         const zz = z === 'glass' ? h.glass + 9 : z === 'grid' ? h.grid : 0;
@@ -101,9 +112,11 @@
       lb('GLASS', S7.T.glass, 'glass', -12);
       lb('ELECTRODES · ITO (transparent)', S7.T.grid, 'grid', -12);
       lb('DISPLAY', 17.1, 'disp', 40);
-      K.headline('A grid of tiny<br><span class="y" data-at="17.7">electric fields.</span>', 16.76, 18.72);
+      K.headline('A grid of tiny<br><span class="y" data-at="17.7">electric fields.</span>', 16.76, 18.72, { plate: true });
       [
-        { name: 'whoosh_out', at: 15.55, gain: -12, pitch: -2 },
+        { name: 'whoosh_slam', end: 15.6, gain: -10, pitch: 3 },
+        { name: 'glass_tap', at: 15.62, gain: -10, pitch: 5 },
+        { name: 'whoosh_out', at: 15.7, gain: -13, pitch: -2 },
         { name: 'glass_lift', at: 16.35, gain: -6 },
         ...S7.starts.map((s, i) => ({ name: 'tick', at: s + 0.3, gain: -20, vary: 0.8, pitch: i * 0.3 })),
         { name: 'tape_pull', at: S7.T.glass, gain: -11 },
@@ -113,13 +126,8 @@
       ].forEach(K.cue);
     },
     state(t) {
-      // zoom out of the macro (2D), then the stack camera takes over at identity
-      const p = SIO(clamp((t - 15.53) / 0.67));
-      const z = lerp(K.MACRO_Z * 1.04, 1, p);
-      const s0 = K.toScreen(K.Q[0], K.Q[1], { ...K.CAM_MACRO(K.MACRO_Z * 1.04), focus: [540, 835] });
-      const sq = K.toScreen(K.Q[0], K.Q[1], { ...K.look(1, [540, 835]), focus: [540, 835] });
-      const cam = t < 16.2 ? K.look(z, K.Q, [lerp(s0[0], sq[0], p), lerp(s0[1], sq[1], p)]) : {};
-      return { cam, dof: lerp(4, 3, clamp(t - 15.53)) };
+      // the stack view does the snap-zoom + tilt; the camera only keeps S6's framing until the zoom starts
+      return { cam: K.lerpCam(K.CAM_PHONE(1.035), { zoom: 1, x: 0, y: 0 }, ease.accel(clamp((t - 15.3) / 0.32))), dof: 3 };
     },
     draw(t, ft, env) {
       if (env.own !== 'S7') return;
@@ -140,7 +148,7 @@
   S8.tipZ = (t, vw) => {
     const top = ST.glassTop(vw);
     const T = S8.T || { cond: 21.7 };
-    let z = lerp(top + 1300, top + 120, K.EASE_OUT(clamp((t - 19.05) / 0.85)));
+    let z = top + 120;
     z += wiggle(t, { freq: 0.5, amp: 6, seed: 8 });
     if (t > T.cond - 0.3) z = lerp(top + 120, top + 132, SIO(clamp((t - (T.cond - 0.3)) / 0.15)));
     if (t > T.cond - 0.15) z = lerp(top + 132, top + 2, ease.accel(clamp((t - (T.cond - 0.15)) / 0.15)));
@@ -156,15 +164,16 @@
       S8.hand = P.makeHand(W, 'hand8');
       S8.cross = K.makeCross(K.$('wtop'));
       S8.T = { salt: K.w('S8', 'salty'), water: K.w('S8', 'water'), cond: K.snap(K.w('S8', 'conducts')), charge: 22.6, tap: K.snap(K.w('S8', 'tap')) };
-      S8.SALT = [150, 960]; S8.DROP = [200, 1110];
-      const deskLabel = (txt, at, D, dy) => K.tape(txt, at, 21.55, { size: 30, follow: (ft) => {
+      S8.SALT = [230, 930]; S8.DROP = [270, 1110];
+      // tags to the LEFT of their object (free desk there), never on top of it
+      const deskLabel = (txt, at, D, dx) => K.tape(txt, at, 21.55, { size: 30, anchor: 'right', follow: (ft) => {
         const q = ST.desk(K.view(ft), D[0], D[1], -34);
-        return K.toScreen(q[0] - 60, q[1] + dy);
+        return K.toScreen(Math.max(K.SAFE.x0 + 120, q[0] - dx), q[1] - 30);
       } });
-      deskLabel('SALT', S8.T.salt, S8.SALT, 70);
+      deskLabel('SALT', S8.T.salt, S8.SALT, 80);
       deskLabel('WATER', S8.T.water, S8.DROP, 64);
-      K.headline('Your finger<br><span class="y" data-at="21.7">conducts.</span>', 19.1, 24.1);
-      K.tape('X 312 · Y 845', S8.T.tap, 24.86, { size: 32, follow: (ft) => { const q = ST.crossing(K.view(ft), TI, TJ); return K.toScreen(q[0] - 120, q[1] + 96); } });
+      K.headline('Your finger<br><span class="y" data-at="21.7">conducts.</span>', 19.1, 24.1, { plate: true });
+      K.tape('X 312 · Y 845', S8.T.tap, 24.86, { size: 30, anchor: 'center', follow: (ft) => { const q = ST.crossing(K.view(ft), TI, TJ); return K.toScreen(q[0], q[1] - 92); } });   // right above the crosshair: the hand is below-right, the salt is left
       [
         { name: 'whoosh_in', end: 19.95, gain: -14, pitch: -3 },
         { name: 'salt_set', at: S8.T.salt - 0.05, gain: -8 },
@@ -206,9 +215,11 @@
       };
       onDesk(S8.salt, S8.SALT, T.salt, 0.95);
       onDesk(S8.drop, S8.DROP, T.water, 1);
+      // the hand comes in from the bottom-right (never over the headline), hovers, touches on "conducts", leaves
       const tip = ST.proj(vw, F[0], F[1], F[2]);
-      const ex = K.EASE_IN(clamp((t - 24.72) / 0.36));
-      if (t > 19.0) P.drawHand(S8.hand, { x: tip[0], y: tip[1] - 1400 * ex, s: 0.7 * tip[3], flip: true, h: Math.max(4, tipZ - ST.glassTop(vw)) * 0.6 });
+      const away = 1300 * (1 - K.EASE_OUT(clamp((t - 19.05) / 0.85))) + 1500 * K.EASE_IN(clamp((t - 24.72) / 0.4));
+      const idle = t > 19.9 && t < T.cond - 0.32 ? 2.5 : t > T.cond + 0.4 && t < 24.6 ? 1.2 : 0;
+      if (t > 19.0) P.drawHand(S8.hand, { x: tip[0] + 0.45 * away, y: tip[1] + 0.9 * away, r: -24, s: 0.62 * tip[3], h: Math.max(4, tipZ - ST.glassTop(vw)) * 0.6, t, idle });
       const cq = ST.crossing(vw, TI, TJ);
       K.drawCross(S8.cross, t, T.tap, { x: cq[0], y: cq[1], out: 24.86, s: cq[3] });
     },

@@ -5,7 +5,8 @@
 | tape SOUTH KOREA · WINTER 2009–10 | (beat start) | 4.31 | 129 | 129 | +0 | ✓ |
 | "Sausage sales" headline | "sausage" (S3) | 6.10 | 183 | 183 | +0 | ✓ |
 | "went up." + pen arrow | "went up" (S3) | 7.36 | 221 | 221 | +0 | ✓ |
-| "Not pressure." (+ weight lands) | "pressure" (S6a) | 12.89 | 387 | 387 | +0 | ✓ |
+| "why." | "why" (S5) | 11.07 | 332 | 332 | +0 | ✓ |
+| "pressure." + 5 KG lands | "pressure" (S6a) | 12.89 | 387 | 387 | +0 | ✓ |
 | "electricity." | "electricity" (S6b) | 14.47 | 434 | 434 | +0 | ✓ |
 | tape GLASS | "glass" (S7) | 16.10 | 483 | 483 | +0 | ✓ |
 | tape ELECTRODES · ITO | "grid" (S7) | 16.76 | 503 | 503 | +0 | ✓ |
