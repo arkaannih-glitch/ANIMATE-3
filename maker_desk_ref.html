@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{display:flex;width:540px;height:960px;background:#000;font-family:Inter,sans-serif}
+.p{position:relative;width:540px;height:960px;overflow:hidden}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;z-index:50;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.lbl{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 12px Inter;letter-spacing:.14em;z-index:60}
+svg{position:absolute;inset:0}
+
+/* shared phone */
+.phone{position:absolute;left:145px;top:300px;width:250px;height:500px;border-radius:40px;z-index:10;
+ background:linear-gradient(150deg,#3b3b3e,#121214 55%,#2b2b2e);
+ box-shadow:inset 0 0 0 2px #5a5a5f,inset 0 0 0 5px #111,0 3px 2px rgba(0,0,0,.35),18px 34px 40px rgba(0,0,0,.42)}
+.scr{position:absolute;inset:9px;border-radius:32px;overflow:hidden;background:#f5f3ee}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.5),rgba(255,255,255,0) 35%)}
+.top{height:54px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #e6e1d6;font:600 13px Inter;color:#222}
+.av{width:26px;height:26px;border-radius:50%;background:#d9a441}
+.b{max-width:170px;padding:9px 12px;border-radius:16px;font:500 12.5px/1.3 Inter;margin:9px 14px;color:#222;background:#e7e2d7;width:fit-content}
+.b.me{margin-left:auto;background:#1f6f5c;color:#fff}
+.sau{position:absolute;z-index:12;left:286px;top:520px;width:70px;height:280px;transform:rotate(-16deg);transform-origin:50% 10%}
+.sau .body{position:absolute;inset:0;border-radius:35px;
+ background:radial-gradient(ellipse 18% 40% at 38% 35%,rgba(255,220,190,.55),transparent 70%),
+ linear-gradient(90deg,#5e1d10,#a7432a 22%,#cf6a47 45%,#b5502f 68%,#6b2213);
+ box-shadow:16px 26px 26px rgba(0,0,0,.38)}
+.sau .body::before{content:"";position:absolute;inset:0;border-radius:35px;opacity:.35;
+ background:repeating-linear-gradient(35deg,transparent 0 22px,rgba(60,15,5,.6) 22px 25px,transparent 25px 48px)}
+.sau .tie{position:absolute;left:29px;bottom:-14px;width:12px;height:20px;border-radius:3px;background:#e8d9b5}
+.ripple{position:absolute;z-index:11;left:305px;top:540px;width:110px;height:110px;margin:-55px;border-radius:50%;
+ border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 10px rgba(255,255,255,.18)}
+
+/* ===== 1 maker mat ===== */
+#m{background:#2d5a4e}
+#m h1{position:absolute;z-index:20;top:92px;left:36px;right:36px;font:800 50px/1.02 Inter;color:#f4efe2;letter-spacing:-.025em;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#m h1 span{color:#ffcf4a}
+#m .sub{position:absolute;z-index:20;top:212px;left:38px;font:500 13px "DejaVu Sans Mono";color:#b9d4c8;letter-spacing:.04em}
+#m .lbl{color:#f4efe2}
+
+/* ===== 2 notebook ===== */
+#n{background:#f2efe6}
+#n h1{position:absolute;z-index:20;top:96px;left:70px;right:30px;font:800 48px/1.04 Inter;color:#1b1b1b;letter-spacing:-.025em}
+#n h1 span{position:relative;z-index:1}
+#n h1 span::before{content:"";position:absolute;z-index:-1;left:-6px;right:-8px;top:52%;height:44%;background:#ffd84d;transform:rotate(-1.5deg);border-radius:3px;opacity:.9}
+#n .lbl{color:#1b1b1b}
+#n .sau{z-index:12}
+#n .tape{position:absolute;z-index:14;width:110px;height:34px;background:rgba(236,226,196,.75);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+</style></head><body>
+
+<!-- 1. MAKER DESK -->
+<div class="p grain" id="m">
+<svg width="540" height="960" viewBox="0 0 540 960">
+ <defs>
+  <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#4d7b6e" stroke-width=".7"/></pattern>
+  <pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#6f9d8f" stroke-width="1.3"/></pattern>
+  <radialGradient id="lamp" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-opacity=".4"/></filter>
+ </defs>
+ <rect width="540" height="960" fill="url(#g1)"/><rect width="540" height="960" fill="url(#g2)" x="-30" y="-10"/>
+ <!-- angle guides -->
+ <g stroke="#6f9d8f" stroke-width="1" opacity=".55"><line x1="0" y1="960" x2="540" y2="420"/><line x1="540" y1="960" x2="0" y2="420"/></g>
+ <circle cx="420" cy="860" r="120" fill="none" stroke="#6f9d8f" stroke-width="1" opacity=".5"/>
+ <!-- ruler ticks -->
+ <g stroke="#cfe2da" stroke-width="1.2" opacity=".75">
+  <line x1="70" y1="0" x2="70" y2="16"/><line x1="170" y1="0" x2="170" y2="16"/><line x1="270" y1="0" x2="270" y2="16"/><line x1="370" y1="0" x2="370" y2="16"/><line x1="470" y1="0" x2="470" y2="16"/>
+  <line x1="120" y1="0" x2="120" y2="9"/><line x1="220" y1="0" x2="220" y2="9"/><line x1="320" y1="0" x2="320" y2="9"/><line x1="420" y1="0" x2="420" y2="9"/></g>
+ <g font-family="DejaVu Sans Mono" font-size="10" fill="#cfe2da" opacity=".75"><text x="74" y="28">1</text><text x="174" y="28">2</text><text x="274" y="28">3</text><text x="374" y="28">4</text><text x="474" y="28">5</text></g>
+ <!-- coffee ring -->
+ <circle cx="455" cy="300" r="52" fill="none" stroke="#3b2a1a" stroke-width="7" opacity=".18"/>
+ <circle cx="458" cy="303" r="49" fill="none" stroke="#3b2a1a" stroke-width="2" opacity=".2"/>
+ <!-- jumper wires -->
+ <g filter="url(#sh)" fill="none" stroke-linecap="round">
+  <path d="M-10 640 C 60 600, 90 720, 40 790 S 20 900, 120 980" stroke="#d9442e" stroke-width="7"/>
+  <path d="M-10 640 C 60 600, 90 720, 40 790 S 20 900, 120 980" stroke="#ff8a6e" stroke-width="2" transform="translate(-1.5,-1.5)" opacity=".6"/>
+  <path d="M560 560 C 470 590, 520 700, 450 760 S 470 880, 420 990" stroke="#2f6fd6" stroke-width="7"/>
+  <path d="M560 560 C 470 590, 520 700, 450 760 S 470 880, 420 990" stroke="#8fb6ff" stroke-width="2" transform="translate(-1.5,-1.5)" opacity=".55"/>
+ </g>
+ <!-- resistors -->
+ <g filter="url(#sh)" transform="translate(70 300) rotate(28)">
+  <line x1="-46" y1="0" x2="46" y2="0" stroke="#c9ccd1" stroke-width="2.5"/>
+  <rect x="-20" y="-8" width="40" height="16" rx="8" fill="#e3cf9f"/>
+  <rect x="-12" y="-8" width="4" height="16" fill="#8b4513"/><rect x="-4" y="-8" width="4" height="16" fill="#111"/><rect x="4" y="-8" width="4" height="16" fill="#d22"/><rect x="13" y="-8" width="3" height="16" fill="#c9a227"/>
+ </g>
+ <g filter="url(#sh)" transform="translate(485 520) rotate(-62)">
+  <line x1="-46" y1="0" x2="46" y2="0" stroke="#c9ccd1" stroke-width="2.5"/>
+  <rect x="-20" y="-8" width="40" height="16" rx="8" fill="#e3cf9f"/>
+  <rect x="-12" y="-8" width="4" height="16" fill="#e07b00"/><rect x="-4" y="-8" width="4" height="16" fill="#e07b00"/><rect x="4" y="-8" width="4" height="16" fill="#8b4513"/><rect x="13" y="-8" width="3" height="16" fill="#c9a227"/>
+ </g>
+ <!-- LED -->
+ <g filter="url(#sh)" transform="translate(85 860) rotate(-20)">
+  <line x1="-5" y1="10" x2="-5" y2="48" stroke="#c9ccd1" stroke-width="2.5"/><line x1="5" y1="10" x2="5" y2="40" stroke="#c9ccd1" stroke-width="2.5"/>
+  <path d="M-12 12 V-6 A12 12 0 0 1 12 -6 V12 Z" fill="#ffcf4a" opacity=".92"/><path d="M-6 -4 A6 6 0 0 1 2 -10" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>
+ </g>
+ <!-- sticky note -->
+ <g filter="url(#sh)" transform="translate(400 250) rotate(7)">
+  <rect width="118" height="112" fill="#ffd95e"/><rect width="118" height="18" fill="#f2c94c"/>
+  <g stroke="#2a3f8f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85">
+   <line x1="22" y1="46" x2="22" y2="80"/><line x1="32" y1="46" x2="32" y2="80"/><line x1="8" y1="63" x2="22" y2="63"/><line x1="32" y1="63" x2="50" y2="63"/>
+   <path d="M60 52 q 12 -14 24 0 M60 62 q 12 -14 24 0 M60 72 q12 -14 24 0"/><path d="M92 92 l 10 0 m -4 -4 l 4 4 l -4 4"/>
+  </g>
+ </g>
+ <!-- tape -->
+ <rect x="10" y="420" width="96" height="30" fill="#efe6c9" opacity=".8" transform="rotate(-12 58 435)"/>
+ <rect width="540" height="960" fill="url(#lamp)"/>
+</svg>
+ <h1>Your phone works with a <span>sausage.</span></h1>
+ <div class="sub">// test 01 · capacitive touch</div>
+ <div class="phone"><div class="scr"><div class="top"><div class="av"></div>Mom</div>
+  <div class="b">dinner at 7?</div><div class="b me">yes</div><div class="b">bring snacks pls</div><div class="b me">on it</div><div class="b">why are you texting with a sausage</div></div></div>
+ <div class="ripple"></div>
+ <div class="sau"><div class="body"></div><div class="tie"></div></div>
+ 
+</div>
+
+</body></html>
