@@ -1,0 +1,60 @@
+/* Brand tokens + base stage. Every scene links this file. */
+@import url('../node_modules/@fontsource/space-grotesk/400.css');
+@import url('../node_modules/@fontsource/space-grotesk/500.css');
+@import url('../node_modules/@fontsource/space-grotesk/700.css');
+
+:root {
+  --bg: #0B0F1A;
+  --text: #F5F7FA;
+  --yellow: #FFD60A;
+  --cyan: #3DDCFF;
+  --red: #FF4D4D;
+  --green: #3DDC84;
+
+  /* TikTok safe zone (px on the 1080x1920 stage) */
+  --safe-left: 140px;
+  --safe-right: 940px;
+  --safe-top: 220px;
+  --safe-bottom: 1450px;
+  --safe-cx: 540px;   /* content is centred on the frame; x 140..940 is symmetric around it */
+  --safe-cy: 835px;
+
+  --radius: 28px;
+  --stroke: 16px;     /* line-art stroke at 1x; keep consistent across a scene */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+/* Camera layers. data-z = parallax depth (1 = focal plane). M.applyCamera sets transforms. */
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+/* Type scale: headline tight, labels wide. */
+.t-hero  { font-weight: 700; letter-spacing: -0.035em; line-height: 0.9; }
+.t-head  { font-weight: 700; letter-spacing: -0.02em;  line-height: 1; }
+.t-label { font-weight: 500; letter-spacing: 0.24em;   line-height: 1; text-transform: uppercase; }
+.t-num   { font-variant-numeric: tabular-nums; }
+
+/* Elements are positioned by renderAt via transforms; no CSS animation allowed. */
+.abs { position: absolute; left: 0; top: 0; }
+
+.icon { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: var(--stroke); }
+
+/* Debug overlay: add ?safe to the URL to see the safe zone. */
+.safe-guide {
+  position: absolute; z-index: 200; pointer-events: none;
+  left: 80px; top: 220px; width: 860px; height: 1230px;
+  outline: 3px dashed rgba(255, 77, 77, .8);
+}
