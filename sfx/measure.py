@@ -45,7 +45,8 @@ def main():
     sfx = mix - vo
     rows = []
     for seg in timing['segments']:
-        a, b = int(seg['scene']['start'] * SR), int(seg['scene']['end'] * SR)
+        win = seg.get('scene', seg)   # battery timing had scene windows; touch uses the sentence span
+        a, b = int(win['start'] * SR), int(win['end'] * SR)
         v, s = vo[a:b], sfx[a:b]
         vdb = active(windows(v, int(0.4 * SR)))
         sdb = active(windows(s, int(0.4 * SR)))

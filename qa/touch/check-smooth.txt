@@ -1,0 +1,12 @@
+  ok    renderAt(t) deterministic on 14 sampled frames (order-independent)
+  ok    stream fps = 30
+  ok    frame count = 1278 (scene duration matches)
+  ok    all 1277 frame intervals = 33.33ms
+  ok    no frozen or doubled frames
+  ok    no sudden jumps
+  ok    every frame has content (min 2.11% bright pixels)
+  ok    impact @1.53s (frame 46) has an audio onset at frame 45
+  ok    impact @3.30s (frame 99) has an audio onset at frame 99
+  ok    impact @35.93s (frame 1078) has an audio onset at frame 1077
+  ok    impact @40.53s (frame 1216) has an audio onset at frame 1215
+RESULT: SMOOTH

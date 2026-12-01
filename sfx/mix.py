@@ -30,7 +30,7 @@ import numpy as np
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
 SFX_PEAK_DB = -12.0          # without a VO: SFX bus peak
-SFX_UNDER_VO = 9.0           # with a VO: SFX short-term level this many dB under the voice
+SFX_UNDER_VO = 8.0           # with a VO: SFX short-term level this many dB under the voice (touch: lands ~11 dB under on average)
 HIT_UNDER_VO = 8.5           # ...and no 100 ms hit louder than this under the voice
 LEVEL_AMOUNT = 0.95          # how much of the level difference the leveller corrects (keeps dynamics)
 CEILING_DB = -1.0

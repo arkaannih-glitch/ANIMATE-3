@@ -22,7 +22,7 @@ const rows = [];
 for (const t of times.split(',').map(Number)) {
   rows.push(await page.evaluate((t) => {
     window.renderAt(t);
-    const vis = (el) => el.style.visibility !== 'hidden' && getComputedStyle(el).visibility !== 'hidden' && Number(el.style.opacity || 1) > 0.05;
+    const vis = (el) => el.style.display !== 'none' && el.style.visibility !== 'hidden' && el.getClientRects().length > 0 && Number(el.style.opacity || 1) > 0.05;
     // text: the glyph extent (Range), not the element box (fixed-width lines, tracking padding)
     const box = (el) => {
       let r = el.getBoundingClientRect();
@@ -36,7 +36,8 @@ for (const t of times.split(',').map(Number)) {
       return { x0: r.left, x1: r.right - trail, y0: r.top, y1: r.bottom };
     };
     const items = [];
-    for (const el of B.els) {
+    const R = window.K || window.B;
+    for (const el of R.els) {
       if (!vis(el)) continue;
       const b = box(el);
       if (el.id !== 'batt' && (b.x1 - b.x0 < 2 || b.x1 - b.x0 > 1070)) continue;   // skip empty / full-frame layers (the hero battery is always kept)

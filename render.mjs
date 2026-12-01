@@ -160,7 +160,7 @@ async function stills(browser, base, sceneFile, name, args) {
   const files = [];
   for (const t of times) {
     const file = path.join(dir, `${name}_${t.toFixed(2)}s.png`);
-    const { graph, out } = buildFilter({ impacts: scene.impacts, tOffset: t, post: args.post, still: true });
+    const { graph, out } = buildFilter({ impacts: scene.impacts, tOffset: t, post: args.post, still: true, opts: scene.post });
     const { p, done } = ffmpegProc(ffmpeg, [
       '-y', '-hide_banner', '-loglevel', 'error',
       '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${WIDTH}x${HEIGHT}`, '-framerate', String(FPS), '-i', '-',
@@ -197,7 +197,7 @@ async function stills(browser, base, sceneFile, name, args) {
 // ---------------------------------------------------------------- video
 async function video(browser, base, sceneFile, name, args) {
   const probe = await openScene(browser, base, sceneFile);
-  const info = { impacts: probe.impacts, sfx: probe.sfx, motionBlur: probe.motionBlur, vo: probe.vo };
+  const info = { impacts: probe.impacts, sfx: probe.sfx, motionBlur: probe.motionBlur, vo: probe.vo, post: probe.post };
   const { duration } = probe;
   await probe.page.close();
   const total = Math.round(duration * FPS);
@@ -209,7 +209,7 @@ async function video(browser, base, sceneFile, name, args) {
   const out = path.resolve(ROOT, args.out || path.join('out', `${name}.mp4`));
   fs.mkdirSync(path.dirname(out), { recursive: true });
 
-  const { graph, out: vout } = buildFilter({ impacts: info.impacts, post: args.post });
+  const { graph, out: vout } = buildFilter({ impacts: info.impacts, post: args.post, opts: info.post });
   const ff = [
     '-y', '-hide_banner', '-loglevel', 'error',
     '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${WIDTH}x${HEIGHT}`, '-framerate', String(FPS), '-i', '-',

@@ -1,4 +1,8 @@
-# CLAUDE.md — standar produksi motion graphic
+# touch — CLAUDE.md (standar produksi motion graphic)
+
+Proyek aktif: **touch** ("Your phone screen works with a sausage", VO `vo/touch.mp3`, ±42.6 s).
+Timeline: `scenes/touch.html` + modul `scenes/touch/`; timing `timing.json` / `timing.md`; storyboard `storyboard.md`; QA `qa.md`.
+Video lama (battery) diarsipkan di `archive/battery/` (binary-nya ada di riwayat git, commit 798850f).
 
 Repo ini membuat video motion graphic edukasi TikTok **berbahasa Inggris** (semua teks on-screen dalam bahasa Inggris).
 Target kualitas: setara motion designer profesional — rasa explainer Kurzgesagt / Vox / iklan Apple.

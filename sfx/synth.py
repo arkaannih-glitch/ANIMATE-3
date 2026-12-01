@@ -301,6 +301,121 @@ def electric_rise():
     return fade((body * trem + crackle) * amp, 0.01, 0.03)
 
 
+# ----------------------------------------------------------------------------- touch video
+def tap():
+    """Fingertip / sausage on glass: soft knock + tiny glassy click (no ring)."""
+    t = t_axis(0.12)
+    knock = np.sin(sweep_phase(260 * np.exp(-t / 0.02) + 140)) * env_exp(t, 0.022, 0.0008)
+    click = fft_filter(rng(61).standard_normal(len(t)), lo=1800, hi=7000) * env_exp(t, 0.004, 0.0002)
+    return soft(knock + 0.35 * click, 1.4)
+
+
+def ripple():
+    """Capacitive 'hit' shimmer: two detuned sines gliding up, short."""
+    t = t_axis(0.38)
+    f = 900 + 700 * (1 - np.exp(-t / 0.08))
+    y = np.sin(sweep_phase(f)) + 0.6 * np.sin(sweep_phase(f * 1.503))
+    return y * env_exp(t, 0.11, 0.004) * (1 + 0.25 * np.sin(2 * np.pi * 23 * t))
+
+
+def thud():
+    """Muffled glove tap: low, padded, no high end."""
+    t = t_axis(0.25)
+    body = np.sin(sweep_phase(120 * np.exp(-t / 0.05) + 60)) * env_exp(t, 0.06, 0.002)
+    pad = fft_filter(rng(62).standard_normal(len(t)), hi=700) * env_exp(t, 0.03, 0.002)
+    return soft(body + 0.5 * pad, 1.8)
+
+
+def nope():
+    """Two short descending low blips (denied)."""
+    t = t_axis(0.3)
+    y = np.zeros_like(t)
+    for k, (f, t0) in enumerate([(420, 0.0), (300, 0.12)]):
+        tt = np.clip(t - t0, 0, None)
+        y += (t >= t0) * (np.sign(np.sin(2 * np.pi * f * tt)) * 0.35 + np.sin(2 * np.pi * f * tt)) * env_exp(tt, 0.05, 0.002)
+    return fft_filter(y, hi=3000)
+
+
+def wind():
+    """Night ambience: slow band-passed noise swells (seamless enough to trim with fades)."""
+    t = t_axis(7.0)
+    n = rng(63).standard_normal(len(t))
+    fc = 500 + 260 * np.sin(2 * np.pi * 0.17 * t) + 140 * np.sin(2 * np.pi * 0.41 * t + 1)
+    y = svf_bandpass(n, fc, 0.8)
+    return fade(y * (0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * t + 0.5)), 0.6, 0.6)
+
+
+def rain():
+    """Rain bed: pink-ish hiss + dense tiny droplets."""
+    t = t_axis(5.2)
+    r = rng(64)
+    hiss = fft_filter(r.standard_normal(len(t)), lo=1200, hi=9000) * 0.25
+    drops = np.zeros_like(t)
+    for _ in range(420):
+        i = r.integers(0, len(t) - 2000)
+        f = r.uniform(1800, 4200)
+        tt = t[: 1200]
+        drops[i:i + 1200] += r.uniform(0.2, 1) * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.004)
+    return fade(hiss + 0.5 * drops, 0.4, 0.4)
+
+
+def drip():
+    """One drop landing on glass: pitched 'plip' (rising), tiny."""
+    t = t_axis(0.12)
+    f = 1100 + 1500 * (1 - np.exp(-t / 0.012))
+    return np.sin(sweep_phase(f)) * env_exp(t, 0.025, 0.0006)
+
+
+def glitch():
+    """Stuttery digital buzz: gated square bursts + bit-crushed noise, 0.4 s."""
+    t = t_axis(0.42)
+    r = rng(65)
+    gate = (np.floor(t * 38) % 2 == 0) * (r.uniform(0.3, 1, int(0.42 * 38) + 2)[np.floor(t * 38).astype(int)])
+    sq = np.sign(np.sin(2 * np.pi * 180 * t * (1 + 0.5 * np.floor(t * 12) % 3)))
+    crush = np.round(fft_filter(r.standard_normal(len(t)), lo=800) * 4) / 4
+    return fade((0.6 * sq + 0.5 * crush) * gate, 0.002, 0.03)
+
+
+def lock():
+    """Crosshair lock-on: quick two-note up blip."""
+    t = t_axis(0.16)
+    f = np.where(t < 0.05, 1500, 2250)
+    return (np.sin(sweep_phase(f)) + 0.3 * np.sin(sweep_phase(2 * f))) * env_exp(t, 0.05, 0.001)
+
+
+def strike():
+    """Marker strike-through: short bright scratch sweep."""
+    t = t_axis(0.22)
+    n = rng(66).standard_normal(len(t))
+    y = svf_bandpass(n, 1800 + 4000 * t / 0.22, 2.0)
+    return y * env_exp(t, 0.09, 0.01)
+
+
+def radar():
+    """CRT radar ping: soft sine with a short echo tail."""
+    t = t_axis(0.9)
+    y = np.sin(2 * np.pi * 1180 * t) * env_exp(t, 0.09, 0.003)
+    y += 0.35 * np.roll(y, int(0.16 * SR)) + 0.15 * np.roll(y, int(0.32 * SR))
+    return fft_filter(y, hi=4000)
+
+
+def crt_on():
+    """CRT power-on: thump + 15 kHz-ish whine settling down + static fizz."""
+    t = t_axis(0.8)
+    thump = np.sin(sweep_phase(90 * np.exp(-t / 0.08) + 40)) * env_exp(t, 0.12, 0.003)
+    whine = np.sin(sweep_phase(9000 - 3000 * (1 - np.exp(-t / 0.2)))) * env_exp(t, 0.25, 0.02) * 0.12
+    fizz = fft_filter(rng(67).standard_normal(len(t)), lo=2000) * env_exp(t, 0.18, 0.005) * 0.4
+    return soft(thump + whine + fizz, 1.5)
+
+
+def crt_off():
+    """CRT power-off: falling zip + fizz."""
+    t = t_axis(0.45)
+    zipf = np.sin(sweep_phase(2400 * np.exp(-t / 0.08) + 80)) * env_exp(t, 0.12, 0.002)
+    fizz = fft_filter(rng(68).standard_normal(len(t)), lo=1500) * env_exp(t, 0.08, 0.002) * 0.4
+    return zipf + fizz
+
+
 LIBRARY = {
     'tick': tick, 'pop': pop, 'pop_big': pop_big, 'blip': blip,
     'whoosh_in': whoosh_in, 'whoosh_out': whoosh_out, 'whoosh_tiny': whoosh_tiny, 'whoosh_slam': whoosh_slam,
@@ -308,6 +423,8 @@ LIBRARY = {
     'beat': beat, 'riser': riser, 'charge_up': charge_up,
     'zap': lambda: zap(0.5, 51, True), 'zap_small': lambda: zap(0.22, 52, True), 'hum': hum,
     'electric_rise': electric_rise,
+    'tap': tap, 'ripple': ripple, 'thud': thud, 'nope': nope, 'wind': wind, 'rain': rain, 'drip': drip,
+    'glitch': glitch, 'lock': lock, 'strike': strike, 'radar': radar, 'crt_on': crt_on, 'crt_off': crt_off,
 }
 
 if __name__ == '__main__':

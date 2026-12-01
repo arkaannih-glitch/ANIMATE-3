@@ -1,4 +1,6 @@
-# ANIMATE-TEST-1
+# touch
+
+Video aktif: **touch** — lihat `storyboard.md`, `timing.md`, `qa.md`. Video lama ada di `archive/battery/`.
 
 Pipeline motion graphic untuk video edukasi TikTok (bahasa Inggris), 1080×1920 @ 30 fps.
 Scene = HTML + JS deterministik → dirender frame-per-frame dengan Playwright (Chromium) → motion blur
@@ -50,18 +52,21 @@ Opsi `render.mjs`: `--out f.mp4`, `--sub N`, `--shutter 0.5` (180°), `--workers
 `--no-post`, `--no-audio`, `--keep-frames` (PNG hasil akhir ke `out/.frames/<scene>/`),
 `--lufs -14` (normalisasi loudness EBU R128 dua-pass, true peak ≤ −1.5 dBTP sebelum AAC), `--crf N` (default 18).
 
-### Video "battery" (VO 41 detik)
+### Video "touch" (VO 42.6 detik)
 ```bash
-node render.mjs battery --preview --size 540x960 --out out/preview.mp4   # preview cepat ±2 menit, VO + SFX
-node render.mjs battery --out out/battery_final.mp4 --lufs -14            # final (sub 6), -14 LUFS, ±30 menit
-node check-smooth.mjs out/preview.mp4 --scene battery
-python3 sfx/measure.py out/.work/battery.mix.wav out/.work/battery.vo.wav timing.json   # level SFX vs VO per scene
+node render.mjs touch --preview --out out/touch_preview.mp4 --lufs -14   # preview (sub 1), VO + SFX, ±5 menit
+node render.mjs touch --out out/touch_final.mp4 --lufs -14               # final (sub 6) — hanya setelah preview di-approve
+node check-smooth.mjs out/touch_preview.mp4 --scene touch
+node tools/qa-sync.mjs                                                     # tabel sinkron keyword/impact vs onset kata
+python3 tools/qa-frames.py out/touch_preview.mp4 qa/touch                  # loop (frame 0 vs akhir) + frame diam
+python3 sfx/measure.py out/.work/touch.mix.wav out/.work/touch.vo.wav timing.json
+node tools/remix.mjs out/touch_preview.mp4                                 # re-mix audio saja + re-mux (tanpa render ulang video)
 ```
-- Satu timeline kontinu: `scenes/battery.html` + modul `scenes/battery/` (`core.js` = timing, registry elemen, angka HUD,
-  karakter baterai yang bisa di-deform; `s1.js`…`s8.js` = scene; `main.js` = driver).
-- Timing dari `timing.json` (VO). VO dipilih lewat `SCENE.vo`.
-- Whip pan S3→S4: `B.whip`/`B.group` di `core.js` — elemen S3 keluar ke kiri, elemen S4 masuk dari kanan di frame yang sama.
-- Mixer menulis stem SFX `out/.work/<scene>.sfx.wav`; `check-smooth` memakainya untuk cek sinkron saat ada VO.
+- Satu timeline kontinu: `scenes/touch.html` + `scenes/touch/` (`core.js` = sistem gerak `K.DUR/EASE_OUT/EASE_IN/SPRING`, keyword,
+  props; `stack3d.js` = layar sebagai tumpukan 3D kaca/elektroda/display; `s01…s11*.js` = scene; `main.js` = driver, grade fosfor).
+- Timing dari `timing.json` (diukur ulang, lihat `timing.md`); storyboard `storyboard.md`; QA `qa.md`.
+- Alat timing VO: `tools/vo_onsets.py` (kandidat onset energi), `tools/vo_spec.py` (spektrogram + grid 0.1 s untuk membaca onset kata).
+- Video lama (battery) ada di `archive/battery/`.
 
 Preview interaktif: server statis di root repo (mis. `npx serve .`), buka `/scenes/test.html?safe`,
 panggil `renderAt(1.4)` di console. `?safe` menampilkan safe zone. (Bloom/vignette/grain hanya ada di render.)

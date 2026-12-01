@@ -1,655 +1,474 @@
 {
-  "audio": "vo/battery.mp3",
-  "duration": 41.326,
-  "fps": 30,
-  "frames": 1240,
-  "verification": {
-    "method": "ffmpeg silencedetect noise=-35dB d=0.35 (sentence + sub boundaries); d=0.12 for sub-timings with pauses < 0.35 s",
-    "max_difference_s": 0.008,
-    "result": "all user timings confirmed within 0.01 s; user values kept"
+ "audio": "vo/touch.mp3",
+ "duration": 42.6,
+ "fps": 30,
+ "frames": 1278,
+ "method": {
+  "sentences": "ffmpeg silencedetect noise=-35dB d=0.35 (sub-pauses d=0.15); every user boundary confirmed within 0.02 s",
+  "words": "onset = start of the word's first phoneme, read from tools/vo_spec.py spectrograms (0.1 s grid) on top of tools/vo_onsets.py energy onsets. No ASR model available (install blocked). 'est' = energy-envelope only, not checked by eye. Keyword frames re-checked in qa-strip.mjs."
+ },
+ "segments": [
+  {
+   "id": "S1",
+   "text": "Your phone screen works with a sausage.",
+   "start": 0.03,
+   "end": 2.144,
+   "frames": [
+    1,
+    64
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "sausage",
+     "t": 1.5,
+     "frame": 45,
+     "note": "s-fricative 1.50, stressed vowel 1.585"
+    }
+   ]
   },
-  "word_estimates_note": "words[].t are ESTIMATES (+/- 0.1 s) from energy-envelope syllable nuclei aligned to the transcript and anchored to detected pauses (speech-recognition models could not be downloaded in this environment). Verify per keyword with qa-strip.mjs before final render. Keywords with verified=... were checked against the waveform frame by frame; box (5.10 -> 5.25) and 20 (25.78 -> 25.83) were corrected.",
-  "segments": [
+  {
+   "id": "S2",
+   "text": "But not with gloves.",
+   "start": 2.565,
+   "end": 3.811,
+   "frames": [
+    77,
+    114
+   ],
+   "sub": [],
+   "words": [
     {
-      "id": "S1",
-      "text": "Stop charging your phone to 100%.",
-      "start": 0.0,
-      "end": 2.85,
-      "measured": {
-        "start": 0.103,
-        "end": 2.851
-      },
-      "frames": [
-        0,
-        86
-      ],
-      "sub": [],
-      "words": [
-        {
-          "w": "Stop",
-          "t": 0.1,
-          "frame": 3,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "charging",
-          "t": 0.56,
-          "frame": 17,
-          "est": true
-        },
-        {
-          "w": "phone",
-          "t": 1.45,
-          "frame": 44,
-          "est": true
-        },
-        {
-          "w": "100%",
-          "t": 1.98,
-          "frame": 59,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "percent",
-          "t": 2.4,
-          "frame": 72,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 0.0,
-        "end": 3.12,
-        "frames": [
-          0,
-          94
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S2",
-      "text": "Your battery is basically a box full of lithium ions. Charging pushes them from one side to the other.",
-      "start": 3.38,
-      "end": 9.26,
-      "measured": {
-        "start": 3.378,
-        "end": 9.264
-      },
-      "frames": [
-        101,
-        278
-      ],
-      "sub": [
-        {
-          "text": "Charging pushes them from one side to the other.",
-          "start": 6.89,
-          "measured": 6.886,
-          "frame": 207
-        }
-      ],
-      "words": [
-        {
-          "w": "battery",
-          "t": 3.55,
-          "frame": 106,
-          "est": true
-        },
-        {
-          "w": "basically",
-          "t": 4.23,
-          "frame": 127,
-          "est": true
-        },
-        {
-          "w": "box",
-          "t": 5.25,
-          "frame": 158,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "lithium ions",
-          "t": 5.55,
-          "frame": 166,
-          "est": true
-        },
-        {
-          "w": "ions",
-          "t": 6.0,
-          "frame": 180,
-          "est": true
-        },
-        {
-          "w": "Charging",
-          "t": 6.89,
-          "frame": 207,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "pushes",
-          "t": 7.3,
-          "frame": 219,
-          "est": true
-        },
-        {
-          "w": "one side",
-          "t": 8.2,
-          "frame": 246,
-          "est": true
-        },
-        {
-          "w": "other",
-          "t": 9.0,
-          "frame": 270,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 3.12,
-        "end": 9.54,
-        "frames": [
-          94,
-          286
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S3",
-      "text": "But at 100%, they're packed in so tight that the battery is under constant stress. Add heat, like charging overnight under your pillow, and it wears out even faster.",
-      "start": 9.81,
-      "end": 20.08,
-      "measured": {
-        "start": 9.812,
-        "end": 20.078
-      },
-      "frames": [
-        294,
-        602
-      ],
-      "sub": [
-        {
-          "text": "Add heat, like charging overnight under your pillow,",
-          "start": 15.41,
-          "measured": 15.406,
-          "frame": 462
-        },
-        {
-          "text": "and it wears out even faster.",
-          "start": 18.41,
-          "measured": 18.407,
-          "frame": 552
-        }
-      ],
-      "words": [
-        {
-          "w": "100%",
-          "t": 10.3,
-          "frame": 309,
-          "est": true
-        },
-        {
-          "w": "packed",
-          "t": 11.45,
-          "frame": 344,
-          "est": true
-        },
-        {
-          "w": "tight",
-          "t": 12.3,
-          "frame": 369,
-          "est": true
-        },
-        {
-          "w": "battery",
-          "t": 12.85,
-          "frame": 386,
-          "est": true
-        },
-        {
-          "w": "constant stress",
-          "t": 13.95,
-          "frame": 418,
-          "est": true
-        },
-        {
-          "w": "stress",
-          "t": 14.38,
-          "frame": 431,
-          "est": true
-        },
-        {
-          "w": "heat",
-          "t": 15.7,
-          "frame": 471,
-          "est": true
-        },
-        {
-          "w": "overnight",
-          "t": 16.6,
-          "frame": 498,
-          "est": true
-        },
-        {
-          "w": "pillow",
-          "t": 17.75,
-          "frame": 532,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "wears",
-          "t": 18.85,
-          "frame": 566,
-          "est": true
-        },
-        {
-          "w": "out",
-          "t": 19.17,
-          "frame": 575,
-          "est": true
-        },
-        {
-          "w": "faster",
-          "t": 19.65,
-          "frame": 590,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 9.54,
-        "end": 20.28,
-        "frames": [
-          286,
-          608
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S4",
-      "text": "That's why your two-year-old phone is dead by lunch.",
-      "start": 20.48,
-      "end": 23.1,
-      "measured": {
-        "start": 20.479,
-        "end": 23.103
-      },
-      "frames": [
-        614,
-        693
-      ],
-      "sub": [],
-      "words": [
-        {
-          "w": "two-year-old",
-          "t": 21.2,
-          "frame": 636,
-          "est": true
-        },
-        {
-          "w": "phone",
-          "t": 21.75,
-          "frame": 652,
-          "est": true
-        },
-        {
-          "w": "dead",
-          "t": 22.29,
-          "frame": 669,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "lunch",
-          "t": 22.7,
-          "frame": 681,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 20.28,
-        "end": 23.34,
-        "frames": [
-          608,
-          700
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S5",
-      "text": "The sweet spot? Keep it somewhere between 20 and 80 percent.",
-      "start": 23.57,
-      "end": 27.13,
-      "measured": {
-        "start": 23.566,
-        "end": 27.133
-      },
-      "frames": [
-        707,
-        814
-      ],
-      "sub": [
-        {
-          "text": "Keep it somewhere between 20 and 80 percent.",
-          "start": 24.63,
-          "measured": 24.634,
-          "frame": 739
-        }
-      ],
-      "words": [
-        {
-          "w": "sweet",
-          "t": 23.75,
-          "frame": 712,
-          "est": true
-        },
-        {
-          "w": "spot",
-          "t": 23.95,
-          "frame": 718,
-          "est": true
-        },
-        {
-          "w": "Keep",
-          "t": 24.63,
-          "frame": 739,
-          "est": true
-        },
-        {
-          "w": "between",
-          "t": 25.35,
-          "frame": 760,
-          "est": true
-        },
-        {
-          "w": "20",
-          "t": 25.83,
-          "frame": 775,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "80",
-          "t": 26.39,
-          "frame": 792,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "percent",
-          "t": 26.65,
-          "frame": 800,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 23.34,
-        "end": 27.32,
-        "frames": [
-          700,
-          820
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S6",
-      "text": "And you don't have to babysit it. Most phones now have a charge limit or optimized charging. Check your battery settings.",
-      "start": 27.52,
-      "end": 33.97,
-      "measured": {
-        "start": 27.524,
-        "end": 33.966
-      },
-      "frames": [
-        826,
-        1019
-      ],
-      "sub": [
-        {
-          "text": "Most phones now have a charge limit or optimized charging.",
-          "start": 29.26,
-          "measured": 29.264,
-          "frame": 878
-        },
-        {
-          "text": "Check your battery settings.",
-          "start": 32.81,
-          "measured": 32.812,
-          "frame": 984
-        }
-      ],
-      "words": [
-        {
-          "w": "babysit",
-          "t": 28.2,
-          "frame": 846,
-          "est": true
-        },
-        {
-          "w": "Most phones",
-          "t": 29.26,
-          "frame": 878,
-          "est": true
-        },
-        {
-          "w": "charge limit",
-          "t": 30.4,
-          "frame": 912,
-          "est": true
-        },
-        {
-          "w": "optimized charging",
-          "t": 31.2,
-          "frame": 936,
-          "est": true
-        },
-        {
-          "w": "Check",
-          "t": 32.81,
-          "frame": 984,
-          "est": true
-        },
-        {
-          "w": "settings",
-          "t": 33.45,
-          "frame": 1004,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        }
-      ],
-      "scene": {
-        "start": 27.32,
-        "end": 34.16,
-        "frames": [
-          820,
-          1025
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S7",
-      "text": "You're not killing your phone. You're just aging it faster than you need to.",
-      "start": 34.35,
-      "end": 38.14,
-      "measured": {
-        "start": 34.353,
-        "end": 38.144
-      },
-      "frames": [
-        1030,
-        1144
-      ],
-      "sub": [
-        {
-          "text": "You're just aging it faster than you need to.",
-          "start": 36.07,
-          "measured": 36.067,
-          "frame": 1082
-        }
-      ],
-      "words": [
-        {
-          "w": "not",
-          "t": 34.86,
-          "frame": 1046,
-          "est": true
-        },
-        {
-          "w": "killing",
-          "t": 35.0,
-          "frame": 1050,
-          "est": true
-        },
-        {
-          "w": "phone",
-          "t": 35.45,
-          "frame": 1064,
-          "est": true
-        },
-        {
-          "w": "just",
-          "t": 36.1,
-          "frame": 1083,
-          "est": true
-        },
-        {
-          "w": "aging",
-          "t": 36.53,
-          "frame": 1096,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "faster",
-          "t": 36.95,
-          "frame": 1108,
-          "est": true
-        },
-        {
-          "w": "need to",
-          "t": 37.5,
-          "frame": 1125,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 34.16,
-        "end": 38.39,
-        "frames": [
-          1025,
-          1152
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
-    },
-    {
-      "id": "S8",
-      "text": "Follow for more stuff nobody explained to you.",
-      "start": 38.63,
-      "end": 41.33,
-      "measured": {
-        "start": 38.633,
-        "end": 41.326
-      },
-      "frames": [
-        1159,
-        1240
-      ],
-      "sub": [],
-      "words": [
-        {
-          "w": "Follow",
-          "t": 38.72,
-          "frame": 1162,
-          "est": false,
-          "verified": "qa-strip (frame + waveform)"
-        },
-        {
-          "w": "more",
-          "t": 39.32,
-          "frame": 1180,
-          "est": true
-        },
-        {
-          "w": "nobody",
-          "t": 40.07,
-          "frame": 1202,
-          "est": true
-        },
-        {
-          "w": "explained",
-          "t": 40.4,
-          "frame": 1212,
-          "est": true
-        }
-      ],
-      "scene": {
-        "start": 38.39,
-        "end": 41.326,
-        "frames": [
-          1152,
-          1240
-        ],
-        "note": "scene starts in the gap before the sentence (>= 0.2 s lead); cut/morph happens at the gap midpoint"
-      }
+     "w": "gloves",
+     "t": 3.3,
+     "frame": 99
     }
-  ],
-  "gaps": [
+   ]
+  },
+  {
+   "id": "S3",
+   "text": "When the iPhone launched in Korea, sausage sales actually went up.",
+   "start": 4.31,
+   "end": 7.762,
+   "frames": [
+    129,
+    233
+   ],
+   "sub": [
     {
-      "after": "S1",
-      "start": 2.85,
-      "end": 3.38,
-      "len": 0.53,
-      "mid": 3.115
+     "start": 4.31,
+     "end": 5.892
     },
     {
-      "after": "S2",
-      "start": 9.26,
-      "end": 9.81,
-      "len": 0.55,
-      "mid": 9.535
-    },
-    {
-      "after": "S3",
-      "start": 20.08,
-      "end": 20.48,
-      "len": 0.4,
-      "mid": 20.28
-    },
-    {
-      "after": "S4",
-      "start": 23.1,
-      "end": 23.57,
-      "len": 0.47,
-      "mid": 23.335
-    },
-    {
-      "after": "S5",
-      "start": 27.13,
-      "end": 27.52,
-      "len": 0.39,
-      "mid": 27.325
-    },
-    {
-      "after": "S6",
-      "start": 33.97,
-      "end": 34.35,
-      "len": 0.38,
-      "mid": 34.16
-    },
-    {
-      "after": "S7",
-      "start": 38.14,
-      "end": 38.63,
-      "len": 0.49,
-      "mid": 38.385
+     "start": 6.063,
+     "end": 7.762
     }
-  ]
+   ],
+   "words": [
+    {
+     "w": "iPhone",
+     "t": 4.78,
+     "frame": 143
+    },
+    {
+     "w": "Korea",
+     "t": 5.47,
+     "frame": 164
+    },
+    {
+     "w": "sausage",
+     "t": 6.1,
+     "frame": 183,
+     "note": "/s/ 6.10, vowel 6.18"
+    },
+    {
+     "w": "sales",
+     "t": 6.63,
+     "frame": 199
+    },
+    {
+     "w": "went up",
+     "t": 7.36,
+     "frame": 221
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "text": "People were using them to text in the cold.",
+   "start": 8.358,
+   "end": 10.34,
+   "frames": [
+    251,
+    310
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "using",
+     "t": 8.77,
+     "frame": 263,
+     "note": "est"
+    },
+    {
+     "w": "text",
+     "t": 9.51,
+     "frame": 285,
+     "note": "est"
+    },
+    {
+     "w": "cold",
+     "t": 10.03,
+     "frame": 301,
+     "note": "est"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "text": "Here's why.",
+   "start": 10.822,
+   "end": 11.338,
+   "frames": [
+    325,
+    340
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "why",
+     "t": 11.07,
+     "frame": 332
+    }
+   ]
+  },
+  {
+   "id": "S6a",
+   "text": "Your screen doesn't feel pressure.",
+   "start": 11.839,
+   "end": 13.639,
+   "frames": [
+    355,
+    409
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "pressure",
+     "t": 12.89,
+     "frame": 387
+    }
+   ]
+  },
+  {
+   "id": "S6b",
+   "text": "It feels electricity.",
+   "start": 14.02,
+   "end": 15.323,
+   "frames": [
+    421,
+    460
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "feels",
+     "t": 14.23,
+     "frame": 427
+    },
+    {
+     "w": "electricity",
+     "t": 14.47,
+     "frame": 434
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "text": "Under the glass is a grid of tiny electric fields.",
+   "start": 15.743,
+   "end": 18.621,
+   "frames": [
+    472,
+    559
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "glass",
+     "t": 16.1,
+     "frame": 483
+    },
+    {
+     "w": "grid",
+     "t": 16.76,
+     "frame": 503
+    },
+    {
+     "w": "electric",
+     "t": 17.7,
+     "frame": 531
+    },
+    {
+     "w": "fields",
+     "t": 18.2,
+     "frame": 546
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "text": "Your finger is salty and full of water, so it conducts, and pulls a little charge right where you tap.",
+   "start": 19.078,
+   "end": 24.559,
+   "frames": [
+    572,
+    737
+   ],
+   "sub": [
+    {
+     "start": 19.078,
+     "end": 21.126
+    },
+    {
+     "start": 21.301,
+     "end": 22.247
+    },
+    {
+     "start": 22.402,
+     "end": 24.559
+    }
+   ],
+   "words": [
+    {
+     "w": "finger",
+     "t": 19.27,
+     "frame": 578
+    },
+    {
+     "w": "salty",
+     "t": 20.02,
+     "frame": 601
+    },
+    {
+     "w": "water",
+     "t": 20.72,
+     "frame": 622
+    },
+    {
+     "w": "conducts",
+     "t": 21.7,
+     "frame": 651
+    },
+    {
+     "w": "pulls",
+     "t": 22.8,
+     "frame": 684
+    },
+    {
+     "w": "charge",
+     "t": 23.33,
+     "frame": 700
+    },
+    {
+     "w": "tap",
+     "t": 24.36,
+     "frame": 731
+    }
+   ]
+  },
+  {
+   "id": "S9a",
+   "text": "That's also why rain makes your phone go crazy.",
+   "start": 25.155,
+   "end": 27.783,
+   "frames": [
+    755,
+    833
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "rain",
+     "t": 25.82,
+     "frame": 775
+    },
+    {
+     "w": "crazy",
+     "t": 27.3,
+     "frame": 819,
+     "note": "est"
+    }
+   ]
+  },
+  {
+   "id": "S9b",
+   "text": "Every drop looks like a finger.",
+   "start": 28.172,
+   "end": 29.723,
+   "frames": [
+    845,
+    892
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "drop",
+     "t": 28.62,
+     "frame": 859
+    },
+    {
+     "w": "finger",
+     "t": 29.41,
+     "frame": 882
+    }
+   ]
+  },
+  {
+   "id": "S10a",
+   "text": "Gloves block it.",
+   "start": 30.194,
+   "end": 31.136,
+   "frames": [
+    906,
+    934
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "gloves",
+     "t": 30.2,
+     "frame": 906
+    },
+    {
+     "w": "block",
+     "t": 30.75,
+     "frame": 922
+    }
+   ]
+  },
+  {
+   "id": "S10b",
+   "text": "A plastic pen does nothing.",
+   "start": 31.607,
+   "end": 33.213,
+   "frames": [
+    948,
+    996
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "plastic",
+     "t": 31.72,
+     "frame": 952
+    },
+    {
+     "w": "pen",
+     "t": 32.14,
+     "frame": 964
+    },
+    {
+     "w": "nothing",
+     "t": 32.71,
+     "frame": 981
+    }
+   ]
+  },
+  {
+   "id": "S11a",
+   "text": "The first finger touchscreen?",
+   "start": 33.712,
+   "end": 35.055,
+   "frames": [
+    1011,
+    1052
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "first",
+     "t": 33.8,
+     "frame": 1014
+    },
+    {
+     "w": "touchscreen",
+     "t": 34.5,
+     "frame": 1035
+    }
+   ]
+  },
+  {
+   "id": "S11b",
+   "text": "Built in 1965, for air traffic control.",
+   "start": 35.518,
+   "end": 38.32,
+   "frames": [
+    1066,
+    1150
+   ],
+   "sub": [
+    {
+     "start": 35.518,
+     "end": 37.016
+    },
+    {
+     "start": 37.21,
+     "end": 38.32
+    }
+   ],
+   "words": [
+    {
+     "w": "1965",
+     "t": 35.92,
+     "frame": 1078,
+     "note": "/n/ of nine; vowel 35.97"
+    },
+    {
+     "w": "air",
+     "t": 37.39,
+     "frame": 1122
+    },
+    {
+     "w": "traffic",
+     "t": 37.57,
+     "frame": 1127
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "text": "Sixty years later, it still can't tell your finger from a sausage.",
+   "start": 38.766,
+   "end": 42.387,
+   "frames": [
+    1163,
+    1272
+   ],
+   "sub": [],
+   "words": [
+    {
+     "w": "sixty",
+     "t": 38.76,
+     "frame": 1163
+    },
+    {
+     "w": "can't",
+     "t": 40.52,
+     "frame": 1216
+    },
+    {
+     "w": "finger",
+     "t": 41.2,
+     "frame": 1236
+    },
+    {
+     "w": "sausage",
+     "t": 41.7,
+     "frame": 1251,
+     "note": "/s/ 41.70, vowel 41.89"
+    }
+   ]
+  }
+ ]
 }
