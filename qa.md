@@ -1,3 +1,18 @@
+# FINAL — `out/touch_final.mp4`
+
+1080×1920 · 30 fps · 42.600 s (1278 frames) · `--sub 6` motion blur · H.264 CRF 18 · AAC 192k · **41.5 MB**.
+Loudness **−14.1 LUFS**, true peak **−1.2 dBTP** (`qa/touch/loudness_final.txt`).
+check-smooth on the final video: **RESULT: SMOOTH** (`qa/touch/check-smooth_final.txt`; min content 1.78 %,
+audio onsets at F46 / F99 / F1078 / F1216). Frame diff 31–35 s: smooth ramp in 32.8–33.5 s (max 9.9, no single-frame
+pop), overall max 30.4 at 34.93 s = CRT push-in (`qa/touch/framediff_31_35_final.txt`).
+Stills from the final video at 0 / 3 / 14 / 23 / 33 / 41 s: `out/final_stills/` (sheet `final_stills_sheet.png`).
+
+Fixed before this render: frame 0's motion-blur sub-samples lay at t < 0 (screen half-drawn → jump 0→1), now
+clamped to t ≥ 0; CRT radar lines/sweep brighter so blurred push-in/pull-out frames keep visible content.
+Last small revision: scrim gradient instead of the plate box, keyword spring 0.92→1 everywhere, "It feels
+electricity." on 2 lines (rightmost ink x 934), pen upright with eased 3D→top-down return before the pan to the CRT,
+meter 256 px wide in every scene (300 px would overlap the phone).
+
 # QA — touch, revision of the "maker desk" preview (`--sub 1`)
 
 Video: `out/touch_preview.mp4` · 1080×1920 · 30 fps · 42.600 s (1278 frames) · H.264 CRF 18 veryfast · AAC 192k ·

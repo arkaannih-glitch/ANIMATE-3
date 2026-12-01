@@ -1,0 +1,24 @@
+
+[determinism] scenes/touch.html
+  ok    renderAt(t) deterministic on 14 sampled frames (order-independent)
+
+[timing] out/touch_final.mp4
+  ok    stream fps = 30
+  ok    frame count = 1278 (scene duration matches)
+  ok    all 1277 frame intervals = 33.33ms
+[motion]
+  ok    no frozen or doubled frames
+  ok    no sudden jumps
+        motion per frame: min 0.124  median 0.724  max 41.710
+[content]
+  ok    every frame has content (min 1.78% bright pixels)
+
+[audio sync] SFX stem out/.work/touch.sfx.wav
+        audio onsets (frame): 45 46 50 64 79 94 99 106 128 154 190 201 221 238 259 266 273 279 285 292 300 351 363 364 387 401 418 434 449 468 483 511 512 520 599 621 651 681 686 692 698 703 709 715 720 726 730 731 768 778 787 798 807 816 819 820 828 840 849 850 858 869 906 923 940 957 960 963 964 981 988 998 1036 1077 1078 1122 1154 1188 1196 1203 1215 1216 1220 1251 1261
+  ok    impact @1.53s (frame 46) has an audio onset at frame 45
+  ok    impact @3.30s (frame 99) has an audio onset at frame 99
+  ok    impact @35.93s (frame 1078) has an audio onset at frame 1077
+  ok    impact @40.53s (frame 1216) has an audio onset at frame 1215
+        79/134 cue frames have a detectable onset within ±1 frame (quiet layers under louder sounds may not register)
+
+RESULT: SMOOTH
